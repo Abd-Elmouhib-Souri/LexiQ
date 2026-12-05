@@ -63,7 +63,7 @@ The legal knowledge base is built from raw sectoral conventions through a reprod
 
 ## Models
 
-All models are **pre-trained and used for inference only** — there is **no training or fine-tuning** in this repository. The reranker is additionally exported to **ONNX and quantized to INT8** for fast, fully offline CPU inference.
+The models below are **pre-trained and used for inference** — there is **no fine-tuning in the retrieval or production pipeline**. (An exploratory OCR transfer-learning experiment, on synthetic data, lives under `experiments/`.) The reranker is additionally exported to **ONNX and quantized to INT8** for fast, fully offline CPU inference.
 
 | Model | Type | Use | Notes |
 |---|---|---|---|
