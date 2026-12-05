@@ -1,0 +1,289 @@
+{
+  "evaluation": "run_gemini_eval",
+  "date": "2026-11-30",
+  "jeu_de_reference": "ds3_golden.v0.json",
+  "jeu_de_reference_sha256": "70ae95f2965d59f846ebaedcef4f506248207292ac3287bfffae1dbad89c2cb3",
+  "modele": "gemini-3.5-flash",
+  "ocr_dans_le_processus": false,
+  "commit": "34ef767",
+  "cas": [
+    {
+      "id": "DS3-01",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 40854,
+      "gemini": {
+        "appels": 1,
+        "latence_ms": 39293,
+        "jetons": 2981,
+        "cout_usd": 0.018474
+      },
+      "champs": {
+        "employee_name": "correct",
+        "period_start": "correct",
+        "period_end": "correct",
+        "hire_date": "correct",
+        "seniority_years_printed": "correct",
+        "category": "correct",
+        "sub_category": "correct",
+        "grade": "correct",
+        "job_qualification": "correct",
+        "employment_status": "correct",
+        "pay_mode": "correct",
+        "work_hours_regime": "correct",
+        "base_salary": "correct",
+        "gross_salary": "correct",
+        "cnss_employee": "correct"
+      }
+    },
+    {
+      "id": "DS3-02",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 14003,
+      "gemini": {
+        "appels": 1,
+        "latence_ms": 12808,
+        "jetons": 3785,
+        "cout_usd": 0.025545
+      },
+      "champs": {
+        "employee_name": "correct",
+        "period_start": "correct",
+        "period_end": "correct",
+        "hire_date": "correct",
+        "seniority_years_printed": "correct",
+        "category": "correct",
+        "sub_category": "correct",
+        "grade": "correct",
+        "job_qualification": "correct",
+        "employment_status": "correct",
+        "pay_mode": "correct",
+        "work_hours_regime": "correct",
+        "base_salary": "correct",
+        "gross_salary": "correct",
+        "cnss_employee": "correct"
+      }
+    },
+    {
+      "id": "DS3-04",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 11038,
+      "gemini": {
+        "appels": 1,
+        "latence_ms": 9732,
+        "jetons": 3176,
+        "cout_usd": 0.020394
+      },
+      "champs": {
+        "employee_name": "correct",
+        "period_start": "correct",
+        "period_end": "correct",
+        "hire_date": "correct",
+        "seniority_years_printed": "correct",
+        "category": "correct",
+        "sub_category": "correct",
+        "grade": "correct",
+        "job_qualification": "correct",
+        "employment_status": "correct",
+        "pay_mode": "correct",
+        "work_hours_regime": "correct",
+        "base_salary": "correct",
+        "gross_salary": "correct",
+        "cnss_employee": "correct"
+      }
+    },
+    {
+      "id": "DS3-05",
+      "statut": "refus",
+      "statut_attendu": true,
+      "duree_ms": 5944,
+      "gemini": {
+        "appels": 1,
+        "latence_ms": 4671,
+        "jetons": 1796,
+        "cout_usd": 0.008627
+      },
+      "champs": {
+        "employee_name": "correct",
+        "period_start": "correct",
+        "period_end": "correct",
+        "hire_date": "correct",
+        "seniority_years_printed": "correct",
+        "category": "correct",
+        "sub_category": "correct",
+        "grade": "correct",
+        "job_qualification": "correct",
+        "employment_status": "correct",
+        "pay_mode": "correct",
+        "work_hours_regime": "correct",
+        "base_salary": "correct",
+        "gross_salary": "correct",
+        "cnss_employee": "correct"
+      }
+    },
+    {
+      "id": "DS3-06",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 14416,
+      "gemini": {
+        "appels": 1,
+        "latence_ms": 13338,
+        "jetons": 4170,
+        "cout_usd": 0.02763
+      },
+      "champs": {
+        "employee_name": "correct",
+        "period_start": "correct",
+        "period_end": "correct",
+        "hire_date": "correct",
+        "seniority_years_printed": "correct",
+        "category": "correct",
+        "sub_category": "correct",
+        "grade": "correct",
+        "job_qualification": "correct",
+        "employment_status": "correct",
+        "pay_mode": "correct",
+        "work_hours_regime": "correct",
+        "base_salary": "correct",
+        "gross_salary": "correct",
+        "cnss_employee": "correct"
+      }
+    },
+    {
+      "id": "DS3-07",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 9887,
+      "gemini": {
+        "appels": 1,
+        "latence_ms": 8645,
+        "jetons": 3222,
+        "cout_usd": 0.020403
+      },
+      "champs": {
+        "employee_name": "correct",
+        "period_start": "correct",
+        "period_end": "correct",
+        "hire_date": "correct",
+        "seniority_years_printed": "correct",
+        "category": "correct",
+        "sub_category": "correct",
+        "grade": "correct",
+        "job_qualification": "correct",
+        "employment_status": "correct",
+        "pay_mode": "correct",
+        "work_hours_regime": "correct",
+        "base_salary": "correct",
+        "gross_salary": "correct",
+        "cnss_employee": "correct"
+      }
+    },
+    {
+      "id": "DS3-08",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 47575,
+      "gemini": {
+        "appels": 1,
+        "latence_ms": 46483,
+        "jetons": 3553,
+        "cout_usd": 0.023232
+      },
+      "champs": {
+        "employee_name": "correct",
+        "period_start": "correct",
+        "period_end": "correct",
+        "hire_date": "correct",
+        "seniority_years_printed": "correct",
+        "category": "correct",
+        "sub_category": "correct",
+        "grade": "correct",
+        "job_qualification": "correct",
+        "employment_status": "correct",
+        "pay_mode": "correct",
+        "work_hours_regime": "correct",
+        "base_salary": "correct",
+        "gross_salary": "correct",
+        "cnss_employee": "correct"
+      }
+    },
+    {
+      "id": "DS3-09",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 11359,
+      "gemini": {
+        "appels": 1,
+        "latence_ms": 10324,
+        "jetons": 3386,
+        "cout_usd": 0.021639
+      },
+      "champs": {
+        "employee_name": "correct",
+        "period_start": "correct",
+        "period_end": "correct",
+        "hire_date": "correct",
+        "seniority_years_printed": "correct",
+        "category": "correct",
+        "sub_category": "correct",
+        "grade": "correct",
+        "job_qualification": "correct",
+        "employment_status": "correct",
+        "pay_mode": "correct",
+        "work_hours_regime": "correct",
+        "base_salary": "correct",
+        "gross_salary": "correct",
+        "cnss_employee": "correct"
+      }
+    }
+  ],
+  "statuts_attendus": "8/8",
+  "totaux": {
+    "correct": 120,
+    "faux": 0,
+    "silence": 0,
+    "invention": 0
+  },
+  "champs_notes": 120,
+  "temps_ds3": {
+    "n": 8,
+    "mediane_ms": 12681,
+    "p95_ms": 47575,
+    "max_ms": 47575,
+    "sous_20_s": "6/8",
+    "methode": "temps du service DS3 seul (meta.processing_ms), hors DS1 et réseau ; P95 au rang le plus proche"
+  },
+  "gemini": {
+    "modele_demande": [
+      "gemini-3.5-flash"
+    ],
+    "modele_qui_a_repondu": [
+      "gemini-3.6-flash"
+    ],
+    "niveau_de_reflexion": [
+      "None"
+    ],
+    "temperature": [
+      0.0
+    ],
+    "appels": 8,
+    "appels_en_echec": 0,
+    "jetons_entree": 9157,
+    "jetons_sortie": 4156,
+    "jetons_reflexion": 12756,
+    "cout_usd_total": 0.165944,
+    "cout_usd_par_document": 0.020743,
+    "latence_gemini": {
+      "n": 8,
+      "mediane_ms": 11566,
+      "p95_ms": 46483,
+      "max_ms": 46483,
+      "sous_20_s": "6/8",
+      "methode": "durée de chaque appel à Gemini (réseau compris), sans la lecture ni la vérification"
+    },
+    "tarif": "tarif payant publié par Google (gemini_call.PRICES_USD_PER_M), réflexion comptée comme la sortie ; 0 USD sur le niveau gratuit"
+  }
+}

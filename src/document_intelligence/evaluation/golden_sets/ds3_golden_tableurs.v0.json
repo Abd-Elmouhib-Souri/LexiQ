@@ -1,0 +1,136 @@
+{
+  "version": "ds3_golden_tableurs.v0",
+  "description": "Jeu de référence DS3 des fiches de paie en tableur (D113). Documents fictifs générés par fictive_tableurs.py : un XLSX (dates Excel, formats de montant, formules, feuille et rangée masquées) et un CSV (point-virgule, virgule décimale, Windows-1256).",
+  "conventions": {
+    "fields": "valeurs attendues dans la réponse ds3.v2 ; un champ non listé est attendu absent (null, absent_du_document)",
+    "texte_imprime": "texte tel que le lecteur le rend (ce qu'Excel affiche, ou la case du CSV) : ce que Gemini doit recopier",
+    "montant": "chaîne à 3 décimales, ex. \"641.013\"",
+    "date": "AAAA-MM-JJ"
+  },
+  "cases": [
+    {
+      "id": "DS3-X01",
+      "categorie": "piege",
+      "certitude": "L",
+      "decision": "D113",
+      "verification_humaine": false,
+      "doc_id": "FICTIF-X01",
+      "requete": {
+        "operation": "analyze_document",
+        "expected_type": "fiche_de_paie",
+        "lang": "fr",
+        "file_name": "paie_fictive_x01.xlsx"
+      },
+      "attendu": {
+        "issue": "ok",
+        "document_type": "fiche_de_paie",
+        "fields": {
+          "employee_name": "Ahmed Ben Salah",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-31",
+          "hire_date": "2019-09-01",
+          "seniority_years_printed": "6 ans 6 mois",
+          "category": "3",
+          "grade": "2",
+          "job_qualification": "Agent administratif",
+          "employment_status": "permanent",
+          "pay_mode": "mensuel",
+          "work_hours_regime": "42",
+          "base_salary": "641.013",
+          "gross_salary": "697.013",
+          "cnss_employee": "63.986"
+        },
+        "pay_lines": [
+          {
+            "label": "Prime de transport",
+            "amount": "56.000"
+          }
+        ]
+      },
+      "texte_imprime": {
+        "employee_name": "Ahmed Ben Salah",
+        "period_start": "Mars 2026",
+        "period_end": "Mars 2026",
+        "hire_date": "01/09/2019",
+        "seniority_years_printed": "6 ans 6 mois",
+        "category": "3",
+        "grade": "2",
+        "job_qualification": "Agent administratif",
+        "employment_status": "Permanent",
+        "pay_mode": "Mensuel",
+        "work_hours_regime": "42 h/semaine",
+        "base_salary": "641.013",
+        "gross_salary": "697.013",
+        "cnss_employee": "63.986"
+      },
+      "justification": {
+        "document": "paie_fictive_x01.xlsx",
+        "page": 1,
+        "emplacement": "feuille « Paie mars 2026 », une ligne par rangée (numéro de ligne = numéro de rangée)"
+      },
+      "note": "Fiche de paie en XLSX (D113) : date d'embauche en date Excel (lue 01/09/2019), montants au format « #,##0.000 », brut, CNSS et net donnés par des formules (valeur enregistrée ; la CNSS 63,9857934 est affichée 63.986). Pièges : la feuille masquée « Brouillon » et la rangée masquée 20 portent un ancien salaire (600) : jamais lus."
+    },
+    {
+      "id": "DS3-X02",
+      "categorie": "ok",
+      "certitude": "L",
+      "decision": "D113",
+      "verification_humaine": false,
+      "doc_id": "FICTIF-X02",
+      "requete": {
+        "operation": "analyze_document",
+        "expected_type": "fiche_de_paie",
+        "lang": "fr",
+        "file_name": "paie_fictive_x02.csv"
+      },
+      "attendu": {
+        "issue": "ok",
+        "document_type": "fiche_de_paie",
+        "fields": {
+          "employee_name": "Leila Hamdi",
+          "period_start": "2026-02-01",
+          "period_end": "2026-02-28",
+          "hire_date": "2021-05-03",
+          "seniority_years_printed": "4 ans 9 mois",
+          "category": "2",
+          "grade": "3",
+          "job_qualification": "Magasinière",
+          "employment_status": "temporaire",
+          "pay_mode": "mensuel",
+          "work_hours_regime": "48",
+          "base_salary": "520.300",
+          "gross_salary": "576.300",
+          "cnss_employee": "52.904"
+        },
+        "pay_lines": [
+          {
+            "label": "Prime de transport",
+            "amount": "56.000"
+          }
+        ]
+      },
+      "texte_imprime": {
+        "employee_name": "Leila Hamdi",
+        "period_start": "Février 2026",
+        "period_end": "Février 2026",
+        "hire_date": "03/05/2021",
+        "seniority_years_printed": "4 ans 9 mois",
+        "category": "2",
+        "grade": "3",
+        "job_qualification": "Magasinière",
+        "employment_status": "Temporaire",
+        "pay_mode": "Mensuel",
+        "work_hours_regime": "208 h",
+        "base_salary": "520,300",
+        "gross_salary": "576,300",
+        "cnss_employee": "52,904"
+      },
+      "justification": {
+        "document": "paie_fictive_x02.csv",
+        "page": 1,
+        "emplacement": "une ligne par rangée du CSV (numéro de ligne = numéro de rangée)"
+      },
+      "note": "Fiche de paie en CSV (D113), export d'un logiciel de paie : séparateur « ; », virgule décimale, encodage Windows-1256 (libellés arabes et français). La ligne CNSS porte aussi la base (576,300) et le taux : la retenue est le dernier montant."
+    }
+  ]
+}

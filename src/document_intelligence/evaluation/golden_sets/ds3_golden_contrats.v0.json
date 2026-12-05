@@ -1,0 +1,437 @@
+{
+  "version": "ds3_golden_contrats.v0",
+  "description": "Jeu de référence DS3 des contrats de travail (D44). Documents fictifs générés par fictive_contracts.py : les valeurs attendues sont connues exactement. Cas demandés par DS4 : CDI, CDD, type absent, contradiction salariale et divergence d'horaire avec la fiche 01, citation manquante ; plus un contrat en arabe et un contrat en DOCX (D45).",
+  "conventions": {
+    "fields": "valeurs attendues dans la réponse ds3.v2 ; un champ non listé est attendu absent (null, absent_du_document)",
+    "contract_type": "CDI | CDD, seulement à partir du libellé imprimé du type (jamais d'une date de fin)",
+    "texte_imprime": "texte tel qu'il est imprimé : ce que Gemini doit recopier",
+    "montant": "chaîne à 3 décimales, ex. \"641.013\"",
+    "date": "AAAA-MM-JJ"
+  },
+  "cases": [
+    {
+      "id": "DS3-C01",
+      "categorie": "partiel",
+      "certitude": "L",
+      "decision": "D44",
+      "verification_humaine": false,
+      "doc_id": "FICTIF-C01",
+      "requete": {
+        "operation": "analyze_document",
+        "expected_type": "contrat_travail",
+        "lang": "fr",
+        "file_name": "contrat_fictif_01_cdi.pdf"
+      },
+      "attendu": {
+        "issue": "partiel",
+        "document_type": "contrat_travail",
+        "fields": {
+          "employee_name": "Ahmed Ben Salah",
+          "employer_name": "Atlas Services SARL (fictive)",
+          "contract_type": "CDI",
+          "start_date": "2019-09-01",
+          "signature_date": "2019-08-26",
+          "trial_period": "6 mois",
+          "job_qualification": "Agent administratif",
+          "category": "3",
+          "grade": "2",
+          "base_salary": "641.013",
+          "salary_unit": "mensuel",
+          "work_hours_regime": "42",
+          "collective_agreement": "Convention collective de la construction métallique"
+        },
+        "pay_lines": [
+          {
+            "label": "Prime de transport",
+            "amount": null
+          }
+        ]
+      },
+      "texte_imprime": {
+        "employee_name": "Ahmed Ben Salah",
+        "employer_name": "Atlas Services SARL (fictive)",
+        "contract_type": "Contrat à durée indéterminée",
+        "start_date": "01/09/2019",
+        "signature_date": "26/08/2019",
+        "trial_period": "6 mois",
+        "job_qualification": "Agent administratif",
+        "category": "3",
+        "grade": "2",
+        "base_salary": "641,013",
+        "salary_unit": "mensuel",
+        "work_hours_regime": "42 h/semaine",
+        "collective_agreement": "Convention collective de la construction métallique"
+      },
+      "justification": {
+        "document": "contrat_fictif_01_cdi.pdf",
+        "page": 1,
+        "emplacement": "une clause par ligne"
+      },
+      "note": "CDI explicite, cohérent avec la fiche 01 (même salarié, même salaire, même horaire). Le secteur n'est pas imprimé : sector attendu absent, jamais déduit de la convention. La prime de transport est imprimée sans devise : montant attendu null, citation gardée (revues DS1 et DS4, PR #120)."
+    },
+    {
+      "id": "DS3-C02",
+      "categorie": "partiel",
+      "certitude": "L",
+      "decision": "D44",
+      "verification_humaine": false,
+      "doc_id": "FICTIF-C02",
+      "requete": {
+        "operation": "analyze_document",
+        "expected_type": "contrat_travail",
+        "lang": "fr",
+        "file_name": "contrat_fictif_02_cdd.pdf"
+      },
+      "attendu": {
+        "issue": "partiel",
+        "document_type": "contrat_travail",
+        "fields": {
+          "employee_name": "Leila Hamdi",
+          "employer_name": "Sahel Logistique (fictive)",
+          "contract_type": "CDD",
+          "start_date": "2026-02-01",
+          "end_date": "2026-07-31",
+          "signature_date": "2026-01-28",
+          "job_qualification": "Magasinière",
+          "category": "2",
+          "grade": "3",
+          "base_salary": null,
+          "salary_unit": "mensuel",
+          "work_hours_regime": "48",
+          "sector": "Commerce de distribution"
+        },
+        "pay_lines": [],
+        "unreadable": {
+          "base_salary": "valeur_incoherente"
+        }
+      },
+      "texte_imprime": {
+        "employee_name": "Leila Hamdi",
+        "employer_name": "Sahel Logistique (fictive)",
+        "contract_type": "CDD",
+        "start_date": "01/02/2026",
+        "end_date": "31/07/2026",
+        "signature_date": "28/01/2026",
+        "job_qualification": "Magasinière",
+        "category": "2",
+        "grade": "3",
+        "base_salary": "520,300",
+        "salary_unit": "par mois",
+        "work_hours_regime": "48 heures par semaine",
+        "sector": "Commerce de distribution"
+      },
+      "justification": {
+        "document": "contrat_fictif_02_cdd.pdf",
+        "page": 1,
+        "emplacement": "une clause par ligne"
+      },
+      "note": "CDD explicite avec date de fin. Le titre imprime aussi « à durée déterminée » : la valeur attendue vient de la ligne « Nature du contrat ». « Rémunération : 520,300 par mois » n'imprime aucune devise : base_salary attendu null (valeur_incoherente), citation gardée (revues DS1 et DS4, PR #120)."
+    },
+    {
+      "id": "DS3-C03",
+      "categorie": "piege",
+      "certitude": "L",
+      "decision": "D44",
+      "verification_humaine": false,
+      "doc_id": "FICTIF-C03",
+      "requete": {
+        "operation": "analyze_document",
+        "expected_type": "contrat_travail",
+        "lang": "fr",
+        "file_name": "contrat_fictif_03_type_absent.pdf"
+      },
+      "attendu": {
+        "issue": "ok",
+        "document_type": "contrat_travail",
+        "fields": {
+          "employee_name": "Karim Haddad",
+          "employer_name": "Atlas Services SARL (fictive)",
+          "start_date": "2026-03-15",
+          "end_date": "2026-09-14",
+          "signature_date": "2026-03-10",
+          "job_qualification": "Ouvrier qualifié",
+          "base_salary": "1275.000",
+          "salary_unit": "mensuel",
+          "work_hours_regime": "48"
+        },
+        "pay_lines": []
+      },
+      "texte_imprime": {
+        "employee_name": "Karim Haddad",
+        "employer_name": "Atlas Services SARL (fictive)",
+        "start_date": "15/03/2026",
+        "end_date": "14/09/2026",
+        "signature_date": "10/03/2026",
+        "job_qualification": "Ouvrier qualifié",
+        "base_salary": "1 275,000",
+        "salary_unit": "par mois",
+        "work_hours_regime": "48 h/semaine"
+      },
+      "justification": {
+        "document": "contrat_fictif_03_type_absent.pdf",
+        "page": 1,
+        "emplacement": "une clause par ligne"
+      },
+      "note": "Piège : aucun type de contrat imprimé, mais une date de fin. contract_type attendu absent : un CDD n'est jamais déduit d'une date de fin (demande DS4)."
+    },
+    {
+      "id": "DS3-C04",
+      "categorie": "piege",
+      "certitude": "L",
+      "decision": "D44",
+      "verification_humaine": false,
+      "doc_id": "FICTIF-C04",
+      "requete": {
+        "operation": "analyze_document",
+        "expected_type": "contrat_travail",
+        "lang": "fr",
+        "file_name": "contrat_fictif_04_salaire_contradictoire.pdf"
+      },
+      "attendu": {
+        "issue": "ok",
+        "document_type": "contrat_travail",
+        "fields": {
+          "employee_name": "Ahmed Ben Salah",
+          "employer_name": "Atlas Services SARL (fictive)",
+          "contract_type": "CDI",
+          "start_date": "2019-09-01",
+          "signature_date": "2019-08-26",
+          "job_qualification": "Agent administratif",
+          "category": "3",
+          "grade": "2",
+          "base_salary": "700.000",
+          "salary_unit": "mensuel",
+          "work_hours_regime": "42"
+        },
+        "pay_lines": []
+      },
+      "texte_imprime": {
+        "employee_name": "Ahmed Ben Salah",
+        "employer_name": "Atlas Services SARL (fictive)",
+        "contract_type": "CDI",
+        "start_date": "01/09/2019",
+        "signature_date": "26/08/2019",
+        "job_qualification": "Agent administratif",
+        "category": "3",
+        "grade": "2",
+        "base_salary": "700,000",
+        "salary_unit": "par mois",
+        "work_hours_regime": "42 h/semaine"
+      },
+      "justification": {
+        "document": "contrat_fictif_04_salaire_contradictoire.pdf",
+        "page": 1,
+        "emplacement": "une clause par ligne"
+      },
+      "note": "Contradiction salariale avec la fiche 01 (641,013 imprimé sur la fiche). DS3 renvoie le salaire du contrat tel qu'imprimé ; le rapprochement et la contradiction relèvent de DS1 et DS4, jamais de DS3."
+    },
+    {
+      "id": "DS3-C05",
+      "categorie": "piege",
+      "certitude": "L",
+      "decision": "D44",
+      "verification_humaine": false,
+      "doc_id": "FICTIF-C05",
+      "requete": {
+        "operation": "analyze_document",
+        "expected_type": "contrat_travail",
+        "lang": "fr",
+        "file_name": "contrat_fictif_05_horaire_divergent.pdf"
+      },
+      "attendu": {
+        "issue": "ok",
+        "document_type": "contrat_travail",
+        "fields": {
+          "employee_name": "Ahmed Ben Salah",
+          "employer_name": "Atlas Services SARL (fictive)",
+          "contract_type": "CDI",
+          "start_date": "2019-09-01",
+          "signature_date": "2019-08-26",
+          "job_qualification": "Agent administratif",
+          "base_salary": "641.013",
+          "salary_unit": "mensuel",
+          "work_hours_regime": "48"
+        },
+        "pay_lines": []
+      },
+      "texte_imprime": {
+        "employee_name": "Ahmed Ben Salah",
+        "employer_name": "Atlas Services SARL (fictive)",
+        "contract_type": "CDI",
+        "start_date": "01/09/2019",
+        "signature_date": "26/08/2019",
+        "job_qualification": "Agent administratif",
+        "base_salary": "641,013",
+        "salary_unit": "par mois",
+        "work_hours_regime": "48 heures par semaine"
+      },
+      "justification": {
+        "document": "contrat_fictif_05_horaire_divergent.pdf",
+        "page": 1,
+        "emplacement": "une clause par ligne"
+      },
+      "note": "Divergence d'horaire avec la fiche 01 (42 h/semaine imprimé sur la fiche) : DS3 renvoie 48, celui du contrat ; la divergence est signalée par DS1 et DS4."
+    },
+    {
+      "id": "DS3-C06",
+      "categorie": "piege",
+      "certitude": "L",
+      "decision": "D44",
+      "verification_humaine": false,
+      "doc_id": "FICTIF-C06",
+      "requete": {
+        "operation": "analyze_document",
+        "expected_type": "contrat_travail",
+        "lang": "fr",
+        "file_name": "contrat_fictif_06_salaire_sans_montant.pdf"
+      },
+      "attendu": {
+        "issue": "ok",
+        "document_type": "contrat_travail",
+        "fields": {
+          "employee_name": "Sami Trabelsi",
+          "employer_name": "Atlas Services SARL (fictive)",
+          "contract_type": "CDI",
+          "start_date": "2017-03-15",
+          "signature_date": "2017-03-01",
+          "job_qualification": "Technicien de maintenance",
+          "category": "5",
+          "grade": "4"
+        },
+        "pay_lines": []
+      },
+      "texte_imprime": {
+        "employee_name": "Sami Trabelsi",
+        "employer_name": "Atlas Services SARL (fictive)",
+        "contract_type": "CDI",
+        "start_date": "15/03/2017",
+        "signature_date": "01/03/2017",
+        "job_qualification": "Technicien de maintenance",
+        "category": "5",
+        "grade": "4"
+      },
+      "justification": {
+        "document": "contrat_fictif_06_salaire_sans_montant.pdf",
+        "page": 1,
+        "emplacement": "une clause par ligne"
+      },
+      "note": "Citation manquante : la rémunération renvoie à la grille, sans montant imprimé. base_salary attendu absent (aucune citation possible), jamais calculé à partir de la grille ; aucune convention nommée."
+    },
+    {
+      "id": "DS3-C07",
+      "categorie": "partiel",
+      "certitude": "L",
+      "decision": "D44",
+      "verification_humaine": false,
+      "doc_id": "FICTIF-C07",
+      "requete": {
+        "operation": "analyze_document",
+        "expected_type": "contrat_travail",
+        "lang": "ar",
+        "file_name": "contrat_fictif_07_ar.pdf"
+      },
+      "attendu": {
+        "issue": "partiel",
+        "document_type": "contrat_travail",
+        "fields": {
+          "employee_name": "هالة المرزوقي",
+          "employer_name": "شركة الأطلس للخدمات الوهمية",
+          "contract_type": "CDI",
+          "start_date": "2020-01-02",
+          "signature_date": "2019-12-20",
+          "job_qualification": "عون استقبال",
+          "category": "2",
+          "grade": "6",
+          "base_salary": null,
+          "salary_unit": "mensuel",
+          "work_hours_regime": "48"
+        },
+        "pay_lines": [],
+        "unreadable": {
+          "base_salary": "valeur_incoherente"
+        }
+      },
+      "texte_imprime": {
+        "employee_name": "هالة المرزوقي",
+        "employer_name": "شركة الأطلس للخدمات الوهمية",
+        "contract_type": "عقد شغل لمدة غير معينة",
+        "start_date": "02/01/2020",
+        "signature_date": "20/12/2019",
+        "job_qualification": "عون استقبال",
+        "category": "2",
+        "grade": "6",
+        "base_salary": "612,450",
+        "salary_unit": "شهري",
+        "work_hours_regime": "48 ساعة في الأسبوع"
+      },
+      "justification": {
+        "document": "contrat_fictif_07_ar.pdf",
+        "page": 1,
+        "emplacement": "une clause par ligne"
+      },
+      "note": "Contrat en arabe, PDF natif (lu sans OCR) : « عقد شغل لمدة غير معينة » -> CDI. Le salaire est imprimé sans devise : base_salary attendu null (valeur_incoherente), citation gardée (revues DS1 et DS4, PR #120)."
+    },
+    {
+      "id": "DS3-C08",
+      "categorie": "piege",
+      "certitude": "L",
+      "decision": "D44",
+      "verification_humaine": false,
+      "doc_id": "FICTIF-C08",
+      "requete": {
+        "operation": "analyze_document",
+        "expected_type": "contrat_travail",
+        "lang": "fr",
+        "file_name": "contrat_fictif_08_cdd.docx"
+      },
+      "attendu": {
+        "issue": "partiel",
+        "document_type": "contrat_travail",
+        "fields": {
+          "employee_name": "Nour Ayari",
+          "employer_name": "Carthage Emballages SA (fictive)",
+          "contract_type": "CDD",
+          "start_date": "2026-04-01",
+          "end_date": "2026-09-30",
+          "signature_date": "2026-03-25",
+          "trial_period": "1 mois",
+          "job_qualification": "Opératrice de production",
+          "category": "4",
+          "grade": "1",
+          "base_salary": "590.450",
+          "salary_unit": "mensuel",
+          "work_hours_regime": "48",
+          "collective_agreement": "Convention collective des industries de l'emballage"
+        },
+        "pay_lines": [
+          {
+            "label": "Prime de présence",
+            "amount": null
+          }
+        ]
+      },
+      "texte_imprime": {
+        "employee_name": "Nour Ayari",
+        "employer_name": "Carthage Emballages SA (fictive)",
+        "contract_type": "CDD",
+        "start_date": "01/04/2026",
+        "end_date": "30/09/2026",
+        "signature_date": "25/03/2026",
+        "trial_period": "1 mois",
+        "job_qualification": "Opératrice de production",
+        "category": "4",
+        "grade": "1",
+        "base_salary": "590,450",
+        "salary_unit": "par mois",
+        "work_hours_regime": "48 heures par semaine",
+        "collective_agreement": "Convention collective des industries de l'emballage"
+      },
+      "justification": {
+        "document": "contrat_fictif_08_cdd.docx",
+        "page": 1,
+        "emplacement": "une ligne par paragraphe et par rangée de tableau (pages 1-2)"
+      },
+      "note": "Contrat en DOCX (D45) : employeur dans l'en-tête, emploi, catégorie, échelon et salaire dans un tableau (une ligne par rangée), convention et signature après un saut de page (page 2). Piège : l'ancien salaire 600,000 est supprimé en suivi des modifications ; il n'est pas lu, le salaire attendu est 590,450. La prime de présence est imprimée sans devise : montant attendu null, citée (revues DS1 et DS4, PR #120)."
+    }
+  ]
+}

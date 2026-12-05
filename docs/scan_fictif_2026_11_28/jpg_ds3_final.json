@@ -1,0 +1,290 @@
+{
+  "contract_version": "ds3.v2",
+  "request_id": "case-e2e-e573ebbf-9872-48d8-bf37-856373c8ff62",
+  "status": "ok",
+  "refus": null,
+  "computed_by": "document_intelligence.service",
+  "mode": "live",
+  "operation": "analyze_document",
+  "card_id": "case-ocr-fictif",
+  "document_id": "scan-jpg",
+  "citations": [
+    {
+      "citation_id": "p1_l4",
+      "document_id": "scan-jpg",
+      "page": 1,
+      "bbox": [
+        60.8,
+        134.6,
+        440.6,
+        153.0
+      ],
+      "excerpt": "Nom : Ahmed Ben Salah  Date d'entree : 01/09/2019"
+    },
+    {
+      "citation_id": "p1_l3",
+      "document_id": "scan-jpg",
+      "page": 1,
+      "bbox": [
+        60.5,
+        113.8,
+        412.2,
+        133.2
+      ],
+      "excerpt": "Employeur fictif DS4  Periode : Mars 2026"
+    },
+    {
+      "citation_id": "p1_l5",
+      "document_id": "scan-jpg",
+      "page": 1,
+      "bbox": [
+        61.6,
+        157.0,
+        439.6,
+        175.0
+      ],
+      "excerpt": "Anciennete : 6 ans 6 mois  Categorie : 3 - Echelon : 2"
+    },
+    {
+      "citation_id": "p1_l6",
+      "document_id": "scan-jpg",
+      "page": 1,
+      "bbox": [
+        61.2,
+        180.4,
+        407.2,
+        199.1
+      ],
+      "excerpt": "Emploi : Ouvrier qualifie  Statut : Permanent"
+    },
+    {
+      "citation_id": "p1_l7",
+      "document_id": "scan-jpg",
+      "page": 1,
+      "bbox": [
+        61.9,
+        201.6,
+        424.4,
+        218.9
+      ],
+      "excerpt": "Paiement : Mensuel  Horaire : 48 h/semaine"
+    },
+    {
+      "citation_id": "p1_l9",
+      "document_id": "scan-jpg",
+      "page": 1,
+      "bbox": [
+        63.4,
+        266.0,
+        501.8,
+        285.1
+      ],
+      "excerpt": "Salaire de base  500,000"
+    },
+    {
+      "citation_id": "p1_l12",
+      "document_id": "scan-jpg",
+      "page": 1,
+      "bbox": [
+        63.7,
+        331.6,
+        502.6,
+        352.4
+      ],
+      "excerpt": "Salaire brut  592,000"
+    },
+    {
+      "citation_id": "p1_l13",
+      "document_id": "scan-jpg",
+      "page": 1,
+      "bbox": [
+        64.1,
+        353.5,
+        498.2,
+        374.4
+      ],
+      "excerpt": "Retenue CNSS  54,000"
+    },
+    {
+      "citation_id": "p1_l10",
+      "document_id": "scan-jpg",
+      "page": 1,
+      "bbox": [
+        62.6,
+        288.4,
+        496.8,
+        308.2
+      ],
+      "excerpt": "Prime de transport  56,000"
+    },
+    {
+      "citation_id": "p1_l11",
+      "document_id": "scan-jpg",
+      "page": 1,
+      "bbox": [
+        63.4,
+        309.6,
+        497.5,
+        330.1
+      ],
+      "excerpt": "Prime de presence  36,000"
+    }
+  ],
+  "result": {
+    "document_type": "fiche_de_paie",
+    "document_type_confidence": 0.95,
+    "languages": [
+      "fr"
+    ],
+    "page_count": 1,
+    "complete": true,
+    "summary": "Fiche de paie du 2026-03-01 au 2026-03-31, catégorie 3, échelon 2.",
+    "fields": {
+      "employee_name": {
+        "value": "Ahmed Ben Salah",
+        "value_type": "texte",
+        "confidence": 0.9721,
+        "citation_id": "p1_l4",
+        "unreadable_reason": null,
+        "currency": null
+      },
+      "period_start": {
+        "value": "2026-03-01",
+        "value_type": "date",
+        "confidence": 0.9883,
+        "citation_id": "p1_l3",
+        "unreadable_reason": null,
+        "currency": null
+      },
+      "period_end": {
+        "value": "2026-03-31",
+        "value_type": "date",
+        "confidence": 0.9883,
+        "citation_id": "p1_l3",
+        "unreadable_reason": null,
+        "currency": null
+      },
+      "hire_date": {
+        "value": "2019-09-01",
+        "value_type": "date",
+        "confidence": 0.9721,
+        "citation_id": "p1_l4",
+        "unreadable_reason": null,
+        "currency": null
+      },
+      "seniority_years_printed": {
+        "value": "6 ans 6 mois",
+        "value_type": "texte",
+        "confidence": 0.946,
+        "citation_id": "p1_l5",
+        "unreadable_reason": null,
+        "currency": null
+      },
+      "category": {
+        "value": "3",
+        "value_type": "texte",
+        "confidence": 0.946,
+        "citation_id": "p1_l5",
+        "unreadable_reason": null,
+        "currency": null
+      },
+      "sub_category": {
+        "value": null,
+        "value_type": "texte",
+        "confidence": 0.0,
+        "citation_id": null,
+        "unreadable_reason": "absent_du_document",
+        "currency": null
+      },
+      "grade": {
+        "value": "2",
+        "value_type": "entier",
+        "confidence": 0.946,
+        "citation_id": "p1_l5",
+        "unreadable_reason": null,
+        "currency": null
+      },
+      "job_qualification": {
+        "value": "Ouvrier qualifie",
+        "value_type": "texte",
+        "confidence": 0.9885,
+        "citation_id": "p1_l6",
+        "unreadable_reason": null,
+        "currency": null
+      },
+      "employment_status": {
+        "value": "permanent",
+        "value_type": "enum",
+        "confidence": 0.9885,
+        "citation_id": "p1_l6",
+        "unreadable_reason": null,
+        "currency": null
+      },
+      "pay_mode": {
+        "value": "mensuel",
+        "value_type": "enum",
+        "confidence": 0.9961,
+        "citation_id": "p1_l7",
+        "unreadable_reason": null,
+        "currency": null
+      },
+      "work_hours_regime": {
+        "value": "48",
+        "value_type": "entier",
+        "confidence": 0.9961,
+        "citation_id": "p1_l7",
+        "unreadable_reason": null,
+        "currency": null
+      },
+      "base_salary": {
+        "value": "500.000",
+        "value_type": "montant",
+        "confidence": 0.9762,
+        "citation_id": "p1_l9",
+        "unreadable_reason": null,
+        "currency": "TND"
+      },
+      "gross_salary": {
+        "value": "592.000",
+        "value_type": "montant",
+        "confidence": 0.9839,
+        "citation_id": "p1_l12",
+        "unreadable_reason": null,
+        "currency": "TND"
+      },
+      "cnss_employee": {
+        "value": "54.000",
+        "value_type": "montant",
+        "confidence": 0.9977,
+        "citation_id": "p1_l13",
+        "unreadable_reason": null,
+        "currency": "TND"
+      }
+    },
+    "pay_lines": [
+      {
+        "label": "Prime de transport",
+        "amount": "56.000",
+        "confidence": 0.9965,
+        "citation_id": "p1_l10",
+        "unreadable_reason": null
+      },
+      {
+        "label": "Prime de presence",
+        "amount": "36.000",
+        "confidence": 0.9991,
+        "citation_id": "p1_l11",
+        "unreadable_reason": null
+      }
+    ],
+    "tables": []
+  },
+  "warnings": [
+    "OCR (paddleocr-ppocrv5) : 1 zone(s) lue(s), 14 ligne(s) ajoutée(s) ; langue retenue pour le document : ar."
+  ],
+  "ds3_code": null,
+  "meta": {
+    "pipeline_version": "ds3-extract-0.1.0",
+    "processing_ms": 12163
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "evaluation": "run_gemini_eval",
+  "date": "2026-12-02",
+  "jeu_de_reference": "ds3_golden_tableurs.v0.json",
+  "jeu_de_reference_sha256": "222036e5c2f1152d9c8e744bfe6438c273b8e1515b2be3be653cad2f72a96c0e",
+  "modele": "gemini-3.5-flash",
+  "ocr_dans_le_processus": false,
+  "commit": "088a8cc",
+  "cas": [
+    {
+      "id": "DS3-X01",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 12048,
+      "gemini": {
+        "appels": 1,
+        "reponses_du_cache": 0,
+        "appels_doubles_abandonnes": 0,
+        "latence_ms": 4281,
+        "jetons": 1789,
+        "cout_usd": 0.007326
+      },
+      "champs": {
+        "employee_name": "correct",
+        "period_start": "correct",
+        "period_end": "correct",
+        "hire_date": "correct",
+        "seniority_years_printed": "correct",
+        "category": "correct",
+        "sub_category": "correct",
+        "grade": "correct",
+        "job_qualification": "correct",
+        "employment_status": "correct",
+        "pay_mode": "correct",
+        "work_hours_regime": "correct",
+        "base_salary": "correct",
+        "gross_salary": "correct",
+        "cnss_employee": "correct",
+        "pay_lines[Prime de transport]": "correct"
+      }
+    },
+    {
+      "id": "DS3-X02",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 8387,
+      "gemini": {
+        "appels": 1,
+        "reponses_du_cache": 0,
+        "appels_doubles_abandonnes": 0,
+        "latence_ms": 4187,
+        "jetons": 1771,
+        "cout_usd": 0.007314
+      },
+      "champs": {
+        "employee_name": "correct",
+        "period_start": "correct",
+        "period_end": "correct",
+        "hire_date": "correct",
+        "seniority_years_printed": "correct",
+        "category": "correct",
+        "sub_category": "correct",
+        "grade": "correct",
+        "job_qualification": "correct",
+        "employment_status": "correct",
+        "pay_mode": "correct",
+        "work_hours_regime": "correct",
+        "base_salary": "correct",
+        "gross_salary": "correct",
+        "cnss_employee": "correct",
+        "pay_lines[Prime de transport]": "correct"
+      }
+    }
+  ],
+  "statuts_attendus": "2/2",
+  "totaux": {
+    "correct": 32,
+    "faux": 0,
+    "silence": 0,
+    "invention": 0
+  },
+  "totaux_champs": {
+    "correct": 30,
+    "faux": 0,
+    "silence": 0,
+    "invention": 0
+  },
+  "totaux_primes": {
+    "correct": 2,
+    "faux": 0,
+    "silence": 0,
+    "invention": 0
+  },
+  "primes_notees": true,
+  "champs_notes": 32,
+  "temps_ds3": {
+    "n": 2,
+    "mediane_ms": 10217,
+    "p95_ms": 12048,
+    "max_ms": 12048,
+    "sous_20_s": "2/2",
+    "methode": "temps du service DS3 seul (meta.processing_ms), hors DS1 et réseau ; P95 au rang le plus proche"
+  },
+  "gemini": {
+    "modele_demande": [
+      "gemini-3.5-flash"
+    ],
+    "modele_qui_a_repondu": [
+      "gemini-3.6-flash"
+    ],
+    "niveau_de_reflexion": [
+      "low"
+    ],
+    "temperature": [
+      0.0
+    ],
+    "appels": 2,
+    "appels_en_echec": 0,
+    "appels_doubles_abandonnes": 0,
+    "reponses_du_cache": 0,
+    "jetons_entree": 2320,
+    "jetons_sortie": 1240,
+    "jetons_reflexion": null,
+    "cout_usd_total": 0.01464,
+    "cout_est_un_minimum": false,
+    "cout_usd_par_document": 0.00732,
+    "latence_gemini": {
+      "n": 2,
+      "mediane_ms": 4234,
+      "p95_ms": 4281,
+      "max_ms": 4281,
+      "sous_20_s": "2/2",
+      "methode": "durée de chaque appel à Gemini (réseau compris), sans la lecture ni la vérification"
+    },
+    "tarif": "tarif payant publié par Google (gemini_call.PRICES_USD_PER_M), réflexion comptée comme la sortie, sur les appels qui ont répondu ; une requête abandonnée ou en échec peut aussi être facturée, sans que l'API en donne les jetons"
+  }
+}

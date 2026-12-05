@@ -1,0 +1,25 @@
+{
+  "contract_version": "ds3.v2",
+  "request_id": "case-e2e-5e6c4cc0-60f3-419f-bd4e-b530937bd2a1",
+  "status": "erreur",
+  "refus": null,
+  "erreur": {
+    "type": "TIMEOUT",
+    "message_fr": "Lecture du document en cours : réessayez dans quelques instants.",
+    "message_ar": "قراءة الوثيقة جارية: أعد المحاولة بعد لحظات."
+  },
+  "computed_by": "document_intelligence.service",
+  "mode": "live",
+  "operation": "analyze_document",
+  "card_id": "case-ocr-fictif",
+  "document_id": "scan-jpg",
+  "citations": [],
+  "result": null,
+  "warnings": [],
+  "ds3_code": "TIMEOUT",
+  "retryable": true,
+  "meta": {
+    "pipeline_version": "ds3-extract-0.1.0",
+    "processing_ms": 71
+  }
+}

@@ -1,0 +1,65 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Environnement virtuel ---
+venv/
+.venv/
+env/
+
+# --- Secrets ---
+.env
+
+# --- Système ---
+.DS_Store
+Thumbs.db
+
+# --- Éditeurs ---
+.vscode/
+.idea/
+
+# --- Sorties temporaires ---
+*.log
+
+# --- Couverture ---
+.coverage
+htmlcov/
+
+# --- Packaging / build (tous rôles) ---
+*.egg-info/
+build/
+dist/
+
+# --- Notebooks ---
+.ipynb_checkpoints/
+
+# --- Secrets (variantes) : garder seulement un modèle .env.example ---
+.env.*
+!.env.example
+
+# --- Éditeurs (complément) ---
+*.swp
+*~
+
+# --- Évaluation Track B : seul le rapport de référence (baseline) est versionné ---
+src/track_b_accounting/evaluation/results/eval_*
+# DS2 : vecteurs Gemini du corpus, recalculés localement (D28)
+data/processed/legal_corpus/embeddings/
+# DS2 : diagnostics et relevés locaux (sorties .txt, revues), jamais versionnés (BRIEF_DS2) ;
+# les scripts versionnés vivent dans src/legal_retrieval/tools/
+tools/ds2_releves/
+
+# Local verification outputs and case-scoped demo document copies
+/tmp/
+/src/document_intelligence/evaluation/demo_live/ds3_stockage/cards/case-e2e-payroll-001/
+
+# --- Poids binaires de modèles locaux et index denses (toujours hors dépôt) ---
+*.onnx
+*.onnx.data
+*.bin
+*.safetensors
+*.npy

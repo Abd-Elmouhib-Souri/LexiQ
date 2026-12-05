@@ -1,0 +1,15 @@
+{
+  "base_main": "46d7ea30304d3d4d7d2c30373c747b3ca44c34e9",
+  "document": "doc-company-payslip-01",
+  "data": "fictitious",
+  "run": "Gemini réel, puis fonctions API Python DS1 et Track B local ; confirmations de recette scriptées.",
+  "limits": "Pas de validation juridique humaine ni de mesure de performance de production.",
+  "pdf_sha256": "03553b2173034b8ad879563108398e82e0d2861524a4547a856008a3203c7cd0",
+  "export_text": "Fins des fichiers texte normalisées à un saut de ligne.",
+  "evidence_sha256": {
+    "ds3.json": "debfe9e38376648d17687d2076cd02c87c2a8e6dde6ca46d1f2f1900777cf003",
+    "rapport_ar.txt": "aa95b27ca249b3b4d0cbbeb6917fce093657099792595f51f22b1d89627a9334",
+    "rapport_fr.txt": "70a749c7a4b722717733ce1020579084cb3e1831312c0a3e994762936afec333",
+    "summary.json": "d18918cee7ea5e16780424328a6d4a2242062b5f893ab1c0e06c226f53f8c56a"
+  }
+}

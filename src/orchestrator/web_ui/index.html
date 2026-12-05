@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>9anoun DS1 · Assistant juridique</title>
+  <style>
+    :root { font-family: Inter, system-ui, sans-serif; color: #172033; background: #f5f7fb; }
+    body { margin: 0; padding: 36px 16px; } main { max-width: 850px; margin: auto; }
+    header { margin-bottom: 24px; } h1 { margin: 0; color: #0b4d53; } .note { color: #526077; }
+    .card { background: #fff; border: 1px solid #dce2ee; border-radius: 14px; padding: 22px; box-shadow: 0 8px 22px #23314a10; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    label { display: grid; gap: 6px; font-size: .9rem; font-weight: 600; color: #35425a; }
+    input, textarea, select, button { font: inherit; padding: 10px; border-radius: 8px; border: 1px solid #bbc5d6; }
+    textarea { resize: vertical; min-height: 54px; }
+    button { background: #0b6e69; color: #fff; border: 0; cursor: pointer; margin-top: 18px; font-weight: 700; }
+    button:hover { background: #075954; }
+    .result-card { border-left: 5px solid #0b6e69; background: #ecfaf7; padding: 16px; border-radius: 8px; }
+    .error { border-left-color: #b42318; background: #fff0ef; } code { background: #e9edf5; padding: 2px 5px; border-radius: 4px; }
+    ul { padding-left: 20px; } .citation { font-size: .9rem; color: #435169; }
+    #history { margin-top: 22px; } .history-row { border-top: 1px solid #e2e8f0; padding: 10px 0; font-size: .9rem; }
+    .small-button { margin: 10px 6px 0 0; padding: 8px 11px; font-size: .9rem; }
+    .reject { background: #9f2d24; }
+    .review { margin-top: 16px; padding: 14px; border: 1px solid #b8d8d2; border-radius: 8px; background: #f4fffc; }
+    .review-row { padding: 9px 0; border-top: 1px solid #d9e9e5; }
+    .review-row:first-of-type { border-top: 0; }
+    .review-required { color: #9a6700; } .review-unavailable { color: #9f2d24; }
+    .ds5-form { margin-top: 14px; padding-top: 12px; border-top: 1px solid #b8d8d2; }
+  </style>
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', system-ui, sans-serif; color: #233a39; background: #f3f5f1; }
+    * { box-sizing: border-box; }
+    body { padding: 0 24px 48px; line-height: 1.6; }
+    main { max-width: 1120px; }
+    header { padding: 30px 0 34px; margin-bottom: 0; }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 22px; border-bottom: 1px solid #d6dfd8; }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 750; letter-spacing: -.8px; color: #163f36; }
+    .brand-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #194c40; color: #e4edb9; font-family: Georgia, serif; font-size: 27px; }
+    .badge { font-size: 12px; font-weight: 600; border: 1px solid #cbd8ca; border-radius: 99px; padding: 5px 12px; color: #52694f; background: #eaf0e4; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 2px; color: #6c7d65; font-size: 11px; font-weight: 700; margin: 30px 0 8px; }
+    h1 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: clamp(32px, 4vw, 46px); line-height: 1.15; letter-spacing: -1.4px; color: #173f35; }
+    h2 { font-size: 20px; letter-spacing: -.4px; margin: 0 0 6px; }
+    h3 { font-size: 18px; } h4 { font-size: 16px; }
+    .note { font-size: 14px; color: #6b7b77; margin: 8px 0 24px; max-width: 760px; }
+    header .note { margin-bottom: 0; font-size: 15px; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1fr) 264px; gap: 22px; align-items: start; }
+    .workspace > *, .grid > *, label { min-width: 0; }
+    .card { border: 1px solid #dfe5dd; border-radius: 18px; padding: 30px; box-shadow: 0 4px 16px #183e2a04; }
+    .section-heading { display: flex; align-items: center; gap: 12px; }
+    .step { border-radius: 9px; background: #edf2e9; color: #638153; padding: 3px 9px; font-size: 12px; font-weight: 700; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+    #chatForm > .grid > label:first-child { grid-column: 1 / -1; }
+    label { font-size: 12px; font-weight: 650; color: #455b53; gap: 8px; }
+    input, select, textarea { width: 100%; min-width: 0; max-width: 100%; border: 1px solid #d4ded5; background: #fcfdfb; border-radius: 9px; padding: 12px 13px; color: #27423a; font-size: 14px; transition: border-color .15s, box-shadow .15s; }
+    select { text-overflow: ellipsis; height: 47px; padding-right: 24px; }
+    textarea { min-height: 120px; line-height: 1.6; }
+    input::placeholder, textarea::placeholder { color: #97a29b; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #688773; box-shadow: 0 0 0 3px #6f98721a; }
+    select:disabled { background: #f1f3ef; color: #97a29b; }
+    button { background: #204e40; font-size: 13px; border-radius: 9px; padding: 13px 20px; margin-top: 24px; transition: background .15s, transform .15s; }
+    button:hover { background: #143d31; transform: translateY(-1px); }
+    button:focus-visible { outline: 3px solid #a2b988; outline-offset: 3px; }
+    button:disabled { opacity: .6; cursor: wait; transform: none; }
+    .form-footer { margin-top: 16px; font-size: 11px; color: #88958a; }
+    .guide { padding: 24px; background: #e9eee3; border: 1px solid #dce4d3; border-radius: 16px; }
+    .guide h2 { font-family: Georgia, serif; font-size: 23px; font-weight: 400; color: #385138; }
+    .guide ol { padding-left: 20px; margin: 22px 0; }
+    .guide li { padding: 0 0 18px 4px; font-size: 13px; color: #64735f; }
+    .guide strong { display: block; color: #3c5137; font-size: 13px; margin-bottom: 3px; }
+    .guide-foot { font-size: 11px; color: #76836c; border-top: 1px solid #d0dbc7; padding-top: 16px; }
+    #chatResult:not(:empty) { margin-top: 26px; overflow-wrap: anywhere; }
+    .result-card { background: #f4f8f1; border: 1px solid #d8e3d0; border-left: 3px solid #7b9869; padding: 20px; border-radius: 12px; }
+    .error { background: #fff6f2; border-color: #ecdcd0; border-left-color: #c58461; }
+    .review { background: #fff; border-color: #dce5d6; padding: 20px; border-radius: 12px; }
+    .review-row { padding: 14px 0; } .review-row label { gap: 5px; }
+    input[type=checkbox] { width: 16px; height: 16px; accent-color: #426a45; vertical-align: middle; margin-right: 7px; }
+    .citation { color: #7a8878; font-size: 12px; line-height: 1.7; }
+    .ds5-form { padding-top: 20px; margin-top: 24px; }
+    #history { margin-top: 24px; }
+    #history h2 { font-size: 16px; } #history .note { font-size: 12px; margin-bottom: 16px; }
+    .history-row { padding: 14px 0; font-size: 12px; overflow-wrap: anywhere; }
+    code { background: #eaf0e5; color: #53694c; font-size: 11px; }
+    #historyEvents { font-size: 13px; color: #7c8979; }
+    @media (max-width: 900px) { .workspace { grid-template-columns: minmax(0, 1fr); } .guide { display: none; } }
+    @media (max-width: 540px) { body { padding: 0 14px 28px; } .card { padding: 22px 18px; } .grid { grid-template-columns: minmax(0, 1fr); } .badge { font-size: 10px; } h1 { letter-spacing: -.8px; } button { width: 100%; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+  <style>
+    :root { color-scheme:dark; font-family:'Segoe UI',system-ui,sans-serif; background:#101413; color:#e9ece6; }
+    body { background:radial-gradient(ellipse at 90% 0%,#334c332d,transparent 45%),#101413; padding:0 40px 60px; }
+    main { max-width:1240px; }
+    header { padding:25px 0 42px; }
+    .brand-row { border-color:#303831; padding-bottom:22px; }
+    .brand { color:#f0f2e9; letter-spacing:-1px; font-size:27px; }
+    .brand-icon { background:#d4ee8c; color:#1a2418; border-radius:13px; width:44px; height:44px; }
+    .brand span:last-child { color:#99a393 !important; }
+    .badge { color:#c6d0bc; border-color:#394332; background:#20281e; padding:6px 14px; }
+    .badge:before { content:''; display:inline-block; width:6px; height:6px; margin-right:8px; background:#c6ed83; border-radius:50%; }
+    .eyebrow { color:#bcce9c; letter-spacing:2.5px; margin:37px 0 14px; }
+    h1 { font-family:Georgia,serif; color:#f2f0e5; font-size:clamp(40px,5.5vw,70px); letter-spacing:-2.6px; max-width:850px; }
+    header .note { color:#a6b0a4; margin-top:18px; font-size:16px; }
+    .workspace { grid-template-columns:minmax(0,1fr) 270px; gap:24px; }
+    .card { background:#1a201d; border:1px solid #343e35; border-radius:22px; padding:32px; box-shadow:0 16px 45px #00000017; }
+    .section-heading { gap:12px; margin-bottom:8px; }
+    .section-heading h2 { color:#f0f2e9; font-size:21px; font-weight:600; }
+    .step { color:#d1e8a9; background:#313c28; border:1px solid #465438; border-radius:8px; padding:3px 9px; }
+    .note { color:#a7b1a4; line-height:1.75; }
+    label { color:#c2ccbd; font-size:12px; font-weight:600; }
+    input,select,textarea { color:#f0f2eb; background:#121814; border:1px solid #3e493d; border-radius:11px; padding:13px 15px; }
+    select { height:49px; }
+    textarea { min-height:126px; font-size:15px; }
+    textarea::placeholder,input::placeholder { color:#7f8c7a; }
+    select:disabled { background:#161c17; color:#818b7b; }
+    input:focus,select:focus,textarea:focus { border-color:#c1dc85; box-shadow:0 0 0 3px #c1dc8515; }
+    button { color:#172211; background:#d4ed99; font-weight:700; border-radius:11px; padding:14px 20px; box-shadow:0 3px 0 #00000018; }
+    button:hover { background:#e2f7b4; }
+    button:disabled { opacity:.5; }
+    #sendChat { background:#d4ed99; min-width:205px; }
+    #retryUpload { color:#d6e6bd; background:#2a3627; border:1px solid #536348; }
+    #uploadDocument { background:#d4ed99; }
+    #chatForm > label:has(#uploadFile) { margin-top:26px; padding:20px 20px 0; border:1px dashed #5c6c4e; border-bottom:0; border-radius:14px 14px 0 0; background:#20291e; }
+    #uploadFile { background:#20291e; border:0; padding:14px 0 20px; color:#b4c3a5; }
+    #uploadFile::file-selector-button { font:inherit; padding:9px 14px; margin-right:14px; border:1px solid #66784e; border-radius:8px; color:#e2efd0; background:#35442b; cursor:pointer; }
+    #uploadStatus { color:#c1d6a4; font-size:13px; line-height:1.65; }
+    .form-footer { color:#929f89; border-top:1px solid #354030; padding-top:18px; font-size:11px; }
+    .guide { background:linear-gradient(155deg,#2d3b25,#20291f); border:1px solid #4b5d3b; border-radius:20px; padding:27px; position:sticky; top:24px; }
+    .guide h2 { color:#e3edce; font-size:28px; line-height:1.35; }
+    .guide ol { counter-reset:journey; list-style:none; padding:0; margin:30px 0 10px; }
+    .guide li { position:relative; padding:0 0 25px 34px; color:#afbea0; font-size:12px; }
+    .guide li:before { counter-increment:journey; content:counter(journey,decimal-leading-zero); position:absolute; left:0; top:0; color:#d5edaa; font-size:11px; font-weight:700; }
+    .guide strong { color:#e1e9d3; font-size:13px; }
+    .guide-foot { color:#a5b696; border-color:#47563a; line-height:1.8; }
+    .result-card { background:#202b20; border-color:#4e643e; border-left:3px solid #c4e38d; color:#e3ead8; padding:25px; }
+    .error { background:#30251f; border-color:#73513e; border-left-color:#e7ae7d; }
+    .review { color:#e0e7d7; background:#172017; border-color:#4b5c40; padding:24px; }
+    .review-row { border-color:#34452d; }
+    .review-row label { color:#d3dfc3; }
+    .citation { color:#aabc99; }
+    .review-required { color:#e8c992; } .review-unavailable { color:#edb0a0; }
+    .ds5-form { border-color:#435738; }
+    code { color:#c2d8aa; background:#2b3825; border-radius:5px; }
+    .history-row { color:#abb8a0; border-color:#34412e; }
+    #historyEvents { color:#a6b49b; }
+    .reject { background:#743f36; color:#f5ded4; }
+    #caseIntegration { background:linear-gradient(110deg,#1c251c,#1a201d); }
+    [hidden] { display:none !important; }
+    @media(max-width:900px) { .workspace { grid-template-columns:minmax(0,1fr); } .guide { display:none; } body { padding:0 22px 36px; } }
+    @media(max-width:540px) { body { padding:0 12px 24px; } .card { padding:22px 18px; } h1 { font-size:42px; letter-spacing:-1.4px; } .brand span:last-child { display:none; } .brand-row { gap:8px; } .grid { grid-template-columns:minmax(0,1fr); } button { width:100%; } }
+  </style>
+  <style>
+    :root { color-scheme:dark; background:#0f1318; color:#e5e7eb; }
+    body { background:radial-gradient(ellipse at 90% 12%,#a6885520,transparent 38%),#0f1318; padding:0 38px 48px; }
+    main { max-width:1240px; }
+    header { padding:22px 0 36px; }
+    .brand-row { border-color:#ffffff14; padding-bottom:20px; }
+    a.brand { text-decoration:none; color:#f4f1ea; }
+    .brand-icon { background:#d4bd91; color:#25211a; border-radius:10px; }
+    .brand-caption { font-size:11px; letter-spacing:.2px; color:#a9adb3 !important; font-weight:400; margin-left:7px; }
+    nav { display:flex; gap:25px; }
+    nav a { color:#b7bbc2; text-decoration:none; font-size:12px; padding:8px 0; }
+    nav a:hover { color:#e5cda0; }
+    .badge { background:#ffffff05; border-color:#ffffff1f; color:#bec3c9; font-size:10px; }
+    .badge:before { background:#d4bd91; }
+    .hero-line { display:flex; align-items:center; justify-content:space-between; padding:15px 0 5px; }
+    .eyebrow { color:#c4ad84; font-size:10px; margin-top:25px; letter-spacing:2.3px; }
+    h1 { font-size:clamp(38px,4.8vw,62px); letter-spacing:-2px; line-height:1.1; color:#f3f1eb; }
+    h1 em { font-weight:400; color:#cbb48b; }
+    header .note { color:#9fa6af; font-size:14px; margin-top:20px; }
+    .hero-mark { font:italic 170px Georgia,serif; color:#d4bd911a; padding:0 50px; user-select:none; }
+    .workspace { display:block; }
+    .card { background:#181d24; border-color:#ffffff14; box-shadow:0 20px 50px #00000020; border-radius:17px; padding:28px; }
+    .section-heading h2 { font-size:19px; color:#f0f0ed; }
+    .panel-icon { display:grid; place-items:center; width:30px; height:30px; color:#d9c39c; background:#d9c39c12; border:1px solid #d9c39c29; border-radius:8px; font-size:19px; }
+    .panel-caption { margin-left:auto; color:#8f99a6; font-size:11px; }
+    .note { color:#9da6b2; font-size:13px; }
+    .analysis-layout { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr); gap:30px; margin-top:25px; }
+    .question-panel { min-width:0; }
+    .question-panel .grid { gap:19px 16px; }
+    .question-panel .grid > label:first-child { grid-column:1 / -1; }
+    label { color:#bec5cf; font-weight:500; font-size:12px; }
+    textarea,select,input { background:#11161d; border-color:#36404c; color:#e4e8ed; border-radius:9px; }
+    textarea { min-height:146px; }
+    textarea::placeholder { color:#788493; }
+    select:disabled { background:#141a22; color:#727e8c; }
+    textarea:focus,input:focus,select:focus { border-color:#bdab8c; box-shadow:0 0 0 3px #bdab8c12; }
+    button,#sendChat,#uploadDocument { background:#d5be97; color:#211e18; padding:13px 18px; font-size:12px; border-radius:8px; }
+    button:hover,#sendChat:hover,#uploadDocument:hover { background:#e5d2b0; }
+    button span { margin-left:18px; }
+    #sendChat { margin-top:24px; }
+    .document-panel { padding:25px; border:1px solid #a1a9b526; border-radius:12px; background:linear-gradient(145deg,#232a32,#1b222a); min-width:0; }
+    .upload-kicker { margin:0 0 15px; font-size:9px; letter-spacing:2px; color:#b2bbc7; }
+    .document-symbol { width:42px; height:45px; font-size:30px; color:#ddcba9; margin-bottom:14px; }
+    .document-panel h3 { font:25px/1.3 Georgia,serif; color:#f0ece4; margin:0 0 12px; }
+    .document-panel .note { font-size:12px; line-height:1.7; margin-bottom:20px; }
+    .document-panel label { font-size:11px; }
+    #uploadFile { padding:13px 0 0; background:transparent; border:0; font-size:11px; color:#c2cad5; }
+    #uploadFile::file-selector-button { background:#111820; color:#d6dce5; border:1px solid #54606d; padding:8px 10px; border-radius:6px; font-size:11px; }
+    #uploadDocument { width:100%; margin-top:20px; }
+    #retryUpload { background:#323c48; border-color:#596574; color:#e5e9ef; width:100%; }
+    .upload-hint { font-size:10px; color:#9ca8b6; line-height:1.8; margin-bottom:0; }
+    #uploadStatus { color:#d9c6a5; font-size:12px; }
+    .form-footer { border-color:#ffffff12; margin-top:28px; padding-top:17px; color:#8f99a6; }
+    .form-footer span { color:#c9b38e; margin-right:8px; }
+    .reading-state { display:flex; align-items:center; gap:16px; padding:24px; border:1px solid #6b5e44; border-radius:12px; background:#d5be970b; }
+    .reading-spinner { width:24px; height:24px; flex-shrink:0; border:2px solid #d5be9733; border-top-color:#d5be97; border-radius:50%; animation:reading-spin 1s linear infinite; }
+    .reading-state p { color:#aeb7c2; font-size:12px; margin:6px 0 0; }
+    @keyframes reading-spin { to { transform:rotate(360deg); } }
+    @media(prefers-reduced-motion:reduce) { .reading-spinner { animation:none; } }
+    .step { background:#d5be9714; border-color:#d5be9730; color:#d5be97; }
+    #caseIntegration { background:#181d24; }
+    .result-card { background:#1e2b29; color:#e0e7e3; border-color:#405f54; border-left-color:#a6c9ac; }
+    .result-card.error { background:#302620; border-color:#755640; border-left-color:#d4ad85; }
+    .review { background:#161e24; border-color:#3c4b55; }
+    .review-row,.ds5-form { border-color:#35414b; }
+    code { color:#d8c7a8; background:#d8c7a812; }
+    .citation { color:#a5b7bd; }
+    .source-link { display:inline-block; margin:8px 0 4px 10px; color:#ead4ae; border:1px solid #796a50; border-radius:6px; padding:4px 9px; text-decoration:none; font-size:12px; }
+    .source-link:hover { background:#d5be971a; }
+    #dossierWorkspace { margin-bottom:25px; }
+    .dossier-layout { display:grid; grid-template-columns:1fr 1fr; gap:25px; margin-top:22px; }
+    .dossier-layout label { margin-bottom:16px; }
+    .dossier-piece { padding:14px 0; border-top:1px solid #39434d; overflow-wrap:anywhere; }
+    .dossier-piece select { margin-top:8px; }
+    .dossier-piece button { margin-top:10px; }
+    .dossier-status { color:#d7c29d; font-size:13px; }
+    @media(max-width:700px) { .dossier-layout { grid-template-columns:1fr; } }
+    #historyEvents,.history-row { color:#a6afbb; border-color:#343e4a; }
+    @media(max-width:900px) { .brand-caption,nav { display:none; } .analysis-layout { grid-template-columns:minmax(0,1fr); } .document-panel { padding:22px; } .hero-mark { font-size:120px; padding:0 15px; } }
+    @media(max-width:540px) { body { padding:0 14px 24px; } .card { padding:22px 18px; } .hero-mark,.panel-caption { display:none; } h1 { font-size:39px; } .brand { font-size:24px; } .badge { font-size:9px; padding:5px 8px; } .grid { grid-template-columns:minmax(0,1fr); } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand-row"><a class="brand" href="#chat" aria-label="9anoun — espace d’analyse"><span class="brand-icon" aria-hidden="true">§</span>9anoun<span class="brand-caption">Intelligence juridique & paie</span></a><nav aria-label="Navigation principale"><a href="#dossierWorkspace">Mon dossier</a><a href="#chat">Espace d’analyse</a><a href="#history">Activité</a></nav><span class="badge">Démonstration locale</span></div>
+    <div class="hero-line"><div><p class="eyebrow">L’essentiel, documenté.</p>
+    <h1>Vos documents.<br><em>Une analyse éclairée.</em></h1>
+    <p class="note">Interrogez vos pièces, retrouvez les sources et préparez vos décisions.</p></div><div class="hero-mark" aria-hidden="true">§</div></div>
+  </header>
+  <section class="card" id="dossierWorkspace">
+    <div class="section-heading"><span class="panel-icon" aria-hidden="true">▤</span><h2>Mon dossier</h2><span class="panel-caption">Une question · Plusieurs pièces</span></div>
+    <p class="note">Rassemblez vos documents fictifs. Chaque pièce reste distincte et son lien avec la personne reste à vérifier.</p>
+    <div class="dossier-layout"><div>
+      <label>Carte société <select id="dossierCard"><option value="">Choisir une carte</option></select></label>
+      <label>Personne concernée <input id="dossierSubject" maxlength="120" placeholder="Ex. Ahmed Ben Salah"></label>
+      <label>Votre question sur le dossier <textarea id="dossierQuestion" maxlength="2000" placeholder="Ex. Je pense que mon salaire est insuffisant. Quelles pièces permettent de le vérifier ?"></textarea></label>
+    </div><div>
+      <label>Ajouter des pièces · PDF, PNG, JPEG<input id="dossierFiles" type="file" accept="application/pdf,image/png,image/jpeg" multiple></label>
+      <p class="note">10 pièces par dossier, 10 Mo par pièce. Indiquez le type de chaque document avant l’import.</p>
+      <div id="dossierPending"></div>
+      <button id="saveDossier" type="button">Créer le dossier et importer les pièces ↗</button>
+      <p id="dossierStatus" class="dossier-status" role="status"></p>
+    </div></div>
+    <div id="dossierDocuments"></div>
+    <button id="extractAllDossier" type="button" hidden>Extraire toutes les pièces</button>
+    <button id="analyzeDossier" type="button" hidden>Vérifier le dossier et demander l’analyse</button>
+    <button id="stopDossierReading" type="button" hidden>Arrêter l’attente</button>
+    <div id="dossierAnalysis" role="status" aria-live="polite"></div>
+    <p class="form-footer">Chaque contrat et fiche est lu puis confirmé séparément. L’analyse commune reste à raccorder au serveur DS4 ; la revue locale permet déjà de vérifier et confirmer les pièces. Les autres types de pièces restent conservés sans extraction. Dossiers locaux en mémoire, perdus au redémarrage.</p>
+  </section>
+  <div class="workspace">
+  <section class="card" id="chat">
+    <div class="section-heading"><span class="panel-icon" aria-hidden="true">↗</span><h2>Espace d’analyse</h2><span class="panel-caption">Documents · Questions · Sources</span></div>
+    <p class="note">Une question précise. Des informations à vérifier sur leurs sources.</p>
+    <form id="chatForm" novalidate>
+    <div class="analysis-layout"><div class="question-panel">
+    <div class="grid">
+      <label>Votre question
+        <textarea id="chat_message" name="message" rows="3" required placeholder="Ex. Calcule le SMIG mensuel 48h au 2024-01-01"></textarea>
+      </label>
+      <label>Carte du dossier · facultatif
+        <select id="chat_card_id" name="card_id"><option value="">Sans carte — recherche juridique générale</option></select>
+      </label>
+      <label>Document de la carte
+        <select id="chat_document_id" name="document_id" disabled><option value="">Sélectionnez d’abord une carte</option></select>
+      </label>
+      <label>Langue
+        <select id="chat_language" name="language"><option value="fr">Français</option><option value="ar">العربية</option></select>
+      </label>
+    </div>
+    <button id="sendChat" type="submit">Analyser la demande <span aria-hidden="true">↗</span></button>
+    </div><div class="document-panel">
+    <p class="upload-kicker">ANALYSE DOCUMENTAIRE</p>
+    <div class="document-symbol" aria-hidden="true">▤</div>
+    <h3>Votre pièce, au centre<br>de l’analyse.</h3>
+    <p class="note">Importez une fiche de paie ou son scan pour en extraire les informations.</p>
+    <label>Choisir un document · PDF, PNG, JPEG
+      <input id="uploadFile" type="file" accept="application/pdf,image/png,image/jpeg">
+    </label>
+    <button id="uploadDocument" type="button">Importer et analyser <span aria-hidden="true">↗</span></button>
+    <button id="retryUpload" type="button" hidden>Réessayer la lecture du document</button>
+    <button id="stopReading" type="button" hidden>Arrêter l’attente</button>
+    <p id="uploadStatus" role="status"></p>
+    <p class="upload-hint">10 Mo maximum · Les scans peuvent demander plus d’une minute de lecture.</p>
+    </div></div>
+    <p class="form-footer"><span aria-hidden="true">◈</span> Documents fictifs uniquement · Valeurs et citations à vérifier avant confirmation.</p>
+    </form>
+    <section id="chatResult" aria-live="polite"></section>
+  </section>
+  </div>
+  <section id="history" class="card" aria-live="polite">
+    <h2>Historique d’audit local</h2>
+    <p class="note">Métadonnées uniquement : aucun paramètre, message ou montant n’est conservé ici.</p>
+    <div id="historyEvents">Aucun calcul enregistré.</div>
+  </section>
+</main>
+<script>
+  const $ = id => document.getElementById(id);
+  function documentFieldValue(field) {
+    if(field.value!==null && field.value!==undefined) return String(field.value);
+    const reasons={absent_du_document:'Absent du document',illisible:'Illisible dans le document',zone_illisible:'Zone illisible dans le document',
+      valeur_incoherente:'Valeur lue non exploitable',valeur_ambigue:'Valeur ambiguë',
+      non_applicable:'Non applicable'};
+    return reasons[field.unreadable_reason] || (field.unreadable_reason?'Non extrait : '+field.unreadable_reason:'Non extrait — raison non précisée');
+  }
+  const confidencePercent = value => Number.isFinite(value) ? (Math.floor(value * 1000) / 10).toFixed(1) : '—';
+  const caseErrorHtml = data => `<p>${escapeHtml(data.message_fr || 'Scénario interrompu.')}</p><p lang="ar" dir="rtl">${escapeHtml(data.message_ar || '')}</p><p><code>${escapeHtml(data.code || 'ERROR')}</code></p>`;
+
+  $('startCaseIntegration')?.addEventListener('click', async () => {
+    const button = $('startCaseIntegration');
+    button.disabled = true;
+    $('caseIntegrationResult').textContent = 'Extraction DS3 live en cours. Aucune confirmation ni analyse DS4 automatique…';
+    try {
+      const response = await fetch('/api/case-integration/prepare', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({language:$('chat_language').value})});
+      const data = await response.json();
+      if (data.status !== 'pending_confirmation') {
+        $('caseIntegrationResult').innerHTML = caseErrorHtml(data) + (data.status === 'retry_later' && data.retryable === true ? '<button type="button" data-case-retry>Réessayer l’analyse DS3</button>' : '');
+        return;
+      }
+      let html = `<section class="review"><h3>2. Vérifiez les faits extraits</h3><p>DS3 : live · ${escapeHtml(data.timings_ms.ds3)} ms. Les valeurs ne sont pas modifiables.</p>`;
+      html += data.facts.map(f => `<div class="review-row"><label><span><input type="checkbox" data-case-fact="${escapeHtml(f.fact_id)}" ${f.selectable ? '' : 'disabled'}>${escapeHtml(f.field_name)} : ${escapeHtml(f.value)} · confiance ${escapeHtml(confidencePercent(f.confidence))}%</span></label><p class="citation">Page ${escapeHtml(f.citation?.page ?? '?')} · ${escapeHtml(f.citation?.exact_excerpt || 'Citation indisponible')}</p></div>`).join('');
+      html += `<label style="margin-top:20px"><span><input type="checkbox" id="caseDocumentLink">Je confirme que cette fiche correspond à ${escapeHtml(data.subject_name)} et à la pièce du dossier fictif indiquée.</span></label><p class="note">Recherche DS2 prévue : ${escapeHtml(data.legal_request.query)} · secteur : ${escapeHtml(data.legal_request.sector)} · date : ${escapeHtml(data.legal_request.reference_date)}. Les sources récupérées restent à vérifier juridiquement.</p><button type="button" id="completeCaseIntegration" data-review-id="${escapeHtml(data.review_id)}">3. Confirmer et lancer DS2 live → DS4</button><div id="caseCompletionStatus" aria-live="polite"></div></section>`;
+      $('caseIntegrationResult').innerHTML = html;
+    } catch (_) {
+      $('caseIntegrationResult').textContent = 'Le service ne répond pas. Aucune confirmation enregistrée.';
+    } finally { button.disabled = false; }
+  });
+  $('caseIntegrationResult')?.addEventListener('click', async event => {
+    if (event.target.closest('[data-case-retry]')) { $('startCaseIntegration').click(); return; }
+    const button = event.target.closest('#completeCaseIntegration');
+    if (!button) return;
+    const selected = [...$('caseIntegrationResult').querySelectorAll('[data-case-fact]:checked')].map(e=>e.dataset.caseFact);
+    if (!selected.length || !$('caseDocumentLink').checked) {
+      $('caseCompletionStatus').textContent = 'Sélectionnez les valeurs vérifiées et confirmez le lien document/personne/pièce.';
+      return;
+    }
+    button.disabled = true;
+    $('caseCompletionStatus').textContent = 'Recherche DS2 live et analyse DS4 en cours…';
+    try {
+      const response = await fetch('/api/case-integration/complete', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({review_id:button.dataset.reviewId, confirmed_fact_ids:selected, confirm_document_link:$('caseDocumentLink').checked})});
+      const data = await response.json();
+      if (data.status !== 'completed') {
+        $('caseCompletionStatus').innerHTML = caseErrorHtml(data);
+        button.disabled = false;
+        return;
+      }
+      let html = `<h3>Parcours technique terminé</h3><p>DS3 live → confirmation explicite → DS2 live → DS4 v1.</p><p>${escapeHtml(data.confirmed_facts.length)} faits confirmés · ${escapeHtml(data.legal_sources.length)} références récupérées · état DS4 : ${escapeHtml(data.analysis.analysis_status)}.</p><p><strong>Conclusion juridique : non validée.</strong> Revue humaine des sources et de leur applicabilité obligatoire.</p><p lang="ar" dir="rtl">التحليل تحضيري فقط. يجب مراجعة المصادر ومدى انطباقها من قبل مختص قانوني.</p><h4>Références DS2 à vérifier</h4><ul>`;
+      html += data.legal_sources.map(s=>`<li>${escapeHtml(s.reference)} · page ${escapeHtml(s.citation?.page ?? 'manquante')} · effet ${escapeHtml(s.effective_from ?? 'inconnu')} · ${escapeHtml(s.validity_status ?? 'inconnu')}</li>`).join('') + '</ul>';
+      html += `<p class="citation">Citations documentaires : ${escapeHtml(data.document_citations.length)} · citations de recherche : ${escapeHtml(data.retrieval_citations.length)} · citations finales DS4 : ${escapeHtml(data.final_citations.length)}.</p>`;
+      if (data.review_required.length) html += '<h4>Validations restantes</h4><ul>' + data.review_required.map(w=>`<li>${escapeHtml(w)}</li>`).join('') + '</ul>';
+      html += renderUncertainInformation(data.analysis.uncertain_information);
+      $('caseCompletionStatus').innerHTML = html;
+      refreshHistory();
+      $('caseIntegrationResult').querySelectorAll('input').forEach(e=>e.disabled=true);
+    } catch (_) { $('caseCompletionStatus').textContent = 'Le parcours a rencontré un incident. Aucun résultat juridique validé.'; button.disabled=false; }
+  });
+  let cards = [];
+  let activeDossier = null;
+  const dossierReviews = new Map();
+  let dossierController = null;
+  const dossierReadStates = new Map();
+  const dossierDrafts = new Map();
+  const dossierTypes = [['fiche_de_paie','Fiche de paie'],['contrat_de_travail','Contrat de travail'],['attestation_de_travail','Attestation de travail'],['lettre_licenciement','Lettre de licenciement'],['autre','Autre / à identifier']];
+  $('dossierFiles').addEventListener('change', () => {
+    $('dossierPending').innerHTML = [...$('dossierFiles').files].map((file,i) => `<div class="dossier-piece"><strong>${escapeHtml(file.name)}</strong><label>Type déclaré<select data-dossier-type="${i}">${dossierTypes.map(([value,label]) => `<option value="${value}" ${value==='autre'?'selected':''}>${label}</option>`).join('')}</select></label></div>`).join('');
+  });
+  async function dossierRequest(url,payload) {
+    const response = await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Dossier indisponible.');
+    return data.dossier;
+  }
+  function renderDossier() {
+    document.querySelectorAll('[data-dossier-piece]').forEach(piece=>{
+      const review=dossierReviews.get(piece.dataset.dossierPiece);
+      if(!review || piece.querySelector('[data-dossier-review]')?.dataset.dossierReview!==review.review_id) return;
+      dossierDrafts.set(piece.dataset.dossierPiece+':'+review.review_id,{
+        fields:[...piece.querySelectorAll('[data-dossier-field]:checked')].map(f=>f.dataset.dossierField),
+        primes:[...piece.querySelectorAll('[data-dossier-prime]:checked')].map(p=>Number(p.dataset.dossierPrime)),
+        link:!!piece.querySelector('[data-dossier-link]')?.checked
+      });
+    });
+    $('analyzeDossier').hidden = false;
+    $('extractAllDossier').hidden = !activeDossier.documents.some(d=>d.extraction_supported);
+    $('extractAllDossier').disabled = !!dossierController;
+    const labels={employee_name:'Nom du salarié',employer_name:'Employeur',contract_type:'Type de contrat',
+      start_date:'Début du contrat',end_date:'Fin du contrat',signature_date:'Date de signature',
+      base_salary:'Salaire de base',salary_unit:'Unité du salaire',work_hours_regime:'Régime horaire',
+      period_start:'Début de période',period_end:'Fin de période',category:'Catégorie',grade:'Échelon',
+      gross_salary:'Salaire brut',cnss_employee:'Retenue CNSS',job_qualification:'Qualification'};
+    $('dossierDocuments').innerHTML = `<h3>Pièces du dossier · ${escapeHtml(activeDossier.subject_name)}</h3><p class="note">${escapeHtml(activeDossier.question)}</p>` + activeDossier.documents.map(doc => {
+      const review=dossierReviews.get(doc.document_id);
+      const draft=review?dossierDrafts.get(doc.document_id+':'+review.review_id):null;
+      const state=dossierReadStates.get(doc.document_id);
+      let html=`<div class="dossier-piece" data-dossier-piece="${escapeHtml(doc.document_id)}"><strong>${escapeHtml(doc.label)}</strong> · ${escapeHtml(dossierTypes.find(t=>t[0]===doc.declared_type)?.[1] || doc.declared_type)}`;
+      if (!doc.extraction_supported) return html+'<p>Pièce conservée ; type non raccordé à l’analyse.</p></div>';
+      html+=`<button type="button" data-dossier-read="${escapeHtml(doc.document_id)}" ${dossierController?'disabled':''}>${review?'Afficher la lecture':'Extraire et vérifier cette pièce'}</button>`;
+      if(state) html+=`<p role="status">${escapeHtml(state)}</p>`;
+      if (review) {
+        html+=`<section class="review" data-dossier-review="${escapeHtml(review.review_id)}"><p>Lecture DS3 live · seuil 90 % · ${review.status==='confirmed'?'Sélection confirmée':'Confirmation attendue'}.</p>`;
+        html+=review.complete===false?'<p role="status"><strong>Lecture incomplète</strong> : certaines valeurs ne sont pas exploitables. Consultez les raisons et avertissements.</p>':'';
+        html+=(review.warnings||[]).map(w=>`<p class="note">${escapeHtml(w)}</p>`).join('');
+        html+=review.fields.map(f=>`<div class="review-row"><label><span><input type="checkbox" data-dossier-field="${escapeHtml(f.name)}" ${f.selectable?'':'disabled'} ${f.selectable && (draft?draft.fields.includes(f.name):(review.status!=='confirmed'||review.confirmed_fields.includes(f.name)))?'checked':''}>${escapeHtml(labels[f.name]||f.name)} : ${escapeHtml(f.value??'—')}</span></label><p class="citation">${escapeHtml(confidencePercent(f.confidence))}% · ${f.selectable?'Admissible à la confirmation':escapeHtml(f.reason||'Non admissible')} · Page ${escapeHtml(f.citation?.page??'?')}</p><p class="citation">${escapeHtml(f.citation?.excerpt||'Citation absente')}</p></div>`).join('');
+        if(review.pay_lines?.length) {
+          html+='<h4>Primes lues — confirmation séparée obligatoire</h4><p class="note">Une ligne non confirmée ou illisible bloque l’analyse ; elle ne signifie jamais une prime absente.</p>';
+          html+=review.pay_lines.map(p=>`<div class="review-row"><label><span><input type="checkbox" data-dossier-prime="${p.index}" ${p.selectable?'':'disabled'} ${(draft?draft.primes:(review.confirmed_pay_lines||[])).includes(p.index)?'checked':''}>${escapeHtml(p.label)} : ${escapeHtml(p.amount??'—')}</span></label><p class="citation">${escapeHtml(confidencePercent(p.confidence))}% · ${p.selectable?'À vérifier et confirmer':escapeHtml(p.reason||'Non admissible')} · Page ${escapeHtml(p.citation?.page??'?')}</p><p class="citation">${escapeHtml(p.citation?.excerpt||'Citation absente')}</p></div>`).join('');
+        }
+        html+=`<label><span><input type="checkbox" data-dossier-link ${(draft?draft.link:review.document_link_confirmed)?'checked':''}>Je confirme que cette pièce concerne ${escapeHtml(activeDossier.subject_name)}.</span></label><button type="button" data-dossier-confirm="${escapeHtml(doc.document_id)}" ${dossierController?'disabled':''}>Confirmer les champs sélectionnés</button><p class="note">${review.review_trust==='local_declared'?'Revue locale sur ce poste.':'Revue liée à la session serveur de préparation.'}</p></section>`;
+      }
+      return html+'</div>';
+    }).join('');
+  }
+  $('saveDossier').addEventListener('click', async () => {
+    if (readingController || dossierController) { $('dossierStatus').textContent='Attendez la fin de la lecture en cours.'; return; }
+    const files=[...$('dossierFiles').files];
+    if (!files.length || files.length+(activeDossier?.documents.length||0)>10 || files.some(f=>!f.size||f.size>10*1024*1024)) {
+      $('dossierStatus').textContent='Choisissez 1 à 10 fichiers, chacun non vide et de 10 Mo maximum.'; return;
+    }
+    $('saveDossier').disabled=true;
+    try {
+      if (!activeDossier) {
+        activeDossier=await dossierRequest('/api/dossiers/create',{card_id:$('dossierCard').value,subject_name:$('dossierSubject').value,question:$('dossierQuestion').value});
+        ['dossierCard','dossierSubject','dossierQuestion'].forEach(id=>$(id).disabled=true);
+      }
+      for (const [i,file] of files.entries()) {
+        $('dossierStatus').textContent=`Import ${i+1}/${files.length} : ${file.name}…`;
+        const type=document.querySelector(`[data-dossier-type="${i}"]`).value;
+        const response=await fetch('/api/documents/upload',{method:'POST',headers:{'Content-Type':file.type,'X-Card-Id':activeDossier.card_id},body:file});
+        const data=await response.json();
+        if (!response.ok) throw new Error(data.error||'Import impossible.');
+        if (activeDossier.documents.some(d=>d.document_id===data.document.document_id)) continue;
+        activeDossier=await dossierRequest('/api/dossiers/attach',{dossier_id:activeDossier.dossier_id,document_id:data.document.document_id,document_type:type});
+        renderDossier();
+      }
+      await loadCards();
+      $('dossierFiles').value=''; $('dossierPending').textContent='';
+      dossierReviews.clear(); dossierDrafts.clear(); dossierReadStates.clear(); renderDossier();
+      $('dossierAnalysis').textContent='';
+      $('dossierStatus').textContent='Pièces enregistrées. Lancez « Extraire toutes les pièces », puis vérifiez et confirmez chaque document.';
+      $('saveDossier').textContent='Ajouter les nouvelles pièces ↗';
+    } catch(error) { $('dossierStatus').textContent=error.message+' Les pièces déjà importées sont conservées.'; }
+    finally { $('saveDossier').disabled=false; }
+  });
+  async function dossierAction(action,payload,signal) {
+    const response=await fetch('/api/dossiers/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal});
+    const data=await response.json();
+    if (!response.ok || data.error) throw new Error(data.error||'Action indisponible.');
+    return data;
+  }
+  function dossierWait(signal) {
+    return new Promise((resolve,reject)=>{
+      const abort=()=>{clearTimeout(timer);reject(new DOMException('Arrêt demandé','AbortError'));};
+      const timer=setTimeout(()=>{signal.removeEventListener('abort',abort);resolve();},8000);
+      signal.addEventListener('abort',abort,{once:true});
+      if(signal.aborted) abort();
+    });
+  }
+  // Deux demandes maximum, indépendantes : D42 conserve sa file OCR côté serveur.
+  async function readDossierBatch(documents, {read, update, wait, signal, now=Date.now}) {
+    let next=0;
+    async function worker() {
+      while(next<documents.length && !signal.aborted) {
+        const document=documents[next++];
+        const deadline=now()+16*60*1000;
+        try {
+          update(document,'Lecture en cours…');
+          while(!signal.aborted) {
+            const result=await read(document,signal);
+            if(result.status!=='retry_later') {
+              update(document,result.review?'Lecture terminée.':(result.message_fr||'Lecture refusée.'),result);
+              break;
+            }
+            update(document,'OCR en cours ou en attente ; nouvel essai automatique…');
+            if(now()>=deadline) throw new Error('Lecture toujours en cours : reprenez avec le même document.');
+            await wait(signal);
+          }
+          if(signal.aborted) update(document,'Attente arrêtée ; la lecture serveur peut continuer.');
+        } catch(error) {
+          update(document,error.name==='AbortError'?'Attente arrêtée ; la lecture serveur peut continuer.':error.message);
+        }
+      }
+    }
+    await Promise.all(Array.from({length:Math.min(2,documents.length)},()=>worker()));
+  }
+  $('extractAllDossier').addEventListener('click',async()=>{
+    if(!activeDossier||dossierController||readingController||$('saveDossier').disabled) return;
+    const documents=activeDossier.documents.filter(d=>d.extraction_supported&&!dossierReviews.has(d.document_id));
+    if(!documents.length) { $('dossierStatus').textContent='Toutes les pièces sont déjà lues. Vérifiez et confirmez chaque revue.'; return; }
+    dossierController=new AbortController();
+    const signal=dossierController.signal;
+    $('saveDossier').disabled=true; $('analyzeDossier').disabled=true;
+    $('stopDossierReading').hidden=false;
+    documents.forEach(d=>dossierReadStates.set(d.document_id,'Lecture à lancer…'));
+    $('dossierStatus').textContent='Lecture des pièces lancée. Chaque résultat apparaît dès qu’il est prêt.';
+    renderDossier();
+    try {
+      await readDossierBatch(documents,{
+        signal,wait:dossierWait,
+        read:(doc,signal)=>dossierAction('extract',{dossier_id:activeDossier.dossier_id,document_id:doc.document_id,language:$('chat_language').value},signal),
+        update:(doc,message,result)=>{
+          dossierReadStates.set(doc.document_id,message);
+          if(result?.review) { dossierReviews.set(doc.document_id,result.review); $('dossierAnalysis').textContent=''; }
+          renderDossier();
+        }
+      });
+      $('dossierStatus').textContent=signal.aborted?'Attente arrêtée. Les résultats déjà lus sont conservés.':'Lectures traitées. Vérifiez les résultats de chaque pièce, puis confirmez-les séparément.';
+    } finally {
+      dossierController=null; $('stopDossierReading').hidden=true;
+      $('saveDossier').disabled=false; $('analyzeDossier').disabled=false; renderDossier();
+    }
+  });
+  $('stopDossierReading').addEventListener('click',()=>dossierController?.abort());
+  $('dossierDocuments').addEventListener('click',async event=>{
+    const read=event.target.closest('[data-dossier-read]');
+    const confirm=event.target.closest('[data-dossier-confirm]');
+    if ((!read&&!confirm)||dossierController||readingController) return;
+    const documentId=(read||confirm).dataset[read?'dossierRead':'dossierConfirm'];
+    const selection=confirm ? [...confirm.closest('[data-dossier-piece]').querySelectorAll('[data-dossier-field]:checked')].map(f=>f.dataset.dossierField) : null;
+    const primes=confirm ? [...confirm.closest('[data-dossier-piece]').querySelectorAll('[data-dossier-prime]:checked')].map(p=>Number(p.dataset.dossierPrime)) : [];
+    const link=confirm?.closest('[data-dossier-piece]').querySelector('[data-dossier-link]')?.checked;
+    dossierController=new AbortController();
+    const signal=dossierController.signal;
+    $('saveDossier').disabled=true; $('analyzeDossier').disabled=true;
+    $('stopDossierReading').hidden=!read;
+    renderDossier();
+    try {
+      let result;
+      if(read) {
+        const deadline=Date.now()+16*60*1000;
+        do {
+          $('dossierStatus').textContent='Lecture de la pièce en cours… Ne la téléversez pas à nouveau.';
+          result=await dossierAction('extract',{dossier_id:activeDossier.dossier_id,document_id:documentId,language:$('chat_language').value},signal);
+          if(result.status!=='retry_later') break;
+          if(Date.now()>=deadline) throw new Error('Lecture toujours en cours : reprenez avec le même document.');
+          await dossierWait(signal);
+        } while(!signal.aborted);
+      } else {
+        result=await dossierAction('confirm',{dossier_id:activeDossier.dossier_id,document_id:documentId,
+          review_id:dossierReviews.get(documentId).review_id,confirmed_fields:selection,confirmed_pay_lines:primes,confirm_document_link:link},signal);
+      }
+      if(result.review) {
+        dossierReviews.set(documentId,result.review);
+        $('dossierStatus').textContent=result.status==='confirmed'?'Confirmation enregistrée pour cette pièce.':'Lecture terminée : vérifiez les valeurs et leurs citations.';
+        $('dossierAnalysis').textContent='';
+      } else $('dossierStatus').textContent=result.message_fr||'Lecture refusée : aucun fait ne sera inventé.';
+    } catch(error) {
+      $('dossierStatus').textContent=error.name==='AbortError'?'Attente arrêtée ; un OCR serveur déjà lancé continue.':error.message;
+    } finally {
+      dossierController=null; $('stopDossierReading').hidden=true;
+      $('saveDossier').disabled=false; $('analyzeDossier').disabled=false; renderDossier();
+    }
+  });
+  function dossierReportValue(value) {
+    if (value === null || value === undefined) return '<span class="note">Non renseigné</span>';
+    if (Array.isArray(value)) return value.length ? '<ul>'+value.map(item=>'<li>'+dossierReportValue(item)+'</li>').join('')+'</ul>' : '<span class="note">Aucun élément renseigné</span>';
+    if (typeof value === 'object') return '<dl>'+Object.entries(value).map(([key,item])=>'<dt>'+escapeHtml(key.replaceAll('_',' '))+'</dt><dd>'+dossierReportValue(item)+'</dd>').join('')+'</dl>';
+    return escapeHtml(typeof value === 'boolean' ? (value?'Oui':'Non') : value);
+  }
+  function dossierAnalysisHtml(data, caseId) {
+    if(data.status!=='complete') return '<h3>Analyse non lancée</h3><ul>'+(data.blockers||[]).map(b=>`<li>${escapeHtml(b)}</li>`).join('')+'</ul><p>Aucune conclusion juridique produite.</p>';
+    const analysis=data.analysis;
+    if(!analysis || analysis.case_id!==caseId || analysis.legal_conclusion!==null || analysis.lawyer_validated!==false ||
+      ['deliverable_s7','report_s8'].some(k=>!analysis[k] || analysis[k].case_id!==caseId || analysis[k].legal_conclusion!==null || analysis[k].lawyer_validated!==false))
+      throw new Error('Rapports préparatoires incompatibles avec ce dossier. Aucun résultat affiché.');
+    return '<h3>Rapports préparatoires du dossier</h3><p>Comparaisons conditionnelles et informations à vérifier. Aucune validation juridique humaine.</p>'+['deliverable_s7','report_s8'].map(k=>{
+      const report=analysis[k];
+      const sections=Array.isArray(report.sections)?report.sections:[];
+      return `<article><h4>${k==='deliverable_s7'?'Synthèse S7':'Rapport S8'}</h4>`+(sections.length?sections.map(section=>`<details><summary>${escapeHtml(section.section_id||'')} · ${escapeHtml(section.title||'Section')}</summary>${dossierReportValue(section.content)}</details>`).join(''):'<p>Aucune section restituée par le fournisseur.</p>')+'</article>';
+    }).join('');
+  }
+  $('analyzeDossier').addEventListener('click',async()=>{
+    if(!activeDossier||dossierController||readingController||$('saveDossier').disabled) return;
+    dossierController=new AbortController();
+    $('analyzeDossier').disabled=true; $('saveDossier').disabled=true;
+    $('dossierAnalysis').textContent='Analyse du dossier en cours… Les pièces et confirmations restent distinctes.';
+    renderDossier();
+    try {
+      const data=await dossierAction('analyze',{dossier_id:activeDossier.dossier_id},dossierController.signal);
+      $('dossierAnalysis').innerHTML=dossierAnalysisHtml(data,activeDossier.dossier_id);
+    } catch(error) { $('dossierAnalysis').textContent=error.message; }
+    finally {
+      dossierController=null;
+      $('analyzeDossier').disabled=false; $('saveDossier').disabled=false; renderDossier();
+    }
+  });
+  $('retryUpload').addEventListener('click', () => $('chatForm').requestSubmit());
+  $('uploadDocument').addEventListener('click', async () => {
+    const file = $('uploadFile').files[0];
+    const cardId = $('chat_card_id').value;
+    const card = cards.find(c => c.card_id === cardId);
+    if (!file || card?.card_type !== 'company') {
+      $('uploadStatus').textContent = 'Choisissez une carte société et un fichier.'; return;
+    }
+    if (file.size > 10 * 1024 * 1024 || !file.size) {
+      $('uploadStatus').textContent = 'Fichier vide ou supérieur à 10 Mo.'; return;
+    }
+    $('uploadDocument').disabled = true;
+    $('uploadStatus').textContent = 'Téléversement en cours…';
+    $('retryUpload').hidden = true;
+    try {
+      const response = await fetch('/api/documents/upload', {method:'POST',
+        headers:{'Content-Type':file.type, 'X-Card-Id':cardId}, body:file});
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Téléversement impossible.');
+      await loadCards();
+      $('chat_card_id').value = cardId;
+      updateDocuments();
+      $('chat_document_id').value = data.document.document_id;
+      $('chat_message').value = 'Analyse ce document PDF';
+      $('uploadStatus').textContent = 'Document enregistré. Lecture DS3 demandée ; si elle est en cours, réessayez dans quelques instants.';
+      $('retryUpload').hidden = false;
+      $('chatForm').requestSubmit();
+    } catch (error) { $('uploadStatus').textContent = error.message; }
+    finally { $('uploadDocument').disabled = false; }
+  });
+  const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  function renderUncertainInformation(items) {
+    if (!Array.isArray(items) || !items.length) return '';
+    return '<h4>Informations à vérifier</h4><ul>' + items.map(item => `<li>${escapeHtml(item.reference_id)} : ${escapeHtml(item.reason)}</li>`).join('') + '</ul>';
+  }
+  async function loadCards() {
+    const response = await fetch('/api/cards');
+    cards = (await response.json()).cards || [];
+    const dossierCardValue = $('dossierCard').value;
+    $('dossierCard').innerHTML='<option value="">Choisir une carte</option>'+cards.filter(c=>c.card_type==='company').map(c=>`<option value="${escapeHtml(c.card_id)}">${escapeHtml(c.label)}</option>`).join('');
+    $('dossierCard').value=activeDossier?.card_id || dossierCardValue;
+    $('chat_card_id').innerHTML = '<option value="">Sans carte — recherche juridique générale</option>' + cards.map(card => `<option value="${escapeHtml(card.card_id)}">${escapeHtml(card.label)} — ${escapeHtml(card.card_type)}</option>`).join('');
+    updateDocuments();
+  }
+  function updateDocuments() {
+    const documentSelect = $('chat_document_id');
+    const card = cards.find(item => item.card_id === $('chat_card_id').value);
+    const documents = card?.documents || [];
+    documentSelect.disabled = !card || !documents.length;
+    documentSelect.innerHTML = documents.length
+      ? '<option value="">Aucun document sélectionné</option>' + documents.map(document => `<option value="${escapeHtml(document.document_id)}">${escapeHtml(document.label)}</option>`).join('')
+      : '<option value="">Aucun document disponible</option>';
+  }
+  async function refreshHistory() {
+    const response = await fetch('/api/audit');
+    const events = (await response.json()).events || [];
+    $('historyEvents').innerHTML = events.length ? events.map(event => `<div class="history-row"><strong>${escapeHtml(event.operation || 'calcul')}</strong> · ${escapeHtml(event.state || 'unknown')}<br><code>${escapeHtml(event.request_id)}</code> · ${escapeHtml(event.card_id || 'sans carte')} · ${escapeHtml(event.occurred_at)}</div>`).join('') : 'Aucun calcul enregistré.';
+  }
+  function renderDs5Form(reviewId, prefill) {
+    const candidates = prefill?.candidates || [];
+    if (!candidates.length) return '<p class="review-required">Aucun calcul ne peut être préparé avec les champs confirmés.</p>';
+    const options = candidates.map(candidate => `<option value="${escapeHtml(candidate.operation)}">${escapeHtml(candidate.operation)}${candidate.ready ? ' — prêt' : ' — informations à compléter'}</option>`).join('');
+    const salaryCandidate = candidates.find(candidate => candidate.operation === 'salaire_base');
+    const proposedSeniority = salaryCandidate?.proposed_values?.anciennete_annees || '';
+    return `<section class="ds5-form"><h4>Calcul DS5 après confirmation</h4>
+      <p class="note">Les valeurs lues dans le document ne peuvent pas être modifiées ici. Les champs ci-dessous sont des choix utilisateur obligatoires selon le calcul.</p>
+      <div class="grid">
+        <label>Calcul <select id="ds5_operation">${options}</select></label>
+        <label>Population <input id="ds5_population" placeholder="Ex. admin_tech"></label>
+        <label>Ancienneté proposée à confirmer <input id="ds5_anciennete" value="${escapeHtml(proposedSeniority)}" placeholder="Ex. 6.495890"></label>
+        <label>Sous-catégorie <input id="ds5_sous_categorie" placeholder="Si le secteur l’exige"></label>
+        <label>Code de prime <input id="ds5_code" placeholder="Ex. prime_transport"></label>
+        <label>Groupe <input id="ds5_groupe" placeholder="Ex. cadres"></label>
+        <label>Transport assuré <select id="ds5_transport_assure"><option value="">Non applicable</option><option value="true">Oui</option><option value="false">Non</option></select></label>
+      </div>
+      <button class="small-button" data-review-calculation="${escapeHtml(reviewId)}">Calculer avec DS5</button>
+      <p id="ds5Status" class="note"></p></section>`;
+  }
+  function renderReportPrime(p) {
+    const disabled = p.selectable ? '' : 'disabled';
+    return `<div class="review-row" data-report-prime="${p.index}">
+      <label><span><input type="checkbox" data-report-select ${disabled}>${escapeHtml(p.label)} : ${escapeHtml(p.amount ?? 'illisible')} · ${escapeHtml(confidencePercent(p.confidence))}% — confirmation obligatoire</span></label>
+      <p class="citation">Page ${escapeHtml(p.citation?.page ?? '?')} · ${escapeHtml(p.citation?.excerpt || 'Citation indisponible')}</p>
+      <label>Code confirmé <input data-report-code placeholder="Ex. prime_transport" ${disabled}></label>
+      <label>Groupe confirmé (facultatif) <input data-report-group placeholder="Ex. execution_et_maitrise" ${disabled}></label>
+      <label>Transport assuré (si applicable et confirmé) <select data-report-transport ${disabled}><option value="">Non confirmé</option><option value="true">Oui</option><option value="false">Non</option></select></label>
+      <label>Variante confirmée (facultatif) <input data-report-variant ${disabled}></label></div>`;
+  }
+  function renderReportForm(reviewId, options) {
+    const employees = options?.employees || [];
+    const primes = options?.primes || [];
+    return `<section class="ds5-form"><h4>Rapport de conformité de la fiche</h4>
+      ${options?.complete===false?'<p role="status"><strong>Lecture DS3 incomplète</strong> : rapport bloqué. Vérifiez les avertissements et faites relire la fiche.</p>':''}
+      <p class="note">Confirmez un code pour chaque ligne de prime lue. Le rapport est bloqué si une ligne reste non cochée, sans code ou illisible. Le groupe reste facultatif et n’est jamais repris automatiquement de la carte.</p>
+      <p class="note">Si aucun code conventionnel ne correspond à une prime, ne choisissez pas le code d’une autre prime : la comparaison de cette ligne doit être clarifiée avant le rapport.</p>
+      ${options?.live ? '' : '<p class="note">Disponible après une lecture DS3 réelle. Le mode mock ne permet pas ce rapport.</p>'}
+      <label>Profil correspondant au nom confirmé <select data-report-employee><option value="">Sans profil salarié sélectionné</option>${employees.map(e=>`<option value="${escapeHtml(e.employee_id)}">${escapeHtml(e.label)}</option>`).join('')}</select></label>
+      <p class="note">Sans profil correspondant, déclarez explicitement la population si vous la connaissez.</p>
+      <label>Population déclarée (facultatif, sinon profil sélectionné) <input data-report-population placeholder="Ex. admin_tech"></label>
+      ${primes.map(renderReportPrime).join('')}
+      ${primes.some(p=>!p.selectable) ? '<p class="note">Une prime non sélectionnable bloque ce rapport : faites vérifier la lecture.</p>' : ''}
+      <button type="button" class="small-button" data-report-review="${escapeHtml(reviewId)}" ${options?.live && options?.complete===true && primes.every(p=>p.selectable) ? '' : 'disabled'}>Générer le rapport de conformité</button>
+      <div data-report-result aria-live="polite"></div></section>`;
+  }
+  loadCards();
+  refreshHistory();
+  function renderChatAnswer(data) {
+    const user = data.user_response;
+    let html = `<div class="result-card ${user.status === 'success' ? '' : 'error'}"><strong>${escapeHtml(user.message_fr)}</strong><br><span dir="rtl">${escapeHtml(user.message_ar)}</span>`;
+    if (data.route.agent) html += `<p>Route DS1 : <code>${escapeHtml(data.route.agent)}.${escapeHtml(data.route.operation)}</code></p>`;
+    const answer = data.answer;
+    if (answer?.kind === 'calculation') {
+      html += `<p><strong>${escapeHtml(answer.amount)} ${escapeHtml(answer.unit)}</strong></p>`;
+      if (answer.hypotheses?.length) html += `<p><strong>${escapeHtml(answer.hypotheses_label)} :</strong></p><ul>${answer.hypotheses.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`;
+    }
+    if (answer?.text) html += `<p>${escapeHtml(answer.text)}</p>`;
+    if (answer?.kind === 'legal_research' && answer.mode) html += `<p>Source DS2 : <code>${escapeHtml(answer.mode)}</code></p>`;
+    if (answer?.notices?.length) html += `<p><strong>Information juridique :</strong></p><ul>${answer.notices.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`;
+    if (answer?.kind === 'case_preparatory') {
+      html += `<h3>Analyse préparatoire du dossier</h3><p>${escapeHtml(answer.message_fr)}</p><p lang="ar" dir="rtl">${escapeHtml(answer.message_ar)}</p><p>État de l’analyse : <code>${escapeHtml(answer.analysis_status)}</code></p>`;
+      const summary = answer.case_summary || {};
+      html += `<p>${escapeHtml(summary.number_of_parties ?? 0)} parties · ${escapeHtml(summary.number_of_events ?? 0)} événements · ${escapeHtml(summary.number_of_claims ?? 0)} demandes · ${escapeHtml(summary.number_of_evidence ?? 0)} pièces</p>`;
+      if (answer.timeline?.length) html += '<h4>Chronologie déclarée</h4><ul>' + answer.timeline.map(item => `<li>${escapeHtml(item.date ?? 'Date inconnue')} — ${escapeHtml(item.description ?? item.event_id ?? '')}</li>`).join('') + '</ul>';
+      html += renderUncertainInformation(answer.uncertain_information);
+    }
+    if (answer?.kind === 'case') html += `<p>Faits : ${escapeHtml(answer.facts.join('; ') || '—')}</p><p>Risques : ${escapeHtml(answer.risks.join('; ') || '—')}</p>`;
+    if (answer?.kind === 'document') {
+      if (answer.document_type) html += `<p>Type détecté : <code>${escapeHtml(answer.document_type)}</code></p>`;
+      if (answer.fields) html += '<h3>Champs extraits</h3><ul>' + Object.entries(answer.fields).map(([name, field]) => `<li><strong>${escapeHtml(name)}</strong> : ${escapeHtml(documentFieldValue(field))} <span class="citation">(${escapeHtml(confidencePercent(field.confidence))}%)</span></li>`).join('') + '</ul>';
+      if (answer.warnings?.length) html += '<p><strong>Avertissements :</strong></p><ul>' + answer.warnings.map(item => `<li>${escapeHtml(item)}</li>`).join('') + '</ul>';
+    }
+    const review = data.document_review;
+    if (review?.fields?.length) {
+      const mockNotice = review.mode !== 'live' ? ' Lecture non réelle : tout calcul DS5 est bloqué.' : '';
+      html += `<section class="review"><h3>Validation des données extraites</h3><p class="note">Source DS3 : <code>${escapeHtml(review.mode || 'inconnu')}</code> · Seuil pour calcul : ${escapeHtml(Math.round(review.threshold * 100))}%. Cette étape ne lance aucun calcul.${mockNotice}</p>`;
+      html += review.fields.map(field => {
+        const unavailable = field.state === 'unavailable';
+        const checked = field.state === 'verified' ? ' checked' : '';
+        const disabled = field.state !== 'verified' ? ' disabled' : '';
+        const className = unavailable ? 'review-unavailable' : field.state === 'review_required' ? 'review-required' : '';
+        const state = unavailable ? `Non utilisable : ${field.reason || 'valeur ou citation manquante'}` : field.state === 'review_required' ? `Visible, non sélectionnable : ${field.reason || 'confiance sous le seuil'}` : 'Vérifié';
+        return `<div class="review-row ${className}"><label><span><input type="checkbox" data-review-field="${escapeHtml(field.name)}"${checked}${disabled}> <strong>${escapeHtml(field.name)}</strong> : ${escapeHtml(field.value ?? '—')}</span><span class="citation"> · ${escapeHtml(confidencePercent(field.confidence))}% · p. ${escapeHtml(field.page ?? '?')} · ${escapeHtml(state)}</span></label>${field.excerpt ? `<div class="citation">« ${escapeHtml(field.excerpt)} »</div>` : ''}</div>`;
+      }).join('');
+      html += `<button class="small-button" data-document-review-id="${escapeHtml(review.review_id)}">Confirmer les champs sélectionnés</button><div id="reviewStatus" class="note"></div></section>`;
+    }
+    if (answer?.kind === 'wage_grid') html += `<p>${escapeHtml(answer.text || 'Grille salariale')} · effet : ${escapeHtml(answer.effective_date || '—')} · ${answer.complete ? 'complète' : 'partielle'}</p>`;
+    if (answer?.kind === 'approval') {
+      html += `<p>Validation humaine : <code>${escapeHtml(answer.status)}</code> · <code>${escapeHtml(answer.approval_id)}</code></p>`;
+      if (answer.status === 'pending_approval') html += `<button class="small-button" data-approval-decision="approve" data-approval-id="${escapeHtml(answer.approval_id)}">Approuver</button><button class="small-button reject" data-approval-decision="reject" data-approval-id="${escapeHtml(answer.approval_id)}">Refuser</button>`;
+      if (answer.status === 'approved') html += `<button class="small-button" data-approval-decision="execute" data-approval-id="${escapeHtml(answer.approval_id)}">Exécuter la démo</button>`;
+    }
+    if (data.citations?.length) html += '<h3>Citations</h3><ul>' + data.citations.map(c => {
+      const page = c.page ?? c.position?.page;
+      const pageAnchor = Number.isInteger(page) && page > 0 ? `#page=${page}` : '';
+      const link = typeof c.source_file === 'string' && c.source_file.startsWith('data/raw/pdf/')
+        ? ` <a class="source-link" target="_blank" rel="noopener noreferrer" href="/api/sources/pdf?source=${encodeURIComponent(c.source_file)}${pageAnchor}">Voir le PDF${pageAnchor ? ' — page ' + page : ''} ↗</a>` : '';
+      return `<li class="citation">${escapeHtml(c.source_file || c.document_id || 'document')} — p. ${escapeHtml(page ?? '?')}${c.article ? ' — ' + escapeHtml(c.article) : ''}${c.excerpt ? ' — « ' + escapeHtml(c.excerpt) + ' »' : ''}${link}</li>`;
+    }).join('') + '</ul>';
+    $('chatResult').innerHTML = html + '</div>';
+  }
+  let readingController = null;
+  $('stopReading').addEventListener('click', () => readingController?.abort());
+  function waitForReading(signal) {
+    return new Promise((resolve, reject) => {
+      const cancel = () => { clearTimeout(timer); reject(new DOMException('Attente arrêtée', 'AbortError')); };
+      const timer = setTimeout(() => { signal.removeEventListener('abort', cancel); resolve(); }, 8000);
+      signal.addEventListener('abort', cancel, {once:true});
+      if (signal.aborted) cancel();
+    });
+  }
+  $('chatForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    if (readingController) return;
+    const form = new FormData(event.currentTarget);
+    const message = String(form.get('message') || '').trim();
+    if (!message) { $('chatResult').textContent = 'Veuillez écrire votre question.'; return; }
+    $('sendChat').disabled = true;
+    $('retryUpload').disabled = true;
+    $('uploadDocument').disabled = true;
+    const payload = {message, card_id:form.get('card_id'), document_id:form.get('document_id'), language:form.get('language')};
+    const controller = new AbortController();
+    readingController = controller;
+    const started = Date.now();
+    const progress = () => {
+      const seconds = Math.floor((Date.now() - started) / 1000);
+      $('chatResult').innerHTML = `<div class="reading-state" role="status"><span class="reading-spinner" aria-hidden="true"></span><div><strong>Lecture et analyse du document en cours…</strong><p>La page vérifie automatiquement le résultat. Gardez cet onglet ouvert. ${seconds} s écoulées.</p></div></div>`;
+    };
+    if (payload.document_id) { progress(); $('stopReading').hidden = false; }
+    else $('chatResult').textContent = 'Envoi de la demande à DS1…';
+    try {
+      let answer;
+      while (true) {
+        const response = await fetch('/api/chat', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload), signal:controller.signal });
+        if (!response.ok) throw new Error('HTTP');
+        answer = await response.json();
+        if (!payload.document_id || answer.document_processing !== true) break;
+        if (Date.now() - started >= 16 * 60 * 1000) throw new Error('READING_LIMIT');
+        progress();
+        $('uploadStatus').textContent = 'Lecture en arrière-plan. Nouvelle vérification automatique dans quelques secondes.';
+        await waitForReading(controller.signal);
+      }
+      renderChatAnswer(answer);
+      if (answer.document_review) {
+        $('uploadStatus').textContent = 'Lecture terminée. Vérifiez les champs et leurs citations ci-dessous.';
+        $('retryUpload').hidden = true;
+      }
+      refreshHistory();
+    } catch (error) {
+      $('chatResult').textContent = error.name === 'AbortError'
+        ? 'Attente arrêtée. La lecture déjà lancée peut continuer sur le serveur ; vous pouvez reprendre avec Réessayer.'
+        : error.message === 'READING_LIMIT'
+          ? 'La lecture dépasse le délai d’attente automatique. Réessayez plus tard ou faites vérifier le document.'
+          : 'Connexion interrompue. Vérifiez le serveur puis reprenez avec Réessayer.';
+      $('retryUpload').hidden = !payload.document_id;
+    } finally {
+      readingController = null;
+      $('stopReading').hidden = true;
+      $('sendChat').disabled = false;
+      $('retryUpload').disabled = false;
+      $('uploadDocument').disabled = false;
+    }
+  });
+  $('chat_card_id').addEventListener('change', updateDocuments);
+  $('chatResult').addEventListener('click', async event => {
+    const reviewButton = event.target.closest('button[data-document-review-id]');
+    if (reviewButton) {
+      reviewButton.disabled = true;
+      const confirmedFields = [...$('chatResult').querySelectorAll('[data-review-field]:checked')].map(input => input.dataset.reviewField);
+      try {
+        const response = await fetch('/api/document-reviews/confirm', {
+          method: 'POST', headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({review_id: reviewButton.dataset.documentReviewId, confirmed_fields: confirmedFields}),
+        });
+        const data = await response.json();
+        if (data.status === 'confirmed') {
+          $('reviewStatus').innerHTML = `Champs confirmés : ${escapeHtml((data.confirmed_fields || []).join(', ') || 'aucun')}.` + renderDs5Form(data.review_id, data.ds5_prefill) + renderReportForm(data.review_id, data.rapport_options);
+        } else {
+          $('reviewStatus').textContent = 'La confirmation a été refusée : vérifiez les champs sélectionnés.';
+        }
+      } catch (_) {
+        $('reviewStatus').textContent = 'La confirmation n’a pas pu être envoyée.';
+      } finally {
+        reviewButton.disabled = false;
+      }
+      return;
+    }
+    const reportButton = event.target.closest('button[data-report-review]');
+    if (reportButton) {
+      const section = reportButton.closest('.ds5-form');
+      const output = section.querySelector('[data-report-result]');
+      const userInputs = {employee_id: section.querySelector('[data-report-employee]').value,
+        population: section.querySelector('[data-report-population]').value.trim(), primes: []};
+      const primeRows = [...section.querySelectorAll('[data-report-prime]')];
+      if (primeRows.some(row=>!row.querySelector('[data-report-select]').checked || !row.querySelector('[data-report-code]').value.trim())) {
+        output.textContent = 'Confirmez et codez chaque ligne de prime lue avant de générer le rapport.';
+        return;
+      }
+      section.querySelectorAll('[data-report-prime]').forEach(row=>{
+        if (!row.querySelector('[data-report-select]').checked) return;
+        const prime = {index: Number(row.dataset.reportPrime), code: row.querySelector('[data-report-code]').value.trim()};
+        const group = row.querySelector('[data-report-group]').value.trim();
+        if (group) prime.groupe = group;
+        const transport = row.querySelector('[data-report-transport]').value;
+        if (transport) prime.transport_assure = transport === 'true';
+        const variant = row.querySelector('[data-report-variant]').value.trim();
+        if (variant) prime.variante = variant;
+        userInputs.primes.push(prime);
+      });
+      reportButton.disabled = true;
+      output.textContent = 'Préparation du rapport…';
+      try {
+        const language = $('chat_language').value;
+        const response = await fetch('/api/document-reviews/report', {method:'POST', headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({review_id: reportButton.dataset.reportReview, language, user_inputs:userInputs})});
+        const data = await response.json();
+        if (data.status === 'success') {
+          const text = document.createElement('div');
+          text.style.whiteSpace = 'pre-wrap';
+          text.lang = language;
+          text.dir = language === 'ar' ? 'rtl' : 'ltr';
+          text.textContent = language === 'ar' ? data.texte_ar : data.texte_fr;
+          output.replaceChildren(text);
+          if (data.excluded_prime_indices?.length) {
+            const notice = document.createElement('p');
+            notice.textContent = 'Certaines lignes de prime ont été exclues de la transmission. Le rapport ne permet pas de conclure à leur absence physique de la fiche.';
+            output.append(notice);
+          }
+          refreshHistory();
+        } else {
+          output.textContent = `${data.message_fr || 'Rapport indisponible.'} ${data.message_ar || ''}`;
+        }
+      } catch (_) { output.textContent = 'Le rapport n’a pas pu être demandé. Réessayez.'; }
+      finally { reportButton.disabled = false; }
+      return;
+    }
+    const calculationButton = event.target.closest('button[data-review-calculation]');
+    if (calculationButton) {
+      calculationButton.disabled = true;
+      const transport = $('ds5_transport_assure').value;
+      const userInputs = {
+        population: $('ds5_population').value.trim(), sous_categorie: $('ds5_sous_categorie').value.trim(),
+        anciennete_annees: $('ds5_anciennete').value.trim(), code: $('ds5_code').value.trim(), groupe: $('ds5_groupe').value.trim(),
+      };
+      if (transport) userInputs.transport_assure = transport === 'true';
+      try {
+        const response = await fetch('/api/document-reviews/calculate', {
+          method: 'POST', headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({review_id: calculationButton.dataset.reviewCalculation, operation: $('ds5_operation').value, user_inputs: userInputs, language: $('chat_language').value}),
+        });
+        const data = await response.json();
+        if (data.user_response?.status === 'success' && data.result) {
+          let message = `Résultat DS5 : ${data.result.montant} ${data.result.unite}.`;
+          if (data.salary_comparison_warning?.message) message += ` ${data.salary_comparison_warning.message}`;
+          message += ` Citations document : ${(data.document_citations || []).length}; citations corpus DS5 : ${(data.payroll_citations || []).length}.`;
+          $('ds5Status').textContent = message;
+          refreshHistory();
+        } else {
+          const code = data.user_response?.specialist_code ? ` (${data.user_response.specialist_code})` : '';
+          const fr = data.user_response?.message_fr || 'Le calcul a été refusé.';
+          const ar = data.user_response?.message_ar || '';
+          $('ds5Status').innerHTML = `${escapeHtml(fr)}${escapeHtml(code)}${ar ? `<br><span dir="rtl">${escapeHtml(ar)}</span>` : ''}`;
+        }
+      } catch (_) {
+        $('ds5Status').textContent = 'Le calcul DS5 n’a pas pu être envoyé.';
+      } finally {
+        calculationButton.disabled = false;
+      }
+      return;
+    }
+    const button = event.target.closest('button[data-approval-decision]');
+    if (!button) return;
+    button.disabled = true;
+    try {
+      const response = await fetch(`/api/approvals/${encodeURIComponent(button.dataset.approvalId)}`, {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({decision: button.dataset.approvalDecision}),
+      });
+      const data = await response.json();
+      const action = data.action;
+      if (!action) { $('chatResult').textContent = 'La transition de validation a été refusée.'; return; }
+      const messages = {
+        approved: 'Action approuvée. Vous pouvez maintenant exécuter la démo.',
+        rejected: 'Action refusée.',
+        executed: 'Action exécutée dans la démo.',
+      };
+      renderChatAnswer({
+        user_response: {status: 'success', message_fr: messages[action.status] || 'Action mise à jour.', message_ar: 'تم تحديث الإجراء.'},
+        route: {agent: 'orchestrator', operation: 'human_approval'},
+        answer: {kind: 'approval', approval_id: action.approval_id, status: action.status}, citations: [],
+      });
+      refreshHistory();
+    } catch (_) {
+      $('chatResult').textContent = 'La validation n’a pas pu être envoyée. Vérifiez que le serveur local est démarré.';
+    }
+  });
+</script>
+</body>
+</html>

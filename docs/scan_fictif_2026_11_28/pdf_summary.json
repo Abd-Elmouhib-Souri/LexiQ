@@ -1,0 +1,440 @@
+{
+  "source_sha256": "2f58278738f9bf7cf50e1d208a3ede52fb72eefb3e5e3eb279a435ac8c4959e7",
+  "format": "pdf",
+  "events": [
+    {
+      "attempt": 1,
+      "code": "DS3_TIMEOUT",
+      "retryable": true,
+      "message_fr": "Lecture du document en cours : réessayez dans quelques instants.",
+      "elapsed_s": 0.05
+    },
+    {
+      "attempt": 2,
+      "code": "DS3_TIMEOUT",
+      "retryable": true,
+      "message_fr": "Lecture du document en cours : réessayez dans quelques instants.",
+      "elapsed_s": 5.09
+    },
+    {
+      "attempt": 3,
+      "code": "DS3_TIMEOUT",
+      "retryable": true,
+      "message_fr": "Lecture du document en cours : réessayez dans quelques instants.",
+      "elapsed_s": 10.12
+    },
+    {
+      "attempt": 4,
+      "code": "DS3_TIMEOUT",
+      "retryable": true,
+      "message_fr": "Lecture du document en cours : réessayez dans quelques instants.",
+      "elapsed_s": 15.14
+    },
+    {
+      "attempt": 5,
+      "code": "DS3_TIMEOUT",
+      "retryable": true,
+      "message_fr": "Lecture du document en cours : réessayez dans quelques instants.",
+      "elapsed_s": 20.16
+    },
+    {
+      "attempt": 6,
+      "code": "DS3_TIMEOUT",
+      "retryable": true,
+      "message_fr": "Lecture du document en cours : réessayez dans quelques instants.",
+      "elapsed_s": 25.17
+    },
+    {
+      "attempt": 7,
+      "code": "DS3_TIMEOUT",
+      "retryable": true,
+      "message_fr": "Lecture du document en cours : réessayez dans quelques instants.",
+      "elapsed_s": 30.19
+    },
+    {
+      "attempt": 8,
+      "code": "DS3_TIMEOUT",
+      "retryable": true,
+      "message_fr": "Lecture du document en cours : réessayez dans quelques instants.",
+      "elapsed_s": 35.2
+    },
+    {
+      "attempt": 9,
+      "status": "pending_confirmation",
+      "elapsed_s": 50.53
+    }
+  ],
+  "pipeline_completed": true,
+  "modes": {
+    "ocr": "PaddleOCR réel",
+    "gemini": "réel",
+    "ds2_ds4_ds5": "non appelés"
+  },
+  "confirmation": {
+    "review_id": "review-ed7d06d5-e1dc-4b42-bdbb-9a934c8f9a76",
+    "status": "confirmed",
+    "confirmed_fields": [
+      "employee_name",
+      "period_start",
+      "period_end",
+      "hire_date",
+      "seniority_years_printed",
+      "category",
+      "grade",
+      "job_qualification",
+      "employment_status",
+      "pay_mode",
+      "work_hours_regime",
+      "base_salary",
+      "gross_salary",
+      "cnss_employee"
+    ],
+    "next_action": "review_ds5_prefill_then_submit_explicit_calculation",
+    "ds5_prefill": {
+      "candidates": [
+        {
+          "operation": "smig",
+          "params": {
+            "mode": "mensuel",
+            "regime_heures": 48,
+            "date": "2026-03-01"
+          },
+          "ready": true
+        },
+        {
+          "operation": "salaire_base",
+          "params": {
+            "categorie": "3",
+            "date": "2026-03-01"
+          },
+          "ready": false,
+          "missing": [
+            "secteur",
+            "population",
+            "anciennete_annees"
+          ],
+          "proposed_values": {
+            "anciennete_annees": "6.495890"
+          }
+        }
+      ],
+      "required_user_inputs": [
+        "population (suggestion DS1 à confirmer)",
+        "code de prime et groupe, si une prime est demandée"
+      ]
+    }
+  },
+  "field_comparison": [
+    {
+      "field": "employee_name",
+      "expected": "Ahmed Ben Salah",
+      "actual": "Ahmed Ben Salah",
+      "confidence": 0.9952,
+      "citation_id": "p1_l4",
+      "match_or_null": true
+    },
+    {
+      "field": "period_start",
+      "expected": "2026-03-01",
+      "actual": "2026-03-01",
+      "confidence": 0.9791,
+      "citation_id": "p1_l3",
+      "match_or_null": true
+    },
+    {
+      "field": "period_end",
+      "expected": "2026-03-31",
+      "actual": "2026-03-31",
+      "confidence": 0.9791,
+      "citation_id": "p1_l3",
+      "match_or_null": true
+    },
+    {
+      "field": "hire_date",
+      "expected": "2019-09-01",
+      "actual": "2019-09-01",
+      "confidence": 0.9952,
+      "citation_id": "p1_l4",
+      "match_or_null": true
+    },
+    {
+      "field": "seniority_years_printed",
+      "expected": "6 ans 6 mois",
+      "actual": "6 ans 6 mois",
+      "confidence": 0.972,
+      "citation_id": "p1_l5",
+      "match_or_null": true
+    },
+    {
+      "field": "category",
+      "expected": "3",
+      "actual": "3",
+      "confidence": 0.972,
+      "citation_id": "p1_l5",
+      "match_or_null": true
+    },
+    {
+      "field": "grade",
+      "expected": "2",
+      "actual": "2",
+      "confidence": 0.972,
+      "citation_id": "p1_l5",
+      "match_or_null": true
+    },
+    {
+      "field": "job_qualification",
+      "expected": "Ouvrier qualifie",
+      "actual": "Ouvrier qualifie",
+      "confidence": 0.9743,
+      "citation_id": "p1_l6",
+      "match_or_null": true
+    },
+    {
+      "field": "employment_status",
+      "expected": "permanent",
+      "actual": "permanent",
+      "confidence": 0.9743,
+      "citation_id": "p1_l6",
+      "match_or_null": true
+    },
+    {
+      "field": "pay_mode",
+      "expected": "mensuel",
+      "actual": "mensuel",
+      "confidence": 0.9984,
+      "citation_id": "p1_l7",
+      "match_or_null": true
+    },
+    {
+      "field": "work_hours_regime",
+      "expected": "48",
+      "actual": "48",
+      "confidence": 0.9984,
+      "citation_id": "p1_l7",
+      "match_or_null": true
+    },
+    {
+      "field": "base_salary",
+      "expected": "500.000",
+      "actual": "500.000",
+      "confidence": 0.9998,
+      "citation_id": "p1_l9",
+      "match_or_null": true
+    },
+    {
+      "field": "gross_salary",
+      "expected": "592.000",
+      "actual": "592.000",
+      "confidence": 0.9993,
+      "citation_id": "p1_l12",
+      "match_or_null": true
+    },
+    {
+      "field": "cnss_employee",
+      "expected": "54.000",
+      "actual": "54.000",
+      "confidence": 0.9994,
+      "citation_id": "p1_l13",
+      "match_or_null": true
+    }
+  ],
+  "prime_comparison": [
+    {
+      "label": "Prime de transport",
+      "expected": "56.000",
+      "actual": "56.000",
+      "confidence": 0.9926,
+      "citation_id": "p1_l10",
+      "match_or_null": true
+    },
+    {
+      "label": "Prime de presence",
+      "expected": "36.000",
+      "actual": "36.000",
+      "confidence": 0.9979,
+      "citation_id": "p1_l11",
+      "match_or_null": true
+    }
+  ],
+  "blocked_fields": [
+    "sub_category"
+  ],
+  "blocked_confirmation_tests": {
+    "sub_category": {
+      "error": "unconfirmed_or_unusable_field"
+    }
+  },
+  "review": {
+    "review_id": "review-ed7d06d5-e1dc-4b42-bdbb-9a934c8f9a76",
+    "complete": true,
+    "threshold": 0.9,
+    "mode": "live",
+    "fields": [
+      {
+        "name": "employee_name",
+        "value": "Ahmed Ben Salah",
+        "value_type": "texte",
+        "confidence": 0.9952,
+        "citation_id": "p1_l4",
+        "page": 1,
+        "excerpt": "Nom : Ahmed Ben Salah  Date d'entree : 01/09/2019",
+        "state": "verified",
+        "reason": null
+      },
+      {
+        "name": "period_start",
+        "value": "2026-03-01",
+        "value_type": "date",
+        "confidence": 0.9791,
+        "citation_id": "p1_l3",
+        "page": 1,
+        "excerpt": "Employeur fictif DS4  Periode : Mars 2026",
+        "state": "verified",
+        "reason": null
+      },
+      {
+        "name": "period_end",
+        "value": "2026-03-31",
+        "value_type": "date",
+        "confidence": 0.9791,
+        "citation_id": "p1_l3",
+        "page": 1,
+        "excerpt": "Employeur fictif DS4  Periode : Mars 2026",
+        "state": "verified",
+        "reason": null
+      },
+      {
+        "name": "hire_date",
+        "value": "2019-09-01",
+        "value_type": "date",
+        "confidence": 0.9952,
+        "citation_id": "p1_l4",
+        "page": 1,
+        "excerpt": "Nom : Ahmed Ben Salah  Date d'entree : 01/09/2019",
+        "state": "verified",
+        "reason": null
+      },
+      {
+        "name": "seniority_years_printed",
+        "value": "6 ans 6 mois",
+        "value_type": "texte",
+        "confidence": 0.972,
+        "citation_id": "p1_l5",
+        "page": 1,
+        "excerpt": "Anciennete : 6 ans 6 mois  Categorie : 3 - Echelon : 2",
+        "state": "verified",
+        "reason": null
+      },
+      {
+        "name": "category",
+        "value": "3",
+        "value_type": "texte",
+        "confidence": 0.972,
+        "citation_id": "p1_l5",
+        "page": 1,
+        "excerpt": "Anciennete : 6 ans 6 mois  Categorie : 3 - Echelon : 2",
+        "state": "verified",
+        "reason": null
+      },
+      {
+        "name": "sub_category",
+        "value": null,
+        "value_type": "texte",
+        "confidence": 0.0,
+        "citation_id": null,
+        "page": null,
+        "excerpt": null,
+        "state": "unavailable",
+        "reason": "value_missing"
+      },
+      {
+        "name": "grade",
+        "value": "2",
+        "value_type": "entier",
+        "confidence": 0.972,
+        "citation_id": "p1_l5",
+        "page": 1,
+        "excerpt": "Anciennete : 6 ans 6 mois  Categorie : 3 - Echelon : 2",
+        "state": "verified",
+        "reason": null
+      },
+      {
+        "name": "job_qualification",
+        "value": "Ouvrier qualifie",
+        "value_type": "texte",
+        "confidence": 0.9743,
+        "citation_id": "p1_l6",
+        "page": 1,
+        "excerpt": "Emploi : Ouvrier qualifie  Statut : Permanent",
+        "state": "verified",
+        "reason": null
+      },
+      {
+        "name": "employment_status",
+        "value": "permanent",
+        "value_type": "enum",
+        "confidence": 0.9743,
+        "citation_id": "p1_l6",
+        "page": 1,
+        "excerpt": "Emploi : Ouvrier qualifie  Statut : Permanent",
+        "state": "verified",
+        "reason": null
+      },
+      {
+        "name": "pay_mode",
+        "value": "mensuel",
+        "value_type": "enum",
+        "confidence": 0.9984,
+        "citation_id": "p1_l7",
+        "page": 1,
+        "excerpt": "Paiement : Mensuel  Horaire : 48 h/semaine",
+        "state": "verified",
+        "reason": null
+      },
+      {
+        "name": "work_hours_regime",
+        "value": "48",
+        "value_type": "entier",
+        "confidence": 0.9984,
+        "citation_id": "p1_l7",
+        "page": 1,
+        "excerpt": "Paiement : Mensuel  Horaire : 48 h/semaine",
+        "state": "verified",
+        "reason": null
+      },
+      {
+        "name": "base_salary",
+        "value": "500.000",
+        "value_type": "montant",
+        "confidence": 0.9998,
+        "citation_id": "p1_l9",
+        "page": 1,
+        "excerpt": "Salaire de base  500,000",
+        "state": "verified",
+        "reason": null
+      },
+      {
+        "name": "gross_salary",
+        "value": "592.000",
+        "value_type": "montant",
+        "confidence": 0.9993,
+        "citation_id": "p1_l12",
+        "page": 1,
+        "excerpt": "Salaire brut  592,000",
+        "state": "verified",
+        "reason": null
+      },
+      {
+        "name": "cnss_employee",
+        "value": "54.000",
+        "value_type": "montant",
+        "confidence": 0.9994,
+        "citation_id": "p1_l13",
+        "page": 1,
+        "excerpt": "Retenue CNSS  54,000",
+        "state": "verified",
+        "reason": null
+      }
+    ]
+  }
+}

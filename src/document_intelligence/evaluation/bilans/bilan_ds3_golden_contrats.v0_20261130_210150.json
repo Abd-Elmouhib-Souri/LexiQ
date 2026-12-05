@@ -1,0 +1,211 @@
+{
+  "evaluation": "run_gemini_eval",
+  "date": "2026-11-30",
+  "jeu_de_reference": "ds3_golden_contrats.v0.json",
+  "jeu_de_reference_sha256": "4fa68444c62dc8e8fb3822c0fbe9bb00e1cf58df743f4a3d8649dd61af7c96a7",
+  "modele": "gemini-flash-latest",
+  "ocr_dans_le_processus": false,
+  "commit": "b157ed1",
+  "cas": [
+    {
+      "id": "DS3-C01",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 20620,
+      "champs": {
+        "employee_name": "correct",
+        "employer_name": "correct",
+        "contract_type": "correct",
+        "start_date": "correct",
+        "end_date": "correct",
+        "signature_date": "correct",
+        "trial_period": "correct",
+        "job_qualification": "correct",
+        "category": "correct",
+        "grade": "correct",
+        "base_salary": "correct",
+        "salary_unit": "correct",
+        "work_hours_regime": "correct",
+        "collective_agreement": "correct",
+        "sector": "correct"
+      }
+    },
+    {
+      "id": "DS3-C02",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 14771,
+      "champs": {
+        "employee_name": "correct",
+        "employer_name": "correct",
+        "contract_type": "correct",
+        "start_date": "correct",
+        "end_date": "correct",
+        "signature_date": "correct",
+        "trial_period": "correct",
+        "job_qualification": "correct",
+        "category": "correct",
+        "grade": "correct",
+        "base_salary": "correct",
+        "salary_unit": "correct",
+        "work_hours_regime": "correct",
+        "collective_agreement": "correct",
+        "sector": "correct"
+      }
+    },
+    {
+      "id": "DS3-C03",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 28448,
+      "champs": {
+        "employee_name": "correct",
+        "employer_name": "correct",
+        "contract_type": "correct",
+        "start_date": "correct",
+        "end_date": "correct",
+        "signature_date": "correct",
+        "trial_period": "correct",
+        "job_qualification": "correct",
+        "category": "correct",
+        "grade": "correct",
+        "base_salary": "correct",
+        "salary_unit": "correct",
+        "work_hours_regime": "correct",
+        "collective_agreement": "correct",
+        "sector": "correct"
+      }
+    },
+    {
+      "id": "DS3-C04",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 14882,
+      "champs": {
+        "employee_name": "correct",
+        "employer_name": "correct",
+        "contract_type": "correct",
+        "start_date": "correct",
+        "end_date": "correct",
+        "signature_date": "correct",
+        "trial_period": "correct",
+        "job_qualification": "correct",
+        "category": "correct",
+        "grade": "correct",
+        "base_salary": "correct",
+        "salary_unit": "correct",
+        "work_hours_regime": "correct",
+        "collective_agreement": "correct",
+        "sector": "correct"
+      }
+    },
+    {
+      "id": "DS3-C05",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 12156,
+      "champs": {
+        "employee_name": "correct",
+        "employer_name": "correct",
+        "contract_type": "correct",
+        "start_date": "correct",
+        "end_date": "correct",
+        "signature_date": "correct",
+        "trial_period": "correct",
+        "job_qualification": "correct",
+        "category": "correct",
+        "grade": "correct",
+        "base_salary": "correct",
+        "salary_unit": "correct",
+        "work_hours_regime": "correct",
+        "collective_agreement": "correct",
+        "sector": "correct"
+      }
+    },
+    {
+      "id": "DS3-C06",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 10550,
+      "champs": {
+        "employee_name": "correct",
+        "employer_name": "correct",
+        "contract_type": "correct",
+        "start_date": "correct",
+        "end_date": "correct",
+        "signature_date": "correct",
+        "trial_period": "correct",
+        "job_qualification": "correct",
+        "category": "correct",
+        "grade": "correct",
+        "base_salary": "correct",
+        "salary_unit": "correct",
+        "work_hours_regime": "correct",
+        "collective_agreement": "correct",
+        "sector": "correct"
+      }
+    },
+    {
+      "id": "DS3-C07",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 10712,
+      "champs": {
+        "employee_name": "correct",
+        "employer_name": "correct",
+        "contract_type": "correct",
+        "start_date": "correct",
+        "end_date": "correct",
+        "signature_date": "correct",
+        "trial_period": "correct",
+        "job_qualification": "correct",
+        "category": "correct",
+        "grade": "correct",
+        "base_salary": "correct",
+        "salary_unit": "correct",
+        "work_hours_regime": "correct",
+        "collective_agreement": "correct",
+        "sector": "correct"
+      }
+    },
+    {
+      "id": "DS3-C08",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 28078,
+      "champs": {
+        "employee_name": "correct",
+        "employer_name": "correct",
+        "contract_type": "correct",
+        "start_date": "correct",
+        "end_date": "correct",
+        "signature_date": "correct",
+        "trial_period": "correct",
+        "job_qualification": "correct",
+        "category": "correct",
+        "grade": "correct",
+        "base_salary": "correct",
+        "salary_unit": "correct",
+        "work_hours_regime": "correct",
+        "collective_agreement": "correct",
+        "sector": "correct"
+      }
+    }
+  ],
+  "statuts_attendus": "8/8",
+  "totaux": {
+    "correct": 120,
+    "faux": 0,
+    "silence": 0,
+    "invention": 0
+  },
+  "champs_notes": 120,
+  "temps_ds3": {
+    "n": 8,
+    "mediane_ms": 14826,
+    "p95_ms": 28448,
+    "max_ms": 28448,
+    "sous_20_s": "5/8",
+    "methode": "temps du service DS3 seul (meta.processing_ms), hors DS1 et réseau ; P95 au rang le plus proche"
+  }
+}

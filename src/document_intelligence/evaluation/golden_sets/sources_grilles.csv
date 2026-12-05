@@ -1,0 +1,5 @@
+doc_id,fichier,type_document,langue,format,source,url,licence,date_telechargement,donnees_personnelles,anonymise,stockage,collecte_par,remarques
+FICTIF-G01,grille_fictive_g01_fr.pdf,convention_collective,fr,pdf_natif,fictif,,création de l'équipe,2026-11-30,non,na,src/document_intelligence/evaluation/golden_sets/documents/,Hadil,généré par fictive_grids.py
+FICTIF-G02,grille_fictive_g02_ar.pdf,convention_collective,ar,pdf_natif,fictif,,création de l'équipe,2026-11-30,non,na,src/document_intelligence/evaluation/golden_sets/documents/,Hadil,généré par fictive_grids.py
+FICTIF-G03,grille_fictive_g03_case_vide.pdf,convention_collective,fr,pdf_natif,fictif,,création de l'équipe,2026-11-30,non,na,src/document_intelligence/evaluation/golden_sets/documents/,Hadil,généré par fictive_grids.py
+FICTIF-G04,grille_fictive_g04.xlsx,convention_collective,fr,xlsx,fictif,,création de l'équipe,2026-11-30,non,na,src/document_intelligence/evaluation/golden_sets/documents/,Hadil,généré par fictive_grids.py

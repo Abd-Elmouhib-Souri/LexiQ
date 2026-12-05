@@ -1,0 +1,290 @@
+{
+  "evaluation": "run_gemini_eval",
+  "date": "2026-12-01",
+  "jeu_de_reference": "ds3_golden_contrats.v0.json",
+  "jeu_de_reference_sha256": "fa0d50e783dbdceb750988bc604054fb6e1aea016a112225f1a873bcaeb7e6b9",
+  "modele": "gemini-3.5-flash",
+  "ocr_dans_le_processus": false,
+  "commit": "34ef767",
+  "cas": [
+    {
+      "id": "DS3-C01",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 5623,
+      "gemini": {
+        "appels": 1,
+        "latence_ms": 3369,
+        "jetons": 1739,
+        "cout_usd": 0.007161
+      },
+      "champs": {
+        "employee_name": "correct",
+        "employer_name": "correct",
+        "contract_type": "correct",
+        "start_date": "correct",
+        "end_date": "correct",
+        "signature_date": "correct",
+        "trial_period": "correct",
+        "job_qualification": "correct",
+        "category": "correct",
+        "grade": "correct",
+        "base_salary": "correct",
+        "salary_unit": "correct",
+        "work_hours_regime": "correct",
+        "collective_agreement": "correct",
+        "sector": "correct"
+      }
+    },
+    {
+      "id": "DS3-C02",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 4103,
+      "gemini": {
+        "appels": 1,
+        "latence_ms": 2987,
+        "jetons": 1686,
+        "cout_usd": 0.006811
+      },
+      "champs": {
+        "employee_name": "correct",
+        "employer_name": "faux",
+        "contract_type": "correct",
+        "start_date": "correct",
+        "end_date": "correct",
+        "signature_date": "correct",
+        "trial_period": "correct",
+        "job_qualification": "correct",
+        "category": "correct",
+        "grade": "correct",
+        "base_salary": "correct",
+        "salary_unit": "correct",
+        "work_hours_regime": "correct",
+        "collective_agreement": "correct",
+        "sector": "correct"
+      }
+    },
+    {
+      "id": "DS3-C03",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 3920,
+      "gemini": {
+        "appels": 1,
+        "latence_ms": 3020,
+        "jetons": 1585,
+        "cout_usd": 0.006352
+      },
+      "champs": {
+        "employee_name": "correct",
+        "employer_name": "correct",
+        "contract_type": "correct",
+        "start_date": "correct",
+        "end_date": "correct",
+        "signature_date": "correct",
+        "trial_period": "correct",
+        "job_qualification": "correct",
+        "category": "correct",
+        "grade": "correct",
+        "base_salary": "correct",
+        "salary_unit": "correct",
+        "work_hours_regime": "correct",
+        "collective_agreement": "correct",
+        "sector": "correct"
+      }
+    },
+    {
+      "id": "DS3-C04",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 4469,
+      "gemini": {
+        "appels": 1,
+        "latence_ms": 3374,
+        "jetons": 1594,
+        "cout_usd": 0.006373
+      },
+      "champs": {
+        "employee_name": "correct",
+        "employer_name": "correct",
+        "contract_type": "correct",
+        "start_date": "correct",
+        "end_date": "correct",
+        "signature_date": "correct",
+        "trial_period": "correct",
+        "job_qualification": "correct",
+        "category": "correct",
+        "grade": "correct",
+        "base_salary": "correct",
+        "salary_unit": "correct",
+        "work_hours_regime": "correct",
+        "collective_agreement": "correct",
+        "sector": "correct"
+      }
+    },
+    {
+      "id": "DS3-C05",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 12088,
+      "gemini": {
+        "appels": 2,
+        "latence_ms": 13929,
+        "jetons": 1558,
+        "cout_usd": 0.0062
+      },
+      "champs": {
+        "employee_name": "correct",
+        "employer_name": "correct",
+        "contract_type": "correct",
+        "start_date": "correct",
+        "end_date": "correct",
+        "signature_date": "correct",
+        "trial_period": "correct",
+        "job_qualification": "correct",
+        "category": "correct",
+        "grade": "correct",
+        "base_salary": "correct",
+        "salary_unit": "correct",
+        "work_hours_regime": "correct",
+        "collective_agreement": "correct",
+        "sector": "correct"
+      }
+    },
+    {
+      "id": "DS3-C06",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 4369,
+      "gemini": {
+        "appels": 1,
+        "latence_ms": 3367,
+        "jetons": 1546,
+        "cout_usd": 0.006084
+      },
+      "champs": {
+        "employee_name": "correct",
+        "employer_name": "correct",
+        "contract_type": "correct",
+        "start_date": "correct",
+        "end_date": "correct",
+        "signature_date": "correct",
+        "trial_period": "correct",
+        "job_qualification": "correct",
+        "category": "correct",
+        "grade": "correct",
+        "base_salary": "correct",
+        "salary_unit": "correct",
+        "work_hours_regime": "correct",
+        "collective_agreement": "correct",
+        "sector": "correct"
+      }
+    },
+    {
+      "id": "DS3-C07",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 4202,
+      "gemini": {
+        "appels": 1,
+        "latence_ms": 3197,
+        "jetons": 1610,
+        "cout_usd": 0.006495
+      },
+      "champs": {
+        "employee_name": "correct",
+        "employer_name": "correct",
+        "contract_type": "correct",
+        "start_date": "correct",
+        "end_date": "correct",
+        "signature_date": "correct",
+        "trial_period": "correct",
+        "job_qualification": "correct",
+        "category": "correct",
+        "grade": "correct",
+        "base_salary": "correct",
+        "salary_unit": "correct",
+        "work_hours_regime": "correct",
+        "collective_agreement": "correct",
+        "sector": "correct"
+      }
+    },
+    {
+      "id": "DS3-C08",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 6221,
+      "gemini": {
+        "appels": 1,
+        "latence_ms": 5116,
+        "jetons": 1838,
+        "cout_usd": 0.007459
+      },
+      "champs": {
+        "employee_name": "correct",
+        "employer_name": "correct",
+        "contract_type": "correct",
+        "start_date": "correct",
+        "end_date": "correct",
+        "signature_date": "correct",
+        "trial_period": "correct",
+        "job_qualification": "correct",
+        "category": "correct",
+        "grade": "correct",
+        "base_salary": "correct",
+        "salary_unit": "correct",
+        "work_hours_regime": "correct",
+        "collective_agreement": "correct",
+        "sector": "correct"
+      }
+    }
+  ],
+  "statuts_attendus": "8/8",
+  "totaux": {
+    "correct": 119,
+    "faux": 1,
+    "silence": 0,
+    "invention": 0
+  },
+  "champs_notes": 120,
+  "temps_ds3": {
+    "n": 8,
+    "mediane_ms": 4419,
+    "p95_ms": 12088,
+    "max_ms": 12088,
+    "sous_20_s": "8/8",
+    "methode": "temps du service DS3 seul (meta.processing_ms), hors DS1 et réseau ; P95 au rang le plus proche"
+  },
+  "gemini": {
+    "modele_demande": [
+      "gemini-3.5-flash"
+    ],
+    "modele_qui_a_repondu": [
+      "gemini-3.6-flash"
+    ],
+    "niveau_de_reflexion": [
+      "low"
+    ],
+    "temperature": [
+      0.0
+    ],
+    "appels": 9,
+    "appels_en_echec": 0,
+    "appels_doubles_abandonnes": 1,
+    "jetons_entree": 8729,
+    "jetons_sortie": 4427,
+    "jetons_reflexion": null,
+    "cout_usd_total": 0.052935,
+    "cout_usd_par_document": 0.006617,
+    "latence_gemini": {
+      "n": 9,
+      "mediane_ms": 3367,
+      "p95_ms": 10969,
+      "max_ms": 10969,
+      "sous_20_s": "9/9",
+      "methode": "durée de chaque appel à Gemini (réseau compris), sans la lecture ni la vérification"
+    },
+    "tarif": "tarif payant publié par Google (gemini_call.PRICES_USD_PER_M), réflexion comptée comme la sortie, sur les appels qui ont répondu ; une requête abandonnée ou en échec peut aussi être facturée, sans que l'API en donne les jetons"
+  }
+}

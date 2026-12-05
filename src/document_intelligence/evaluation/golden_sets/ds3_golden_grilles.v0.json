@@ -1,0 +1,373 @@
+{
+  "version": "ds3_golden_grilles.v0",
+  "description": "Jeu de référence DS3 des grilles de salaires en live (D114). Documents fictifs générés par fictive_grids.py : grille française, grille arabe de droite à gauche, case vide, XLSX, et une fiche de paie sans grille (refus).",
+  "conventions": {
+    "values": "catégorie -> montants des échelons 1..n (null = montant non rendu, valeur_incoherente)",
+    "grid": "titre, secteur, date d'effet (AAAA-MM-JJ), unité (TND/mois…), base légale ; null = non imprimé",
+    "texte_imprime": "texte tel qu'il est imprimé, et repères des lignes du tableau"
+  },
+  "cases": [
+    {
+      "id": "DS3-G01",
+      "categorie": "ok",
+      "certitude": "L",
+      "decision": "D114",
+      "verification_humaine": false,
+      "doc_id": "FICTIF-G01",
+      "requete": {
+        "operation": "extract_wage_grid",
+        "expected_type": null,
+        "lang": "fr",
+        "file_name": "grille_fictive_g01_fr.pdf"
+      },
+      "attendu": {
+        "issue": "ok",
+        "grid": {
+          "title": "GRILLE DES SALAIRES N° 1",
+          "sector_ar": "Industrie fictive du carton",
+          "effective_date": "2024-05-01",
+          "unit": "TND/mois",
+          "legal_basis": "Article 12 de la convention collective fictive",
+          "grades": [
+            {
+              "grade": 1,
+              "seniority": "0-1"
+            },
+            {
+              "grade": 2,
+              "seniority": "1-3"
+            },
+            {
+              "grade": 3,
+              "seniority": "3-5"
+            },
+            {
+              "grade": 4,
+              "seniority": "5-7"
+            },
+            {
+              "grade": 5,
+              "seniority": "7-9"
+            },
+            {
+              "grade": 6,
+              "seniority": "9 +"
+            }
+          ],
+          "values": {
+            "1": [
+              "420.000",
+              "428.400",
+              "436.800",
+              "445.200",
+              "453.600",
+              "462.000"
+            ],
+            "2": [
+              "460.000",
+              "468.400",
+              "476.800",
+              "485.200",
+              "493.600",
+              "502.000"
+            ],
+            "3": [
+              "500.000",
+              "508.400",
+              "516.800",
+              "525.200",
+              "533.600",
+              "542.000"
+            ],
+            "4": [
+              "540.000",
+              "548.400",
+              "556.800",
+              "565.200",
+              "573.600",
+              "582.000"
+            ]
+          }
+        }
+      },
+      "texte_imprime": {
+        "title": "GRILLE DES SALAIRES N° 1",
+        "sector": "Industrie fictive du carton",
+        "effective_date": "1er mai 2024",
+        "legal_basis": "Article 12 de la convention collective fictive",
+        "unit": "dinars par mois",
+        "grades_line": "Échelon",
+        "seniority_line": "Ancienneté",
+        "rows": {
+          "1": "Catégorie 1",
+          "2": "Catégorie 2",
+          "3": "Catégorie 3",
+          "4": "Catégorie 4"
+        }
+      },
+      "note": "Grille complète, PDF natif : 24 montants, anciennetés par échelon (« 9 + » sans durée)."
+    },
+    {
+      "id": "DS3-G02",
+      "categorie": "ok",
+      "certitude": "L",
+      "decision": "D114",
+      "verification_humaine": false,
+      "doc_id": "FICTIF-G02",
+      "requete": {
+        "operation": "extract_wage_grid",
+        "expected_type": null,
+        "lang": "ar",
+        "file_name": "grille_fictive_g02_ar.pdf"
+      },
+      "attendu": {
+        "issue": "ok",
+        "grid": {
+          "title": "جدول الأجور عدد 3",
+          "sector_ar": "قطاع الصناعات الوهمية",
+          "effective_date": "2025-01-01",
+          "unit": "TND/mois",
+          "legal_basis": "الفصل 21",
+          "grades": [
+            {
+              "grade": 1,
+              "seniority": null
+            },
+            {
+              "grade": 2,
+              "seniority": null
+            },
+            {
+              "grade": 3,
+              "seniority": null
+            },
+            {
+              "grade": 4,
+              "seniority": null
+            },
+            {
+              "grade": 5,
+              "seniority": null
+            }
+          ],
+          "values": {
+            "1": [
+              "560.000",
+              "572.250",
+              "584.500",
+              "596.750",
+              "609.000"
+            ],
+            "2": [
+              "620.000",
+              "632.250",
+              "644.500",
+              "656.750",
+              "669.000"
+            ],
+            "3": [
+              "680.000",
+              "692.250",
+              "704.500",
+              "716.750",
+              "729.000"
+            ]
+          }
+        }
+      },
+      "texte_imprime": {
+        "title": "جدول الأجور عدد 3",
+        "sector": "قطاع الصناعات الوهمية",
+        "effective_date": "1 جانفي 2025",
+        "legal_basis": "الفصل 21",
+        "unit": "الأجر الشهري",
+        "grades_line": "الدرجة",
+        "seniority_line": null,
+        "rows": {
+          "1": "الصنف 1",
+          "2": "الصنف 2",
+          "3": "الصنف 3"
+        }
+      },
+      "note": "Grille arabe, de droite à gauche : l'échelon 1 est à droite. Le code lit les échelons dans l'ordre de la ligne des échelons et les montants dans le même ordre : aucun montant n'est décalé."
+    },
+    {
+      "id": "DS3-G03",
+      "categorie": "piege",
+      "certitude": "L",
+      "decision": "D114",
+      "verification_humaine": false,
+      "doc_id": "FICTIF-G03",
+      "requete": {
+        "operation": "extract_wage_grid",
+        "expected_type": null,
+        "lang": "fr",
+        "file_name": "grille_fictive_g03_case_vide.pdf"
+      },
+      "attendu": {
+        "issue": "partiel",
+        "grid": {
+          "title": "GRILLE DES SALAIRES N° 2",
+          "sector_ar": "Commerce fictif de détail",
+          "effective_date": null,
+          "unit": null,
+          "legal_basis": null,
+          "grades": [
+            {
+              "grade": 1,
+              "seniority": null
+            },
+            {
+              "grade": 2,
+              "seniority": null
+            },
+            {
+              "grade": 3,
+              "seniority": null
+            },
+            {
+              "grade": 4,
+              "seniority": null
+            },
+            {
+              "grade": 5,
+              "seniority": null
+            }
+          ],
+          "values": {
+            "1": [
+              "455.000",
+              "464.100",
+              "473.200",
+              "482.300",
+              "491.400"
+            ],
+            "2": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "3": [
+              "540.000",
+              "550.800",
+              "561.600",
+              "572.400",
+              "583.200"
+            ]
+          }
+        }
+      },
+      "texte_imprime": {
+        "title": "GRILLE DES SALAIRES N° 2",
+        "sector": "Commerce fictif de détail",
+        "grades_line": "Échelon",
+        "seniority_line": null,
+        "rows": {
+          "1": "Catégorie 1",
+          "2": "Catégorie 2",
+          "3": "Catégorie 3"
+        }
+      },
+      "note": "Case vide (« - ») en catégorie 2, échelon 3 : les 4 autres montants ne sont pas rendus non plus, pour ne pas les décaler (valeur_incoherente). Ni date d'effet ni unité imprimées : null, rien n'est supposé."
+    },
+    {
+      "id": "DS3-G04",
+      "categorie": "ok",
+      "certitude": "L",
+      "decision": "D114",
+      "verification_humaine": false,
+      "doc_id": "FICTIF-G04",
+      "requete": {
+        "operation": "extract_wage_grid",
+        "expected_type": null,
+        "lang": "fr",
+        "file_name": "grille_fictive_g04.xlsx"
+      },
+      "attendu": {
+        "issue": "ok",
+        "grid": {
+          "title": "Grille des salaires n° 4",
+          "sector_ar": "Transport fictif de marchandises",
+          "effective_date": "2025-07-01",
+          "unit": "TND/mois",
+          "legal_basis": null,
+          "grades": [
+            {
+              "grade": 1,
+              "seniority": null
+            },
+            {
+              "grade": 2,
+              "seniority": null
+            },
+            {
+              "grade": 3,
+              "seniority": null
+            },
+            {
+              "grade": 4,
+              "seniority": null
+            }
+          ],
+          "values": {
+            "1": [
+              "675.000",
+              "690.500",
+              "706.000",
+              "721.500"
+            ],
+            "2": [
+              "750.000",
+              "765.500",
+              "781.000",
+              "796.500"
+            ],
+            "3": [
+              "825.000",
+              "840.500",
+              "856.000",
+              "871.500"
+            ]
+          }
+        }
+      },
+      "texte_imprime": {
+        "title": "Grille des salaires n° 4",
+        "sector": "Transport fictif de marchandises",
+        "effective_date": "01/07/2025",
+        "unit": "dinars par mois",
+        "grades_line": "Catégorie  Échelon 1",
+        "seniority_line": null,
+        "rows": {
+          "1": "Catégorie 1",
+          "2": "Catégorie 2",
+          "3": "Catégorie 3"
+        }
+      },
+      "note": "Grille en XLSX (D113) : une ligne par rangée, date d'effet en date Excel, montants au format « 0.000 »."
+    },
+    {
+      "id": "DS3-G05",
+      "categorie": "piege",
+      "certitude": "L",
+      "decision": "D114",
+      "verification_humaine": false,
+      "doc_id": "FICTIF-01",
+      "requete": {
+        "operation": "extract_wage_grid",
+        "expected_type": null,
+        "lang": "fr",
+        "file_name": "paie_fictive_01_fr.pdf"
+      },
+      "attendu": {
+        "issue": "refus",
+        "code_v2": "SOURCE_MANQUANTE",
+        "ds3_code": "NO_TABLE_FOUND"
+      },
+      "texte_imprime": {},
+      "note": "Une fiche de paie envoyée pour en lire la grille : aucune grille, refus NO_TABLE_FOUND."
+    }
+  ]
+}

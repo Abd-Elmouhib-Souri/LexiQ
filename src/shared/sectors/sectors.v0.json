@@ -1,0 +1,1252 @@
+{
+  "table_version": "common.sectors.v0",
+  "decision_ref": "D30",
+  "vocabulary_ref": "D21",
+  "_doc": "Table de correspondance des secteurs entre DS2 (recherche juridique) et DS5 (calcul de paie, Track B). Pour les 54 secteurs, les champs ds2_code, source_id, label_fr, label_ar et aliases sont recopiés à l'identique du vocabulaire D21 (data/mock_cards/legal_retrieval_vocabulary.v0.json) ; pour les 47 secteurs ajoutés au vocabulaire le 2026-11-30, ds2_code, source_id, label_fr et label_ar y viennent de la table des sources DS2 (src/legal_retrieval/corpus/archive_sources.v0.json, D75), et un alias n'est publié que s'il désigne un seul secteur (les termes partagés sont dans sector_ambiguities) ; les codes ds5_code viennent du registre DS5 (_meta.secteur_code des grilles data/processed/salary_grids/*.json, lu par src/track_b_accounting/calc/loaders.py). ds5_status : 'actif' = grille vérifiée disponible dans le registre DS5 ; 'en_preparation' = grille en cours sur une autre branche, non supportée ; 'aucun' = aucune grille. Une correspondance n'est inscrite que si la grille DS5 et la source DS2 désignent le même fichier de data/raw/pdf/ (evidence.type = 'meme_source_file'). La table ne contient aucune règle : elle ne choisit pas un secteur à partir d'une question.",
+  "sectors": [
+    {
+      "ds2_code": "gardiennage_securite_transport_fonds",
+      "source_id": "CCS-GARDIENNAGE",
+      "label_fr": "Gardiennage, sécurité et transport de fonds",
+      "label_ar": "أعوان مؤسسات الحراسة والسلامة ونقل العملة",
+      "aliases": [
+        "gardiennage",
+        "sécurité",
+        "transport de fonds",
+        "agent de sécurité",
+        "حراسة",
+        "نقل العملة"
+      ],
+      "ds5_code": "GARDIENNAGE_SECURITE_TRANSPORT_FONDS",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D47",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/أعوان مؤسسات الحراسة والسلامة ونقل العملة.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية لأعوان مؤسسات الحراسة والسلامة ونقل العملة"
+      }
+    },
+    {
+      "ds2_code": "construction_metallique",
+      "source_id": "CCS-CONSTRUCTION-METALLIQUE",
+      "label_fr": "Construction métallique",
+      "label_ar": "البناء المعدني",
+      "aliases": [
+        "construction métallique",
+        "charpente métallique",
+        "البناء المعدني"
+      ],
+      "ds5_code": "METALLURGIE_BATIMENT",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D4",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/الاتفاقية المشتركة القطاعية  للبناء المعدني.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية للبناء المعدني"
+      }
+    },
+    {
+      "ds2_code": "btp",
+      "source_id": "CCS-BTP",
+      "label_fr": "Bâtiment et travaux publics",
+      "label_ar": "البناء والأشغال العامة",
+      "aliases": [
+        "BTP",
+        "travaux publics",
+        "الأشغال العامة"
+      ],
+      "ds5_code": "BATIMENT_TRAVAUX_PUBLICS",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D9",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/الاتفاقية المشتركة القطاعية  للبناء والأشغال العامة.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية للبناء والأشغال العامة"
+      }
+    },
+    {
+      "ds2_code": "associations",
+      "source_id": "CCS-ASSOCIATIONS",
+      "label_fr": "Associations de prise en charge des personnes handicapées",
+      "label_ar": "جمعيات رعاية الأشخاص المعوقين",
+      "aliases": [
+        "association",
+        "personnes handicapées",
+        "جمعيات رعاية",
+        "المعوقين"
+      ],
+      "ds5_code": "ASSOCIATIONS_PERSONNES_HANDICAPEES",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D23",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/الاتفاقيّة المشتركة القطاعيّة لأعوان جمعيّات رعاية الأشخاص المعوّقيـن.pdf",
+        "convention_ar": "الاتفاقيّة المشتركة القطاعيّة لأعوان جمعيّات رعاية الأشخاص المعوّقين"
+      }
+    },
+    {
+      "ds2_code": "assurance",
+      "source_id": "CCS-ASSURANCE",
+      "label_fr": "Assurance",
+      "label_ar": "التأمين",
+      "aliases": [
+        "assurance",
+        "compagnie d'assurance",
+        "التأمين"
+      ],
+      "ds5_code": "ASSURANCE",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D29",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/الاتفاقية المشتركة القطاعية للتأميـن.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية للتأمين"
+      }
+    },
+    {
+      "ds2_code": "enseignement_prive",
+      "source_id": "CCS-ENSEIGNEMENT-PRIVE",
+      "label_fr": "Enseignement privé",
+      "label_ar": "التعليم الخاص",
+      "aliases": [
+        "enseignement privé",
+        "école privée",
+        "التعليم الخاص",
+        "مدرسة خاصة"
+      ],
+      "ds5_code": "ENSEIGNEMENT_PRIVE",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D38",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/الاتفاقية المشتركة القطاعية للتعليم الخا ص.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية للتعليم الخاص"
+      }
+    },
+    {
+      "ds2_code": "banques",
+      "source_id": "CCS-BANQUES",
+      "label_fr": "Banques",
+      "label_ar": "البنوك",
+      "aliases": [
+        "banque",
+        "bancaire",
+        "البنوك",
+        "بنك"
+      ],
+      "ds5_code": "BANQUES",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D46",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/البنوك.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية لأعوان البنوك والمؤسسات المالية"
+      }
+    },
+    {
+      "ds2_code": "agences_voyages",
+      "source_id": "CCS-AGENCES-VOYAGES",
+      "label_fr": "Agences de voyages",
+      "label_ar": "الاتفاقية المشتركة القطاعية لوكالات الأسفار",
+      "aliases": [
+        "agence de voyages",
+        "agences de voyages",
+        "agence de voyage",
+        "وكالات الأسفار",
+        "وكالة أسفار",
+        "وكالة الأسفار"
+      ],
+      "ds5_code": "AGENCES_VOYAGES",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D50",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/وكالات الاسفار.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية لوكالات الأسفار"
+      }
+    },
+    {
+      "ds2_code": "constructeurs_concessionnaires_automobiles",
+      "source_id": "CCS-AUTOMOBILE",
+      "label_fr": "Constructeurs et concessionnaires automobiles",
+      "label_ar": "الاتفاقية المشتركة القطاعية لصانعي و وكلاء السيارات",
+      "aliases": [
+        "constructeur automobile",
+        "constructeurs automobiles",
+        "concessionnaire automobile",
+        "concessionnaires automobiles",
+        "automobile",
+        "صانعي السيارات",
+        "وكلاء السيارات",
+        "وكيل سيارات"
+      ],
+      "ds5_code": "CONSTRUCTEURS_CONCESSIONNAIRES_AUTOMOBILES",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D79",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/صانعي و وكلاء السيارات.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية لصانعي ووكلاء السيارات"
+      }
+    },
+    {
+      "ds2_code": "bois_meubles_chaussons",
+      "source_id": "CCS-BOIS-MEUBLES",
+      "label_fr": "Bois, ameublement et chaussons",
+      "label_ar": "الاتفاقية المشتركة القطاعية لصناعة الخشب والموبيليا والخفاف",
+      "aliases": [
+        "ameublement",
+        "meubles",
+        "chaussons",
+        "industrie du bois",
+        "صناعة الخشب",
+        "موبيليا",
+        "أثاث",
+        "خفاف"
+      ],
+      "ds5_code": "BOIS_AMEUBLEMENT_LIEGE",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D63",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/صناعة الخشب والموبيليا والخفاف.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية لصناعة الخشب والموبيليا والخفاف"
+      }
+    },
+    {
+      "ds2_code": "boissons_alcoolisees",
+      "source_id": "CCS-BOISSONS-ALCOOLISEES",
+      "label_fr": "Fabrication et commerce des boissons alcoolisées",
+      "label_ar": "الاتفاقية المشتركة القطاعية لصناعة وتجارة المشروبات الكحولية",
+      "aliases": [
+        "boissons alcoolisées",
+        "المشروبات الكحولية",
+        "مشروبات كحولية"
+      ],
+      "ds5_code": "BOISSONS_ALCOOLISEES",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D62",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/صناعة وتجارة المشروبات الكحولية.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية لصناعة وتجارة المشروبات الكحولية"
+      }
+    },
+    {
+      "ds2_code": "boissons_gazeuses_jus_eaux_minerales",
+      "source_id": "CCS-BOISSONS-GAZEUSES",
+      "label_fr": "Boissons gazeuses non alcoolisées, jus de fruits et eaux minérales",
+      "label_ar": "الاتفاقية القطاعية المشتركة لمعامل المشروبات الغازية غير الكحولية وعصير الغلال والمياه المعدنية",
+      "aliases": [
+        "boissons gazeuses",
+        "jus de fruits",
+        "eau minérale",
+        "eaux minérales",
+        "المشروبات الغازية",
+        "مشروبات غازية",
+        "عصير الغلال",
+        "المياه المعدنية"
+      ],
+      "ds5_code": "BOISSONS_GAZEUSES",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D60",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/معامل المشروبات الغازية غير الكحولية.pdf",
+        "convention_ar": "الاتفاقية القطاعية المشتركة لمعامل المشروبات الغازية غير الكحولية وعصير الغلال والمياه المعدنية"
+      }
+    },
+    {
+      "ds2_code": "boulangeries",
+      "source_id": "CCS-BOULANGERIES",
+      "label_fr": "Boulangeries",
+      "label_ar": "الاتفاقية المشتركة القطاعية للمخابز",
+      "aliases": [
+        "boulangerie",
+        "boulangeries",
+        "boulanger",
+        "مخابز",
+        "مخبزة"
+      ],
+      "ds5_code": "BOULANGERIES",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D70",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/المخابز.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية للمخابز"
+      }
+    },
+    {
+      "ds2_code": "cafes_restaurants_bars",
+      "source_id": "CCS-CAFES-RESTAURANTS",
+      "label_fr": "Cafés, bars, restaurants et établissements similaires",
+      "label_ar": "الاتفاقية القطاعية المشتركة للمقاهي والحانات والمطاعم والمؤسسات المشابهة لها",
+      "aliases": [
+        "bar",
+        "bars",
+        "salon de thé",
+        "cafés",
+        "مقهى",
+        "مقاهي",
+        "مطعم",
+        "مطاعم",
+        "حانة",
+        "حانات"
+      ],
+      "ds5_code": "CAFES_RESTAURANTS_BARS",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D95",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/المقاهي و المطاعم و الحانات و المؤسسات المشابهة لها.pdf",
+        "convention_ar": "الاتفاقية القطاعية المشتركة للمقاهي والحانات والمطاعم والمؤسسات المشابهة لها"
+      }
+    },
+    {
+      "ds2_code": "chaussures",
+      "source_id": "CCS-CHAUSSURES",
+      "label_fr": "Fabrication de chaussures et articles similaires",
+      "label_ar": "الاتفاقية المشتركة القطاعية لصناعة الأحذية وما شاكلها",
+      "aliases": [
+        "chaussure",
+        "chaussures",
+        "أحذية"
+      ],
+      "ds5_code": "CHAUSSURE",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D82",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/صناعة الاحذية و ما شاكلها.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية لصناعة الأحذية وماشاكلها"
+      }
+    },
+    {
+      "ds2_code": "clercs_avocats",
+      "source_id": "CCS-CLERCS-AVOCATS",
+      "label_fr": "Clercs d'avocats",
+      "label_ar": "الاتفاقية المشتركة القطاعية لكتبة المحامين",
+      "aliases": [
+        "clerc d'avocat",
+        "clercs d'avocats",
+        "clerc d'avocats",
+        "كتبة المحامين",
+        "كاتب محام"
+      ],
+      "ds5_code": "CLERCS_AVOCATS",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D84",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/كتبة المحامين الاتفاقيّة المشتركة القطاعيّة.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية لكتبة المحامين"
+      }
+    },
+    {
+      "ds2_code": "cliniques_privees",
+      "source_id": "CCS-CLINIQUES-PRIVEES",
+      "label_fr": "Cliniques privées",
+      "label_ar": "الاتفاقية المشتركة القطاعية للمصحات الخاصة",
+      "aliases": [
+        "clinique",
+        "cliniques",
+        "clinique privée",
+        "cliniques privées",
+        "مصحة",
+        "مصحات",
+        "مصحة خاصة",
+        "مصحات خاصة"
+      ],
+      "ds5_code": "CLINIQUES_PRIVEES",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D92",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/مصحات الخاصة.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية للمصحات الخاصة"
+      }
+    },
+    {
+      "ds2_code": "commerce_gros_demi_gros_detail",
+      "source_id": "CCS-COMMERCE-GROS-DETAIL",
+      "label_fr": "Commerce de gros, demi-gros et détail",
+      "label_ar": "الاتفاقية المشتركة القطاعية لتجارة الجملة ونصف الجملة والتفصيل",
+      "aliases": [
+        "commerce de gros",
+        "commerce de détail",
+        "commerce de demi-gros",
+        "تجارة الجملة",
+        "تجارة التفصيل"
+      ],
+      "ds5_code": "COMMERCE_GROS_DETAIL",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D66",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/تجارة الجملة ونصف الجملة و التفصيل.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية لتجارة الجملة ونصف الجملة والتفصيل"
+      }
+    },
+    {
+      "ds2_code": "commerce_materiaux_bois_acier",
+      "source_id": "CCS-COMMERCE-MATERIAUX",
+      "label_fr": "Commerce des matériaux de construction, du bois et des produits sidérurgiques",
+      "label_ar": "الاتفاقية المشتركة القطاعية لتجارة مواد البناء والخشب والمواد الفولاذية",
+      "aliases": [
+        "commerce de matériaux de construction",
+        "commerce des matériaux de construction",
+        "produits sidérurgiques",
+        "تجارة مواد البناء",
+        "تجارة الخشب",
+        "المواد الفولاذية"
+      ],
+      "ds5_code": "COMMERCE_MATERIAUX_BOIS_ACIER",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D94",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/تجارة مواد البناء والخشب والمواد الفولاذية.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية لتجارة مواد البناء والخشب والمواد الفولاذية"
+      }
+    },
+    {
+      "ds2_code": "confection_vetements",
+      "source_id": "CCS-CONFECTION",
+      "label_fr": "Confection de vêtements tissés et prêt-à-porter",
+      "label_ar": "الاتفاقية المشتركة القطاعية لصناعة الملابس المنسوجة والجاهزة",
+      "aliases": [
+        "confection",
+        "prêt-à-porter",
+        "الملابس الجاهزة",
+        "الملابس المنسوجة",
+        "صناعة الملابس"
+      ],
+      "ds5_code": "HABILLEMENT",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D65",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/صناعة الملابس المنسوجة و الجاهزة.pdf",
+        "convention_ar": "الإتفاقية المشتركة القطاعية لصناعة الملابس المنسوجة والجاهزة"
+      }
+    },
+    {
+      "ds2_code": "confiserie_biscuiterie_chocolaterie",
+      "source_id": "CCS-CONFISERIE-BISCUITERIE-CHOCOLATERIE",
+      "label_fr": "Confiserie, biscuiterie, chocolaterie et rafraîchissements",
+      "label_ar": "الاتفاقية المشتركة القطاعية لصناعة الحلويات والبسكوي والشكلاطة والمرطبات",
+      "aliases": [
+        "confiserie",
+        "biscuiterie",
+        "chocolaterie",
+        "حلويات",
+        "بسكوي",
+        "شكلاطة",
+        "مرطبات"
+      ],
+      "ds5_code": "CONFISERIE_BISCUITERIE_CHOCOLATERIE",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D52",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/صناعة الحلويات و البسكوي والشكلاطة والمرطبات.pdf",
+        "convention_ar": "الاتفاقية المشتركة القومية لصناعة الحلويات والبسكوي والشكولاطة والمرطبات"
+      }
+    },
+    {
+      "ds2_code": "conserves_alimentaires_huiles",
+      "source_id": "CCS-CONSERVES",
+      "label_fr": "Conserves et semi-conserves alimentaires, conditionnement des huiles",
+      "label_ar": "الاتفاقية المشتركة القطاعية لمعامل المصبرات وشبه المصبرات الغذائية وتعليب الزيوت",
+      "aliases": [
+        "conserverie",
+        "conserves alimentaires",
+        "conditionnement des huiles",
+        "مصبرات",
+        "تعليب الزيوت"
+      ],
+      "ds5_code": "CONSERVERIES_CONDITIONNEMENT_HUILES",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D86",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/معامل المصبرات وشبه المصبرات الغذائية وتعليب الزيوت.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية لمعامل المصبرات وشبه المصبرات الغذائية وتعليب الزيوت"
+      }
+    },
+    {
+      "ds2_code": "cosmetiques_parfums",
+      "source_id": "CCS-COSMETIQUES-PARFUMS",
+      "label_fr": "Cosmétiques et parfums",
+      "label_ar": "الاتفاقية المشتركة القطاعية لصناعة مواد التجميل والعطورات",
+      "aliases": [
+        "cosmétiques",
+        "cosmétique",
+        "parfums",
+        "parfumerie",
+        "مواد التجميل",
+        "عطورات",
+        "عطور"
+      ],
+      "ds5_code": "COSMETIQUES_PARFUMS",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D54",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/صناعة مواد التجميل والعطورات.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية لصناعة مواد التجميل والعطورات"
+      }
+    },
+    {
+      "ds2_code": "cuir_tannerie",
+      "source_id": "CCS-CUIR-TANNERIE",
+      "label_fr": "Cuir et tannerie",
+      "label_ar": "الاتفاقية المشتركة القطاعية لصناعة الجلود و الدباغة",
+      "aliases": [
+        "cuir",
+        "cuirs",
+        "tannerie",
+        "tanneries",
+        "جلود",
+        "دباغة"
+      ],
+      "ds5_code": "CUIRS_TANNERIE",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D83",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/صناعة الجلود و الدباغة.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية لصناعة الجلود والدباغة"
+      }
+    },
+    {
+      "ds2_code": "dechets_solides_liquides",
+      "source_id": "CCS-DECHETS",
+      "label_fr": "Gestion des déchets solides et liquides",
+      "label_ar": "الاتفاقية المشتركة القطاعية للتصرف في النفايات الصلبة والسائلة",
+      "aliases": [
+        "déchets",
+        "gestion des déchets",
+        "نفايات"
+      ],
+      "ds5_code": "GESTION_DECHETS",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D64",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/التصرف في النفايات الصلبة.pdf",
+        "convention_ar": "الإتفاقية المشتركة القطاعية للتصرف في النفايات الصلبة والسائلة"
+      }
+    },
+    {
+      "ds2_code": "distributeurs_medicaments",
+      "source_id": "CCS-DISTRIBUTEURS-MEDICAMENTS",
+      "label_fr": "Distributeurs de médicaments en gros et demi-gros",
+      "label_ar": "الاتفاقية المشتركة القطاعية لموزعي الأدوية بالجملة ونصف الجملة",
+      "aliases": [
+        "distributeur de médicaments",
+        "distributeurs de médicaments",
+        "grossiste répartiteur",
+        "موزعي الأدوية",
+        "توزيع الأدوية"
+      ],
+      "ds5_code": "GROSSISTES_REPARTITEURS_MEDICAMENTS",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D87",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/موزعي الأدوية بالجملة و نصف الجملة.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية لموزعي الأدوية بالجملة ونصف الجملة"
+      }
+    },
+    {
+      "ds2_code": "distribution_petrole",
+      "source_id": "CCS-DISTRIBUTION-PETROLE",
+      "label_fr": "Commerce et distribution du pétrole et de ses dérivés",
+      "label_ar": "الإتفاقية المشتركة القطاعية لتجارة و توزيع النفط و جميع مشتقاته",
+      "aliases": [
+        "pétrole",
+        "produits pétroliers",
+        "النفط",
+        "المحروقات"
+      ],
+      "ds5_code": "COMMERCE_DISTRIBUTION_PETROLE",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D56",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/تجارة و توزيع النفط و جميع مشتقاته.pdf",
+        "convention_ar": "الإتفاقية المشتركة القطاعية لتجارة و توزيع النفط و جميع مشتقاته"
+      }
+    },
+    {
+      "ds2_code": "electricite_electronique",
+      "source_id": "CCS-ELECTRICITE-ELECTRONIQUE",
+      "label_fr": "Électricité et électronique",
+      "label_ar": "الاتفاقية المشتركة القطاعية للكهرباء والإلكترونيك",
+      "aliases": [
+        "électricité",
+        "électronique",
+        "كهرباء",
+        "إلكترونيك"
+      ],
+      "ds5_code": "ELECTRICITE_ELECTRONIQUE",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D97",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/الكهرباء و الالكترونيك.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية للكهرباء والإلكترونيك"
+      }
+    },
+    {
+      "ds2_code": "employes_pharmacie",
+      "source_id": "CCS-EMPLOYES-PHARMACIE",
+      "label_fr": "Employés de pharmacie",
+      "label_ar": "الاتفاقية القطاعية المشتركة لمستخدمي الصيدليات",
+      "aliases": [
+        "pharmacie",
+        "pharmacies",
+        "employé de pharmacie",
+        "préparateur en pharmacie",
+        "صيدلية",
+        "صيدليات",
+        "مستخدمي الصيدليات"
+      ],
+      "ds5_code": "PERSONNEL_PHARMACIES",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D85",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/مستخدمي الصيدليات.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية لمستخدمي الصيدليات"
+      }
+    },
+    {
+      "ds2_code": "explosifs",
+      "source_id": "CCS-EXPLOSIFS",
+      "label_fr": "Explosifs et articles pyrotechniques",
+      "label_ar": "الاتفاقية المشتركة لقطاع المفرقعات",
+      "aliases": [
+        "explosifs",
+        "pyrotechnie",
+        "articles pyrotechniques",
+        "مفرقعات",
+        "متفجرات"
+      ],
+      "ds5_code": "EXPLOSIFS_ARTIFICES",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D100",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/مفرقعات.pdf",
+        "convention_ar": "الاتفاقية المشتركة لقطاع المفرقعات"
+      }
+    },
+    {
+      "ds2_code": "fonderies_metallurgie_constructions_mecaniques",
+      "source_id": "CCS-FONDERIES-METALLURGIE",
+      "label_fr": "Fonderies, métallurgie et constructions mécaniques",
+      "label_ar": "الاتفاقية المشتركة القطاعية للمسابك والتعدين والبناءات الميكانيكية",
+      "aliases": [
+        "fonderie",
+        "fonderies",
+        "construction mécanique",
+        "constructions mécaniques",
+        "المسابك",
+        "البناءات الميكانيكية"
+      ],
+      "ds5_code": "FONDERIE_METALLURGIE_MECANIQUE",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D72",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/مسابك و التعدين و البناءات الميكانيكية.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية المسابك والتعدين والبناءات الميكانيكية"
+      }
+    },
+    {
+      "ds2_code": "hotels_touristiques",
+      "source_id": "CCS-HOTELS-TOURISTIQUES",
+      "label_fr": "Hôtels et établissements touristiques",
+      "label_ar": "الاتفاقية المشتركة القطاعية للنزل السياحية والمؤسسات المشابهة لها",
+      "aliases": [
+        "hôtel",
+        "hôtels",
+        "hôtellerie",
+        "établissement touristique",
+        "établissements touristiques",
+        "النزل السياحية",
+        "نزل سياحي",
+        "فندق",
+        "فنادق"
+      ],
+      "ds5_code": "HOTELS_TOURISTIQUES",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D51",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/النزل السياحية والمؤسسات المشابهة لها2.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية للنزل السياحية والمؤسسات المشابهة لها"
+      }
+    },
+    {
+      "ds2_code": "imprimerie_edition_carton_photographie",
+      "source_id": "CCS-IMPRIMERIE-EDITION",
+      "label_fr": "Imprimerie, reliure, édition, carton et photographie",
+      "label_ar": "الاتفاقية المشتركة القومية للطباعة و النقاشة و التسفير و النشر و تحويل الكردونة و التصوير الشمسي",
+      "aliases": [
+        "imprimerie",
+        "reliure",
+        "cartonnage",
+        "maison d'édition",
+        "photographie",
+        "مطبعة"
+      ],
+      "ds5_code": "IMPRIMERIE_EDITION_CARTONNAGE",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D67",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/الطباعة و النقاشة و التسفير و النشرو تحويل الكردونة و التصوير الشمسي.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية للطباعة والنقاشة والتسفير والنشر وتحويل الكرذونة وتحويل الورق والتصوير الشمسي"
+      }
+    },
+    {
+      "ds2_code": "jardins_enfants_creches",
+      "source_id": "CCS-JARDINS-ENFANTS",
+      "label_fr": "Jardins d'enfants et crèches",
+      "label_ar": "الاتفاقية المشتركة القطاعية لرياض الأطفال",
+      "aliases": [
+        "jardin d'enfants",
+        "jardins d'enfants",
+        "crèche",
+        "crèches",
+        "رياض الأطفال",
+        "روضة أطفال",
+        "محضنة"
+      ],
+      "ds5_code": "JARDINS_ENFANTS_CRECHES",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D91",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/رياض الأطفال.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية لرياض الأطفال"
+      }
+    },
+    {
+      "ds2_code": "lait_derives",
+      "source_id": "CCS-LAIT",
+      "label_fr": "Lait et produits dérivés",
+      "label_ar": "الاتفاقية المشتركة القطاعية لصناعة الحليب ومشتقاته",
+      "aliases": [
+        "lait",
+        "laiterie",
+        "industrie laitière",
+        "produits laitiers",
+        "حليب",
+        "ألبان"
+      ],
+      "ds5_code": "INDUSTRIE_LAITIERE",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D99",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/صناعة الحليب و مشتقاته.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية لصناعة الحليب ومشتقاته"
+      }
+    },
+    {
+      "ds2_code": "location_voitures",
+      "source_id": "CCS-LOCATION-VOITURES",
+      "label_fr": "Location de voitures",
+      "label_ar": "الاتفاقية المشتركة القطاعية لقطاع كراء السيارات",
+      "aliases": [
+        "location de voitures",
+        "location de voiture",
+        "location de véhicules",
+        "كراء السيارات",
+        "كراء سيارات"
+      ],
+      "ds5_code": "LOCATION_VOITURES",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D93",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/كراء السيارات.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية لقطاع كراء السيارات"
+      }
+    },
+    {
+      "ds2_code": "manutention_portuaire",
+      "source_id": "CCS-MANUTENTION-PORTUAIRE",
+      "label_fr": "Manutention dans les ports maritimes de commerce",
+      "label_ar": "الاتفاقية المشتركة القطاعية للشحن والتفريغ بالموانئ البحرية التجارية التونسية",
+      "aliases": [
+        "manutention portuaire",
+        "docker",
+        "dockers",
+        "الشحن والتفريغ بالموانئ",
+        "الموانئ"
+      ],
+      "ds5_code": "PORTS_CHARGEMENT_DECHARGEMENT",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D96",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/الشحن والتفريغ بالموانئ البحرية التجارية التونسية.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية للشحن والتفريغ بالموانئ البحرية التجارية التونسية"
+      }
+    },
+    {
+      "ds2_code": "materiaux_construction",
+      "source_id": "CCS-MATERIAUX-CONSTRUCTION",
+      "label_fr": "Fabrication de matériaux de construction",
+      "label_ar": "الاتفاقية المشتركة القطاعية لصناعة مواد البناء",
+      "aliases": [
+        "fabrication de matériaux de construction",
+        "صناعة مواد البناء"
+      ],
+      "ds5_code": "MATERIAUX_CONSTRUCTION",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D80",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/صناعة مواد البناء.pdf",
+        "convention_ar": "الاتفاقية المشتركة القومية لقطاع صناعة مواد البناء"
+      }
+    },
+    {
+      "ds2_code": "materiel_agricole_genie_civil",
+      "source_id": "CCS-MATERIEL-AGRICOLE",
+      "label_fr": "Concessionnaires de matériel agricole et de génie civil",
+      "label_ar": "الاتفاقية المشتركة القطاعية لوكلاء التجهيزات الفلاحية والهندسة المدنية",
+      "aliases": [
+        "matériel agricole",
+        "concessionnaire de matériel agricole",
+        "matériel de génie civil",
+        "التجهيزات الفلاحية"
+      ],
+      "ds5_code": "CONCESSIONNAIRES_MATERIEL_AGRICOLE",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D69",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/وكلاء التجهيزات الفلاحية.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية لوكلاء التجهيزات الفلاحية والهندسة المدنية"
+      }
+    },
+    {
+      "ds2_code": "mecanique_generale_stations_service",
+      "source_id": "CCS-MECANIQUE-STATIONS",
+      "label_fr": "Mécanique générale et stations-service",
+      "label_ar": "الاتفاقية المشتركة القطاعية للميكانيك العام و محطات بيع الوقود",
+      "aliases": [
+        "mécanique générale",
+        "garage",
+        "station-service",
+        "stations-service",
+        "station service",
+        "الميكانيك العام",
+        "محطة بيع الوقود",
+        "محطات بيع الوقود"
+      ],
+      "ds5_code": "MECANIQUE_STATIONS_SERVICE",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D61",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/ميكانيك العام و محطات بيع الوقود.pdf",
+        "convention_ar": "الإتفاقية المشتركة القطاعية للميكانيك العام ومحطات بيع الوقود"
+      }
+    },
+    {
+      "ds2_code": "minoteries",
+      "source_id": "CCS-MINOTERIES",
+      "label_fr": "Minoteries",
+      "label_ar": "الاتفاقية المشتركة القطاعية للمطاحن",
+      "aliases": [
+        "minoterie",
+        "minoteries",
+        "مطاحن",
+        "مطحنة"
+      ],
+      "ds5_code": "MINOTERIES",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D58",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/مطاحن.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية للمطاحن"
+      }
+    },
+    {
+      "ds2_code": "pates_alimentaires_couscous",
+      "source_id": "CCS-PATES-ALIMENTAIRES-COUSCOUS",
+      "label_fr": "Pâtes alimentaires et couscous",
+      "label_ar": "الاتفاقية المشتركة القطاعية للعجين الغذائي والكسكسي",
+      "aliases": [
+        "pâtes alimentaires",
+        "couscous",
+        "العجين الغذائي",
+        "كسكسي"
+      ],
+      "ds5_code": "PATES_ALIMENTAIRES_COUSCOUS",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D53",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/العجين الغذائي و الكسكسي.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية للعجين الغذائي والكسكسي"
+      }
+    },
+    {
+      "ds2_code": "peinture",
+      "source_id": "CCS-PEINTURE",
+      "label_fr": "Fabrication de peinture",
+      "label_ar": "الاتفاقية المشتركة القطاعية لصناعة الدهن",
+      "aliases": [
+        "fabrication de peinture",
+        "fabrication de peintures",
+        "صناعة الدهن",
+        "دهانات"
+      ],
+      "ds5_code": "PEINTURES",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D81",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/صناعة الدهن.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية لصناعة الدهن"
+      }
+    },
+    {
+      "ds2_code": "plastique",
+      "source_id": "CCS-PLASTIQUE",
+      "label_fr": "Fabrication et transformation du plastique",
+      "label_ar": "الاتفاقية المشتركة الوطنية لصناعة و تحويل البلاستيك",
+      "aliases": [
+        "plastique",
+        "plasturgie",
+        "بلاستيك"
+      ],
+      "ds5_code": "PLASTURGIE",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D57",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/صناعة وتحويل البلاستيك.pdf",
+        "convention_ar": "الاتفاقية المشتركة الوطنية لصناعة و تحويل البلاستيك"
+      }
+    },
+    {
+      "ds2_code": "presse_ecrite",
+      "source_id": "CCS-PRESSE-ECRITE",
+      "label_fr": "Entreprises de presse écrite",
+      "label_ar": "الاتفاقية المشتركة القطاعية لمؤسسات الصحافة المكتوبة",
+      "aliases": [
+        "presse écrite",
+        "entreprise de presse",
+        "الصحافة المكتوبة",
+        "صحافة"
+      ],
+      "ds5_code": "PRESSE_ECRITE",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D98",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/مؤسسات الصحافة المكتوبة.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية لمؤسسات الصحافة المكتوبة"
+      }
+    },
+    {
+      "ds2_code": "produits_nettoyage_insecticides",
+      "source_id": "CCS-PRODUITS-NETTOYAGE",
+      "label_fr": "Produits de nettoyage et insecticides",
+      "label_ar": "الاتفاقية المشتركة القطاعية لصناعة مواد التنظيف ومبيدات الحشرات",
+      "aliases": [
+        "produits de nettoyage",
+        "produits d'entretien",
+        "insecticides",
+        "détergents",
+        "مواد التنظيف",
+        "مبيدات الحشرات"
+      ],
+      "ds5_code": "PRODUITS_ENTRETIEN_INSECTICIDES",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D78",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/صناعة مواد التنظيف ومبيدات الحشرات.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية لصناعة مواد التنظيف ومبيدات الحشرات"
+      }
+    },
+    {
+      "ds2_code": "salines",
+      "source_id": "CCS-SALINES",
+      "label_fr": "Salines",
+      "label_ar": "الاتفاقية المشتركة القطاعية للملاحات",
+      "aliases": [
+        "saline",
+        "salines",
+        "ملاحات"
+      ],
+      "ds5_code": "SALINES",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D101",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/ملاحات.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية للملاحات"
+      }
+    },
+    {
+      "ds2_code": "salles_cinema",
+      "source_id": "CCS-SALLES-CINEMA",
+      "label_fr": "Salles de cinéma",
+      "label_ar": "الاتفاقية المشتركة القطاعية لقاعات العرض السينمائي",
+      "aliases": [
+        "cinéma",
+        "salle de cinéma",
+        "salles de cinéma",
+        "سينما"
+      ],
+      "ds5_code": "SALLES_CINEMA",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D88",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/قاعات العرض السينيمائي.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية لقاعات العرض السينمائي"
+      }
+    },
+    {
+      "ds2_code": "savon_raffinage_grignons",
+      "source_id": "CCS-SAVON-RAFFINAGE",
+      "label_fr": "Savon, raffinage et extraction d'huile de grignons",
+      "label_ar": "الاتفاقية المشتركة القطاعية لصناعة الصابون والتكرير واستخراج الزيت من الفيتورة",
+      "aliases": [
+        "savonnerie",
+        "savon",
+        "huile de grignons",
+        "grignons",
+        "صابون",
+        "الفيتورة"
+      ],
+      "ds5_code": "SAVONNERIE_RAFFINAGE_GRIGNONS",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D55",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/صناعة الصابون والتكرير واستخراج الزيت من الفيتورة.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية لصناعة الصابون والتكرير واستخراج الزيت من الفيتورة"
+      }
+    },
+    {
+      "ds2_code": "teintureries_blanchisseries",
+      "source_id": "CCS-TEINTURERIES",
+      "label_fr": "Teintureries et blanchisseries",
+      "label_ar": "الاتفاقية المشتركة القطاعية للمصابغ ومعامل التنظيف",
+      "aliases": [
+        "teinturerie",
+        "teintureries",
+        "blanchisserie",
+        "blanchisseries",
+        "pressing",
+        "مصابغ",
+        "مصبغة",
+        "معامل التنظيف"
+      ],
+      "ds5_code": "TEINTURERIES_PRESSINGS",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D59",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/مصابغ ومعامل التنظيف.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية للمصابغ ومعامل التنظيف"
+      }
+    },
+    {
+      "ds2_code": "textile",
+      "source_id": "CCS-TEXTILE",
+      "label_fr": "Textile",
+      "label_ar": "الاتفاقية المشتركة القطاعية للنسيج",
+      "aliases": [
+        "textile",
+        "textiles",
+        "نسيج"
+      ],
+      "ds5_code": "TEXTILE",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D71",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/النسيج.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية للنسيج"
+      }
+    },
+    {
+      "ds2_code": "torrefaction_cafe",
+      "source_id": "CCS-TORREFACTION-CAFE",
+      "label_fr": "Torréfaction du café",
+      "label_ar": "الاتفاقية المشتركة القطاعية لقلي القهوة",
+      "aliases": [
+        "torréfaction",
+        "torréfaction du café",
+        "قلي القهوة",
+        "تحميص القهوة"
+      ],
+      "ds5_code": "TORREFACTION_CAFE",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D49",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/قلي القهوة.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية لقلي القهوة"
+      }
+    },
+    {
+      "ds2_code": "transport_routier_marchandises",
+      "source_id": "CCS-TRANSPORT-MARCHANDISES",
+      "label_fr": "Transport routier de marchandises",
+      "label_ar": "الاتفاقية المشتركة القطاعية لنقل البضائع عبر الطرقات",
+      "aliases": [
+        "transport routier",
+        "transport de marchandises",
+        "transport routier de marchandises",
+        "نقل البضائع"
+      ],
+      "ds5_code": "TRANSPORT_ROUTIER_MARCHANDISES",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D89",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/نقل البضائع عبر الطرقات.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية لنقل البضائع عبر الطرقات"
+      }
+    },
+    {
+      "ds2_code": "verre_miroir",
+      "source_id": "CCS-VERRE-MIROIR",
+      "label_fr": "Transformation du verre et du miroir",
+      "label_ar": "الاتفاقية المشتركة القطاعية لتحويل البلّور والمرآة",
+      "aliases": [
+        "verre",
+        "verrerie",
+        "miroir",
+        "miroiterie",
+        "بلور",
+        "مرآة"
+      ],
+      "ds5_code": "VERRE_MIROIRS",
+      "ds5_status": "actif",
+      "ds5_decision_ref": "D68",
+      "evidence": {
+        "type": "meme_source_file",
+        "source_file": "data/raw/pdf/تحويل البلّور والمرآة.pdf",
+        "convention_ar": "الاتفاقية المشتركة القطاعية لقطاع تحويل البلور والمرآة"
+      }
+    }
+  ],
+  "sector_ambiguities": [
+    {
+      "alias": "concessionnaire / وكلاء",
+      "codes": [
+        "constructeurs_concessionnaires_automobiles",
+        "materiel_agricole_genie_civil"
+      ],
+      "rule_fr": "Ne pas choisir : « concessionnaire » ou « وكلاء » seul peut désigner 2 conventions du corpus : Constructeurs et concessionnaires automobiles (constructeurs_concessionnaires_automobiles) ; Concessionnaires de matériel agricole et de génie civil (materiel_agricole_genie_civil). DS1 demande une précision ; sans précision, sector = null (D21, alias des 54 secteurs, 2026-11-30)."
+    },
+    {
+      "alias": "سيارات",
+      "codes": [
+        "constructeurs_concessionnaires_automobiles",
+        "location_voitures"
+      ],
+      "rule_fr": "Ne pas choisir : « سيارات » seul peut désigner 2 conventions du corpus : Constructeurs et concessionnaires automobiles (constructeurs_concessionnaires_automobiles) ; Location de voitures (location_voitures). DS1 demande une précision ; sans précision, sector = null (D21, alias des 54 secteurs, 2026-11-30)."
+    },
+    {
+      "alias": "bois / خشب",
+      "codes": [
+        "bois_meubles_chaussons",
+        "commerce_materiaux_bois_acier"
+      ],
+      "rule_fr": "Ne pas choisir : « bois » ou « خشب » seul peut désigner 2 conventions du corpus : Bois, ameublement et chaussons (bois_meubles_chaussons) ; Commerce des matériaux de construction, du bois et des produits sidérurgiques (commerce_materiaux_bois_acier). DS1 demande une précision ; sans précision, sector = null (D21, alias des 54 secteurs, 2026-11-30)."
+    },
+    {
+      "alias": "boissons / مشروبات",
+      "codes": [
+        "boissons_alcoolisees",
+        "boissons_gazeuses_jus_eaux_minerales"
+      ],
+      "rule_fr": "Ne pas choisir : « boissons » ou « مشروبات » seul peut désigner 2 conventions du corpus : Fabrication et commerce des boissons alcoolisées (boissons_alcoolisees) ; Boissons gazeuses non alcoolisées, jus de fruits et eaux minérales (boissons_gazeuses_jus_eaux_minerales). DS1 demande une précision ; sans précision, sector = null (D21, alias des 54 secteurs, 2026-11-30)."
+    },
+    {
+      "alias": "café / قهوة",
+      "codes": [
+        "cafes_restaurants_bars",
+        "torrefaction_cafe"
+      ],
+      "rule_fr": "Ne pas choisir : « café » ou « قهوة » seul peut désigner 2 conventions du corpus : Cafés, bars, restaurants et établissements similaires (cafes_restaurants_bars) ; Torréfaction du café (torrefaction_cafe). DS1 demande une précision ; sans précision, sector = null (D21, alias des 54 secteurs, 2026-11-30)."
+    },
+    {
+      "alias": "نصف الجملة / demi-gros",
+      "codes": [
+        "commerce_gros_demi_gros_detail",
+        "distributeurs_medicaments"
+      ],
+      "rule_fr": "Ne pas choisir : « نصف الجملة » ou « demi-gros » seul peut désigner 2 conventions du corpus : Commerce de gros, demi-gros et détail (commerce_gros_demi_gros_detail) ; Distributeurs de médicaments en gros et demi-gros (distributeurs_medicaments). DS1 demande une précision ; sans précision, sector = null (D21, alias des 54 secteurs, 2026-11-30)."
+    },
+    {
+      "alias": "matériaux de construction / مواد البناء",
+      "codes": [
+        "commerce_materiaux_bois_acier",
+        "materiaux_construction"
+      ],
+      "rule_fr": "Ne pas choisir : « matériaux de construction » ou « مواد البناء » seul peut désigner 2 conventions du corpus : Commerce des matériaux de construction, du bois et des produits sidérurgiques (commerce_materiaux_bois_acier) ; Fabrication de matériaux de construction (materiaux_construction). DS1 demande une précision ; sans précision, sector = null (D21, alias des 54 secteurs, 2026-11-30)."
+    },
+    {
+      "alias": "huile / huiles / زيت / زيوت",
+      "codes": [
+        "conserves_alimentaires_huiles",
+        "savon_raffinage_grignons"
+      ],
+      "rule_fr": "Ne pas choisir : « huile » ou « huiles » ou « زيت » ou « زيوت » seul peut désigner 2 conventions du corpus : Conserves et semi-conserves alimentaires, conditionnement des huiles (conserves_alimentaires_huiles) ; Savon, raffinage et extraction d'huile de grignons (savon_raffinage_grignons). DS1 demande une précision ; sans précision, sector = null (D21, alias des 54 secteurs, 2026-11-30)."
+    },
+    {
+      "alias": "mécanique / ميكانيك",
+      "codes": [
+        "fonderies_metallurgie_constructions_mecaniques",
+        "mecanique_generale_stations_service"
+      ],
+      "rule_fr": "Ne pas choisir : « mécanique » ou « ميكانيك » seul peut désigner 2 conventions du corpus : Fonderies, métallurgie et constructions mécaniques (fonderies_metallurgie_constructions_mecaniques) ; Mécanique générale et stations-service (mecanique_generale_stations_service). DS1 demande une précision ; sans précision, sector = null (D21, alias des 54 secteurs, 2026-11-30)."
+    },
+    {
+      "alias": "nettoyage / تنظيف",
+      "codes": [
+        "produits_nettoyage_insecticides",
+        "teintureries_blanchisseries"
+      ],
+      "rule_fr": "Ne pas choisir : « nettoyage » ou « تنظيف » seul peut désigner 2 conventions du corpus : Produits de nettoyage et insecticides (produits_nettoyage_insecticides) ; Teintureries et blanchisseries (teintureries_blanchisseries). DS1 demande une précision ; sans précision, sector = null (D21, alias des 54 secteurs, 2026-11-30)."
+    },
+    {
+      "alias": "البناء / construction / bâtiment",
+      "codes": [
+        "btp",
+        "construction_metallique"
+      ],
+      "rule_fr": "Ne pas choisir : DS1 demande une précision (bâtiment et travaux publics, ou construction métallique ?). « bâtiment » seul est ambigu : le code DS5 METALLURGIE_BATIMENT le contient aussi (D21 v0.1)."
+    },
+    {
+      "alias": "métallurgie / metallurgie / المعادن / التعدين",
+      "codes": [
+        "construction_metallique",
+        "fonderies_metallurgie_constructions_mecaniques"
+      ],
+      "rule_fr": "Ne pas choisir automatiquement : « métallurgie » seul peut désigner deux conventions du corpus, la construction métallique (البناء المعدني) et les fonderies, métallurgie et constructions mécaniques (المسابك والتعدين والبناءات الميكانيكية). DS1 demande une précision entre les deux ; sans précision, sector = null (D21 v0.2, à confirmer par DS1)."
+    }
+  ],
+  "ambiguity_note_fr": "Trois ambiguïtés ne mènent jamais à METALLURGIE_BATIMENT : « البناء » seul et « bâtiment » seul (btp ou construction_metallique : DS1 demande une précision, D21 v0.1) ; « métallurgie » seul (construction_metallique ou fonderies_metallurgie_constructions_mecaniques : DS1 demande une précision ; sans précision, sector = null, D21 v0.2). La table ne résout aucune ambiguïté : elle en laisse la gestion à l'appelant. Les dix autres règles (D21 v0.2, 2026-11-30) portent sur des termes partagés par deux ou trois secteurs du corpus (« matériaux de construction », « bois », « boissons »…) : DS1 demande une précision entre les secteurs listés ; elles sont placées avant la règle « البناء / construction / bâtiment », plus générale."
+}

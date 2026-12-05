@@ -1,0 +1,213 @@
+{
+  "evaluation": "run_gemini_eval",
+  "date": "2026-12-01",
+  "jeu_de_reference": "ds3_golden_grilles.v0.json",
+  "jeu_de_reference_sha256": "56450d8b9797d761e89d4e144bff7ba3eab776454fee839c29e73f98c603c4e2",
+  "modele": "gemini-3.5-flash",
+  "ocr_dans_le_processus": false,
+  "commit": "34ef767",
+  "cas": [
+    {
+      "id": "DS3-G01",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 5164,
+      "gemini": {
+        "appels": 1,
+        "latence_ms": 2399,
+        "jetons": 1385,
+        "cout_usd": 0.004905
+      },
+      "champs": {
+        "title": "correct",
+        "sector_ar": "correct",
+        "effective_date": "correct",
+        "unit": "correct",
+        "legal_basis": "correct",
+        "cat1_ech1": "correct",
+        "cat1_ech2": "correct",
+        "cat1_ech3": "correct",
+        "cat1_ech4": "correct",
+        "cat1_ech5": "correct",
+        "cat1_ech6": "correct",
+        "cat2_ech1": "correct",
+        "cat2_ech2": "correct",
+        "cat2_ech3": "correct",
+        "cat2_ech4": "correct",
+        "cat2_ech5": "correct",
+        "cat2_ech6": "correct",
+        "cat3_ech1": "correct",
+        "cat3_ech2": "correct",
+        "cat3_ech3": "correct",
+        "cat3_ech4": "correct",
+        "cat3_ech5": "correct",
+        "cat3_ech6": "correct",
+        "cat4_ech1": "correct",
+        "cat4_ech2": "correct",
+        "cat4_ech3": "correct",
+        "cat4_ech4": "correct",
+        "cat4_ech5": "correct",
+        "cat4_ech6": "correct"
+      }
+    },
+    {
+      "id": "DS3-G02",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 6583,
+      "gemini": {
+        "appels": 1,
+        "latence_ms": 2679,
+        "jetons": 1208,
+        "cout_usd": 0.004302
+      },
+      "champs": {
+        "title": "correct",
+        "sector_ar": "correct",
+        "effective_date": "correct",
+        "unit": "correct",
+        "legal_basis": "correct",
+        "cat1_ech1": "correct",
+        "cat1_ech2": "correct",
+        "cat1_ech3": "correct",
+        "cat1_ech4": "correct",
+        "cat1_ech5": "correct",
+        "cat2_ech1": "correct",
+        "cat2_ech2": "correct",
+        "cat2_ech3": "correct",
+        "cat2_ech4": "correct",
+        "cat2_ech5": "correct",
+        "cat3_ech1": "correct",
+        "cat3_ech2": "correct",
+        "cat3_ech3": "correct",
+        "cat3_ech4": "correct",
+        "cat3_ech5": "correct"
+      }
+    },
+    {
+      "id": "DS3-G03",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 6318,
+      "gemini": {
+        "appels": 1,
+        "latence_ms": 2449,
+        "jetons": 1115,
+        "cout_usd": 0.003893
+      },
+      "champs": {
+        "title": "correct",
+        "sector_ar": "correct",
+        "effective_date": "correct",
+        "unit": "correct",
+        "legal_basis": "correct",
+        "cat1_ech1": "correct",
+        "cat1_ech2": "correct",
+        "cat1_ech3": "correct",
+        "cat1_ech4": "correct",
+        "cat1_ech5": "correct",
+        "cat2_ech1": "correct",
+        "cat2_ech2": "correct",
+        "cat2_ech3": "correct",
+        "cat2_ech4": "correct",
+        "cat2_ech5": "correct",
+        "cat3_ech1": "correct",
+        "cat3_ech2": "correct",
+        "cat3_ech3": "correct",
+        "cat3_ech4": "correct",
+        "cat3_ech5": "correct"
+      }
+    },
+    {
+      "id": "DS3-G04",
+      "statut": "ok",
+      "statut_attendu": true,
+      "duree_ms": 7530,
+      "gemini": {
+        "appels": 1,
+        "latence_ms": 3721,
+        "jetons": 1184,
+        "cout_usd": 0.004191
+      },
+      "champs": {
+        "title": "correct",
+        "sector_ar": "correct",
+        "effective_date": "correct",
+        "unit": "correct",
+        "legal_basis": "correct",
+        "cat1_ech1": "correct",
+        "cat1_ech2": "correct",
+        "cat1_ech3": "correct",
+        "cat1_ech4": "correct",
+        "cat2_ech1": "correct",
+        "cat2_ech2": "correct",
+        "cat2_ech3": "correct",
+        "cat2_ech4": "correct",
+        "cat3_ech1": "correct",
+        "cat3_ech2": "correct",
+        "cat3_ech3": "correct",
+        "cat3_ech4": "correct"
+      }
+    },
+    {
+      "id": "DS3-G05",
+      "statut": "refus",
+      "statut_attendu": true,
+      "duree_ms": 5403,
+      "gemini": {
+        "appels": 1,
+        "latence_ms": 1707,
+        "jetons": 1041,
+        "cout_usd": 0.002799
+      },
+      "champs": {}
+    }
+  ],
+  "statuts_attendus": "5/5",
+  "totaux": {
+    "correct": 86,
+    "faux": 0,
+    "silence": 0,
+    "invention": 0
+  },
+  "champs_notes": 86,
+  "temps_ds3": {
+    "n": 5,
+    "mediane_ms": 6318,
+    "p95_ms": 7530,
+    "max_ms": 7530,
+    "sous_20_s": "5/5",
+    "methode": "temps du service DS3 seul (meta.processing_ms), hors DS1 et réseau ; P95 au rang le plus proche"
+  },
+  "gemini": {
+    "modele_demande": [
+      "gemini-3.5-flash"
+    ],
+    "modele_qui_a_repondu": [
+      "gemini-3.6-flash"
+    ],
+    "niveau_de_reflexion": [
+      "low"
+    ],
+    "temperature": [
+      0.0
+    ],
+    "appels": 5,
+    "appels_en_echec": 0,
+    "appels_doubles_abandonnes": 0,
+    "jetons_entree": 4441,
+    "jetons_sortie": 1492,
+    "jetons_reflexion": null,
+    "cout_usd_total": 0.02009,
+    "cout_usd_par_document": 0.004018,
+    "latence_gemini": {
+      "n": 5,
+      "mediane_ms": 2449,
+      "p95_ms": 3721,
+      "max_ms": 3721,
+      "sous_20_s": "5/5",
+      "methode": "durée de chaque appel à Gemini (réseau compris), sans la lecture ni la vérification"
+    },
+    "tarif": "tarif payant publié par Google (gemini_call.PRICES_USD_PER_M), réflexion comptée comme la sortie, sur les appels qui ont répondu ; une requête abandonnée ou en échec peut aussi être facturée, sans que l'API en donne les jetons"
+  }
+}

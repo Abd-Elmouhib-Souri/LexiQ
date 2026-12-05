@@ -1,0 +1,2 @@
+# Documents de test : octets gardés tels quels (CSV en Windows-1256 et fins de ligne CRLF, D113).
+*.csv -text

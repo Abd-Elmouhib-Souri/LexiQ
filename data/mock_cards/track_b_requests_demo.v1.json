@@ -1,0 +1,317 @@
+[
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-01-verre-horaires-degre-5",
+    "operation": "salaire_base",
+    "params": {"secteur": "VERRE_MIROIRS", "population": "horaires", "categorie": "3", "degre": 5, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-02-verre-mensuels-dernier-degre",
+    "operation": "salaire_base",
+    "params": {"secteur": "VERRE_MIROIRS", "population": "mensuels", "categorie": "1", "sous_categorie": "b", "degre": 11, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-03-textile-colonne-stage",
+    "operation": "salaire_base",
+    "params": {"secteur": "TEXTILE", "population": "mensuels", "categorie": "1", "sous_categorie": "a", "degre": "stage", "date": "2022-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-04-textile-colonne-0",
+    "operation": "salaire_base",
+    "params": {"secteur": "TEXTILE", "population": "horaires", "categorie": "II", "degre": 0, "date": "2022-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-05-textile-colonne-19",
+    "operation": "salaire_base",
+    "params": {"secteur": "TEXTILE", "population": "mensuels", "categorie": "17", "degre": "19", "date": "2022-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-06-textile-colonne-20",
+    "operation": "salaire_base",
+    "params": {"secteur": "TEXTILE", "population": "horaires", "categorie": "I", "degre": 20, "date": "2021-10-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-07-banques-colonne-stage",
+    "operation": "salaire_base",
+    "params": {"secteur": "BANQUES", "categorie": "agent_services_3", "degre": "stage", "date": "2021-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-08-refus-banques-colonne-1",
+    "operation": "salaire_base",
+    "params": {"secteur": "BANQUES", "categorie": "agent_services_3", "degre": 1, "date": "2021-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-09-refus-degre-absent",
+    "operation": "salaire_base",
+    "params": {"secteur": "VERRE_MIROIRS", "population": "horaires", "categorie": "3", "degre": 14, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-10-refus-degre-et-anciennete",
+    "operation": "salaire_base",
+    "params": {"secteur": "VERRE_MIROIRS", "population": "horaires", "categorie": "3", "degre": 5, "anciennete_annees": 4, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-11-refus-ni-degre-ni-anciennete",
+    "operation": "salaire_base",
+    "params": {"secteur": "VERRE_MIROIRS", "population": "horaires", "categorie": "3", "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-12-refus-confiserie-cellule-illisible",
+    "operation": "salaire_base",
+    "params": {"secteur": "CONFISERIE_BISCUITERIE_CHOCOLATERIE", "population": "mensuels", "categorie": "1", "degre": 8, "date": "2022-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-13-metallurgie-dernier-degre",
+    "operation": "salaire_base",
+    "params": {"secteur": "METALLURGIE_BATIMENT", "population": "admin_tech", "categorie": "4", "degre": 11, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-14-cosmetiques-degre-unique",
+    "operation": "salaire_base",
+    "params": {"secteur": "COSMETIQUES_PARFUMS", "population": "production_categorie_1", "categorie": "1", "degre": "unique", "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-15-alcool-prime-panier-millimes",
+    "operation": "prime",
+    "params": {"secteur": "BOISSONS_ALCOOLISEES", "code": "prime_panier", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-16-bois-aide-deces-4-decimales",
+    "operation": "prime",
+    "params": {"secteur": "BOIS_AMEUBLEMENT_LIEGE", "code": "aide_deces", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-17-fonderie-prime-panier-millimes",
+    "operation": "prime",
+    "params": {"secteur": "FONDERIE_METALLURGIE_MECANIQUE", "code": "prime_panier", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-18-sans-degre-identique-a-v0",
+    "operation": "salaire_base",
+    "params": {"secteur": "METALLURGIE_BATIMENT", "population": "admin_tech", "categorie": "4", "anciennete_annees": 15, "date": "2022-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-19-peintures-execution-horaires-degre-13",
+    "operation": "salaire_base",
+    "params": {"secteur": "PEINTURES", "population": "execution_horaires", "categorie": "ouvrier_hautement_qualifie", "degre": 13, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-20-peintures-administratifs-degre-1",
+    "operation": "salaire_base",
+    "params": {"secteur": "PEINTURES", "population": "administratifs_techniciens", "categorie": "23", "degre": 1, "date": "2023-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-21-peintures-execution-mensuels-degre-7",
+    "operation": "salaire_base",
+    "params": {"secteur": "PEINTURES", "population": "execution_mensuels", "categorie": "ouvrier_manuel", "degre": 7, "date": "2022-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-22-chaussure-horaires-degre-30",
+    "operation": "salaire_base",
+    "params": {"secteur": "CHAUSSURE", "population": "horaires", "categorie": "VI", "degre": 30, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-23-chaussure-mensuels-1b-degre-1",
+    "operation": "salaire_base",
+    "params": {"secteur": "CHAUSSURE", "population": "mensuels", "categorie": "1", "sous_categorie": "b", "degre": 1, "date": "2021-12-15"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-24-chaussure-mensuels-anomalie-degre-24",
+    "operation": "salaire_base",
+    "params": {"secteur": "CHAUSSURE", "population": "mensuels", "categorie": "5", "degre": 24, "date": "2023-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-25-refus-peintures-degre-absent",
+    "operation": "salaire_base",
+    "params": {"secteur": "PEINTURES", "population": "execution_horaires", "categorie": "ouvrier", "degre": 14, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-26-cinema-projectionniste-degre-13",
+    "operation": "salaire_base",
+    "params": {"secteur": "SALLES_CINEMA", "categorie": "III_4", "degre": 13, "date": "2020-01-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-27-transport-categorie-15-degre-13",
+    "operation": "salaire_base",
+    "params": {"secteur": "TRANSPORT_ROUTIER_MARCHANDISES", "categorie": "15", "degre": 13, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-28-clercs-anomalie-degre-5",
+    "operation": "salaire_base",
+    "params": {"secteur": "CLERCS_AVOCATS", "categorie": "1", "degre": 5, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-29-grossistes-ii-a-degre-15",
+    "operation": "salaire_base",
+    "params": {"secteur": "GROSSISTES_REPARTITEURS_MEDICAMENTS", "categorie": "II", "sous_categorie": "1", "degre": 15, "date": "2020-01-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-30-cafes-grands-colonne-recrutement",
+    "operation": "salaire_base",
+    "params": {"secteur": "CAFES_RESTAURANTS_BARS", "population": "grands", "categorie": "3", "degre": "الانتداب", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-31-cafes-categorie-1-degre-12",
+    "operation": "salaire_base",
+    "params": {"secteur": "CAFES_RESTAURANTS_BARS", "population": "cafes_categorie_1", "categorie": "5", "degre": "12", "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-32-ports-titularises-19-degre-20",
+    "operation": "salaire_base",
+    "params": {"secteur": "PORTS_CHARGEMENT_DECHARGEMENT", "population": "titularises_2005", "categorie": "19", "degre": 20, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-33-ports-manutention-cellule-non-tranchee",
+    "operation": "salaire_base",
+    "params": {"secteur": "PORTS_CHARGEMENT_DECHARGEMENT", "population": "manutention", "categorie": "16", "degre": 7, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-34-jardins-creches-4-degre-16",
+    "operation": "salaire_base",
+    "params": {"secteur": "JARDINS_ENFANTS_CRECHES", "population": "creches", "categorie": "4", "degre": 16, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-35-materiaux-horaires-2-degre-12",
+    "operation": "salaire_base",
+    "params": {"secteur": "COMMERCE_MATERIAUX_BOIS_ACIER", "population": "horaires", "categorie": "2", "degre": 12, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-36-location-17-degre-18",
+    "operation": "salaire_base",
+    "params": {"secteur": "LOCATION_VOITURES", "categorie": "17", "degre": 18, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-37-electricite-execution-48h-e11-degre-15",
+    "operation": "salaire_base",
+    "params": {"secteur": "ELECTRICITE_ELECTRONIQUE", "population": "execution_48h", "categorie": "E11", "degre": 15, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-38-electricite-degre-7-trait-blanc",
+    "operation": "salaire_base",
+    "params": {"secteur": "ELECTRICITE_ELECTRONIQUE", "population": "maitrise_cadres_48h", "categorie": "M2", "degre": 7, "date": "2023-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-39-presse-mensuels-83-degre-28",
+    "operation": "salaire_base",
+    "params": {"secteur": "PRESSE_ECRITE", "population": "mensuels", "categorie": "83", "degre": 28, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-40-lait-administratifs-x-b-degre-14",
+    "operation": "salaire_base",
+    "params": {"secteur": "INDUSTRIE_LAITIERE", "population": "services_administratifs", "categorie": "X_b", "degre": 14, "date": "2020-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-41-explosifs-cellule-nette-non-servie",
+    "operation": "salaire_base",
+    "params": {"secteur": "EXPLOSIFS_ARTIFICES", "population": "tableau_1_2018", "categorie": "3", "degre": 5, "date": "2018-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-42-salines-maitrise-2-degre-5",
+    "operation": "salaire_base",
+    "params": {"secteur": "SALINES", "population": "maitrise", "categorie": "2", "degre": 5, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-43-salines-cadres-4-degre-24",
+    "operation": "salaire_base",
+    "params": {"secteur": "SALINES", "population": "cadres", "categorie": "4", "degre": 24, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-44-salines-ouvriers-mensuels-9e-degre-1",
+    "operation": "salaire_base",
+    "params": {"secteur": "SALINES", "population": "ouvriers_mensuels", "categorie": "9e", "degre": 1, "date": "2023-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v1",
+    "request_id": "demo-v1-45-salines-poussiere-quatre-decimales",
+    "operation": "prime",
+    "params": {"secteur": "SALINES", "code": "prime_poussiere", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "fr"
+  }
+]

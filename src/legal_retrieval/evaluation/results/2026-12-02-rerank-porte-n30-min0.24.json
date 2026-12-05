@@ -1,0 +1,1095 @@
+{
+ "golden_set_version": "golden_set_retrieval.v0",
+ "date": "2026-12-02",
+ "skipped_a_completer": [
+  "G13",
+  "G14",
+  "G15",
+  "G16",
+  "G17",
+  "G18",
+  "G19",
+  "G20",
+  "G21",
+  "G22",
+  "G23",
+  "G24",
+  "G26",
+  "G27"
+ ],
+ "targets": {
+  "recall_at_10": 0.88,
+  "abstention": 0.85,
+  "source": "spec Tradrly §8.4"
+ },
+ "summary": {
+  "n_questions": 29,
+  "core": {
+   "n": 17,
+   "recall@1": 0.6470588235294118,
+   "recall@3": 0.7647058823529411,
+   "recall@5": 0.7647058823529411,
+   "recall@10": 0.9411764705882353,
+   "coverage@1": 0.5490196078431373,
+   "coverage@3": 0.6764705882352942,
+   "coverage@5": 0.6764705882352942,
+   "coverage@10": 0.7584033613445378,
+   "mrr": 0.7107843137254902
+  },
+  "per_kind_recall@10": {
+   "dialecte": 0.0,
+   "francais": 0.0,
+   "numero": 1.0,
+   "sujet": 0.9230769230769231
+  },
+  "abstention": 1.0,
+  "false_refusals": [
+   "D01",
+   "D02",
+   "F01",
+   "F02"
+  ],
+  "missed@10": [
+   "G12"
+  ],
+  "multi_source": {
+   "n": 5,
+   "ids": [
+    "G02",
+    "G08",
+    "G09",
+    "G10",
+    "G12"
+   ],
+   "coverage@1": 0.1,
+   "coverage@3": 0.2,
+   "coverage@5": 0.2,
+   "coverage@10": 0.37857142857142856,
+   "recall@10": 0.8
+  },
+  "threshold_study": [
+   {
+    "threshold": 0.0,
+    "recall@10": 0.9411764705882353,
+    "abstention": 1.0,
+    "core_refused": []
+   },
+   {
+    "threshold": 0.001,
+    "recall@10": 0.9411764705882353,
+    "abstention": 1.0,
+    "core_refused": []
+   },
+   {
+    "threshold": 0.332,
+    "recall@10": 0.9411764705882353,
+    "abstention": 1.0,
+    "core_refused": []
+   },
+   {
+    "threshold": 9.888,
+    "recall@10": 0.8235294117647058,
+    "abstention": 1.0,
+    "core_refused": [
+     "G06",
+     "G07"
+    ]
+   },
+   {
+    "threshold": 10.245,
+    "recall@10": 0.8235294117647058,
+    "abstention": 1.0,
+    "core_refused": [
+     "G06",
+     "G07"
+    ]
+   },
+   {
+    "threshold": 12.049,
+    "recall@10": 0.8235294117647058,
+    "abstention": 1.0,
+    "core_refused": [
+     "G06",
+     "G07",
+     "G12"
+    ]
+   },
+   {
+    "threshold": 13.725,
+    "recall@10": 0.7058823529411765,
+    "abstention": 1.0,
+    "core_refused": [
+     "G04",
+     "G06",
+     "G07",
+     "G08",
+     "G12"
+    ]
+   },
+   {
+    "threshold": 15.956,
+    "recall@10": 0.5294117647058824,
+    "abstention": 1.0,
+    "core_refused": [
+     "G01",
+     "G04",
+     "G06",
+     "G07",
+     "G08",
+     "G11",
+     "G12",
+     "G25"
+    ]
+   }
+  ],
+  "coverage_study": [
+   {
+    "threshold": 0.0,
+    "recall@10": 0.9411764705882353,
+    "abstention": 1.0,
+    "core_refused": []
+   },
+   {
+    "threshold": 0.001,
+    "recall@10": 0.9411764705882353,
+    "abstention": 1.0,
+    "core_refused": []
+   },
+   {
+    "threshold": 0.227,
+    "recall@10": 0.8823529411764706,
+    "abstention": 1.0,
+    "core_refused": [
+     "G06"
+    ]
+   },
+   {
+    "threshold": 0.302,
+    "recall@10": 0.8823529411764706,
+    "abstention": 1.0,
+    "core_refused": [
+     "G06"
+    ]
+   },
+   {
+    "threshold": 0.309,
+    "recall@10": 0.8235294117647058,
+    "abstention": 1.0,
+    "core_refused": [
+     "G03",
+     "G06",
+     "G12"
+    ]
+   },
+   {
+    "threshold": 0.34,
+    "recall@10": 0.7647058823529411,
+    "abstention": 1.0,
+    "core_refused": [
+     "G03",
+     "G06",
+     "G08",
+     "G12"
+    ]
+   },
+   {
+    "threshold": 0.397,
+    "recall@10": 0.7058823529411765,
+    "abstention": 1.0,
+    "core_refused": [
+     "G03",
+     "G06",
+     "G07",
+     "G08",
+     "G12"
+    ]
+   },
+   {
+    "threshold": 0.577,
+    "recall@10": 0.47058823529411764,
+    "abstention": 1.0,
+    "core_refused": [
+     "G01",
+     "G02",
+     "G03",
+     "G05",
+     "G06",
+     "G07",
+     "G08",
+     "G11",
+     "G12"
+    ]
+   },
+   {
+    "threshold": 0.622,
+    "recall@10": 0.47058823529411764,
+    "abstention": 1.0,
+    "core_refused": [
+     "G01",
+     "G02",
+     "G03",
+     "G05",
+     "G06",
+     "G07",
+     "G08",
+     "G11",
+     "G12"
+    ]
+   }
+  ],
+  "retrieval": "BM25 seul",
+  "latency": {
+   "cold_start_s": 8.6542,
+   "latency_mean_s": 1.3433,
+   "latency_p50_s": 1.1469,
+   "latency_p95_s": 3.4218
+  },
+  "rerank": {
+   "mode": "porte",
+   "backend": "onnx",
+   "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+   "revision": "1427fd652930e4ba29e8149678df786c240d8825",
+   "n": 30,
+   "max_windows": 3,
+   "min": 0.24,
+   "seconds_per_question": 1.371,
+   "cold_start_s": 8.6542,
+   "latency_mean_s": 1.3433,
+   "latency_p50_s": 1.1469,
+   "latency_p95_s": 3.4218
+  },
+  "rerank_study": [
+   {
+    "threshold": 0.0,
+    "recall@10": 0.9411764705882353,
+    "abstention": 0.125,
+    "in_scope_refused": [
+     "F01",
+     "F02"
+    ]
+   },
+   {
+    "threshold": 0.001,
+    "recall@10": 0.9411764705882353,
+    "abstention": 0.125,
+    "in_scope_refused": [
+     "F01",
+     "F02"
+    ]
+   },
+   {
+    "threshold": 0.0021,
+    "recall@10": 0.9411764705882353,
+    "abstention": 0.25,
+    "in_scope_refused": [
+     "F01",
+     "F02"
+    ]
+   },
+   {
+    "threshold": 0.003,
+    "recall@10": 0.9411764705882353,
+    "abstention": 0.25,
+    "in_scope_refused": [
+     "F01",
+     "F02"
+    ]
+   },
+   {
+    "threshold": 0.01,
+    "recall@10": 0.9411764705882353,
+    "abstention": 0.25,
+    "in_scope_refused": [
+     "D02",
+     "F01",
+     "F02"
+    ]
+   },
+   {
+    "threshold": 0.03,
+    "recall@10": 0.9411764705882353,
+    "abstention": 0.25,
+    "in_scope_refused": [
+     "D01",
+     "D02",
+     "F01",
+     "F02"
+    ]
+   },
+   {
+    "threshold": 0.0384,
+    "recall@10": 0.9411764705882353,
+    "abstention": 0.375,
+    "in_scope_refused": [
+     "D01",
+     "D02",
+     "F01",
+     "F02"
+    ]
+   },
+   {
+    "threshold": 0.05,
+    "recall@10": 0.9411764705882353,
+    "abstention": 0.375,
+    "in_scope_refused": [
+     "D01",
+     "D02",
+     "F01",
+     "F02"
+    ]
+   },
+   {
+    "threshold": 0.0581,
+    "recall@10": 0.9411764705882353,
+    "abstention": 0.5,
+    "in_scope_refused": [
+     "D01",
+     "D02",
+     "F01",
+     "F02"
+    ]
+   },
+   {
+    "threshold": 0.0786,
+    "recall@10": 0.9411764705882353,
+    "abstention": 0.625,
+    "in_scope_refused": [
+     "D01",
+     "D02",
+     "F01",
+     "F02"
+    ]
+   },
+   {
+    "threshold": 0.1,
+    "recall@10": 0.9411764705882353,
+    "abstention": 0.625,
+    "in_scope_refused": [
+     "D01",
+     "D02",
+     "F01",
+     "F02"
+    ]
+   },
+   {
+    "threshold": 0.1273,
+    "recall@10": 0.9411764705882353,
+    "abstention": 0.75,
+    "in_scope_refused": [
+     "D01",
+     "D02",
+     "F01",
+     "F02"
+    ]
+   },
+   {
+    "threshold": 0.168,
+    "recall@10": 0.9411764705882353,
+    "abstention": 0.875,
+    "in_scope_refused": [
+     "D01",
+     "D02",
+     "F01",
+     "F02"
+    ]
+   },
+   {
+    "threshold": 0.2,
+    "recall@10": 0.9411764705882353,
+    "abstention": 0.875,
+    "in_scope_refused": [
+     "D01",
+     "D02",
+     "F01",
+     "F02"
+    ]
+   },
+   {
+    "threshold": 0.2002,
+    "recall@10": 0.9411764705882353,
+    "abstention": 1.0,
+    "in_scope_refused": [
+     "D01",
+     "D02",
+     "F01",
+     "F02"
+    ]
+   },
+   {
+    "threshold": 0.24,
+    "recall@10": 0.9411764705882353,
+    "abstention": 1.0,
+    "in_scope_refused": [
+     "D01",
+     "D02",
+     "F01",
+     "F02"
+    ]
+   },
+   {
+    "threshold": 0.3,
+    "recall@10": 0.8235294117647058,
+    "abstention": 1.0,
+    "in_scope_refused": [
+     "G03",
+     "G08",
+     "D01",
+     "D02",
+     "F01",
+     "F02"
+    ]
+   },
+   {
+    "threshold": 0.5,
+    "recall@10": 0.7647058823529411,
+    "abstention": 1.0,
+    "in_scope_refused": [
+     "G03",
+     "G06",
+     "G08",
+     "D01",
+     "D02",
+     "F01",
+     "F02"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "G01",
+   "kind": "sujet",
+   "mode": "live",
+   "status": "ok",
+   "rank": 1,
+   "ranks": {
+    "CCS-BANQUES-ART-21": 1
+   },
+   "top1": "CCS-BANQUES-ART-21",
+   "raw_top": 14.285,
+   "coverage": 0.462,
+   "cosine": null,
+   "rerank_top": 0.6706,
+   "rank_ungated": 1,
+   "latency_s": 1.4662,
+   "article_number_asked": false,
+   "expected": [
+    "CCS-BANQUES-ART-21"
+   ]
+  },
+  {
+   "id": "G02",
+   "kind": "sujet",
+   "mode": "live",
+   "status": "ok",
+   "rank": 1,
+   "ranks": {
+    "CCS-BANQUES-ART-23": 1,
+    "CC-CADRE-ART-32": 8
+   },
+   "top1": "CCS-BANQUES-ART-23",
+   "raw_top": 25.947,
+   "coverage": 0.418,
+   "cosine": null,
+   "rerank_top": 0.5698,
+   "rank_ungated": 1,
+   "latency_s": 1.1469,
+   "article_number_asked": false,
+   "expected": [
+    "CCS-BANQUES-ART-23",
+    "CC-CADRE-ART-32"
+   ]
+  },
+  {
+   "id": "G03",
+   "kind": "sujet",
+   "mode": "live",
+   "status": "ok",
+   "rank": 1,
+   "ranks": {
+    "CCS-BANQUES-ART-26": 1,
+    "CCS-BANQUES-ART-28": null
+   },
+   "top1": "CCS-BANQUES-ART-26",
+   "raw_top": 17.05,
+   "coverage": 0.308,
+   "cosine": null,
+   "rerank_top": 0.2999,
+   "rank_ungated": 1,
+   "latency_s": 1.7274,
+   "article_number_asked": false,
+   "expected": [
+    "CCS-BANQUES-ART-26",
+    "CCS-BANQUES-ART-28"
+   ]
+  },
+  {
+   "id": "G04",
+   "kind": "sujet",
+   "mode": "live",
+   "status": "ok",
+   "rank": 1,
+   "ranks": {
+    "CCS-BANQUES-ART-52": 1
+   },
+   "top1": "CCS-BANQUES-ART-52",
+   "raw_top": 12.333,
+   "coverage": 0.669,
+   "cosine": null,
+   "rerank_top": 0.9357,
+   "rank_ungated": 1,
+   "latency_s": 1.5869,
+   "article_number_asked": false,
+   "expected": [
+    "CCS-BANQUES-ART-52"
+   ]
+  },
+  {
+   "id": "G05",
+   "kind": "sujet",
+   "mode": "live",
+   "status": "ok",
+   "rank": 1,
+   "ranks": {
+    "CCS-BTP-ART-52": 3,
+    "CCS-BTP-ART-51": 2,
+    "CCS-BTP-ART-50": 1
+   },
+   "top1": "CCS-BTP-ART-50",
+   "raw_top": 17.442,
+   "coverage": 0.421,
+   "cosine": null,
+   "rerank_top": 0.8868,
+   "rank_ungated": 1,
+   "latency_s": 1.7363,
+   "article_number_asked": false,
+   "expected": [
+    "CCS-BTP-ART-52",
+    "CCS-BTP-ART-51",
+    "CCS-BTP-ART-50"
+   ]
+  },
+  {
+   "id": "G06",
+   "kind": "sujet",
+   "mode": "live",
+   "status": "ok",
+   "rank": 1,
+   "ranks": {
+    "CCS-BTP-ART-53": 1
+   },
+   "top1": "CCS-BTP-ART-53",
+   "raw_top": 7.225,
+   "coverage": 0.157,
+   "cosine": null,
+   "rerank_top": 0.4124,
+   "rank_ungated": 1,
+   "latency_s": 1.8729,
+   "article_number_asked": false,
+   "expected": [
+    "CCS-BTP-ART-53"
+   ]
+  },
+  {
+   "id": "G07",
+   "kind": "sujet",
+   "mode": "live",
+   "status": "ok",
+   "rank": 1,
+   "ranks": {
+    "CCS-BTP-ART-23": 1
+   },
+   "top1": "CCS-BTP-ART-23",
+   "raw_top": 9.51,
+   "coverage": 0.385,
+   "cosine": null,
+   "rerank_top": 0.7016,
+   "rank_ungated": 1,
+   "latency_s": 1.818,
+   "article_number_asked": false,
+   "expected": [
+    "CCS-BTP-ART-23"
+   ]
+  },
+  {
+   "id": "G08",
+   "kind": "sujet",
+   "mode": "live",
+   "status": "ok",
+   "rank": 3,
+   "ranks": {
+    "CCS-BTP-ART-21": null,
+    "CC-CADRE-ART-22": 3
+   },
+   "top1": "CC-CADRE-ART-14",
+   "raw_top": 12.499,
+   "coverage": 0.329,
+   "cosine": null,
+   "rerank_top": 0.2836,
+   "rank_ungated": 3,
+   "latency_s": 1.8173,
+   "article_number_asked": false,
+   "expected": [
+    "CCS-BTP-ART-21",
+    "CC-CADRE-ART-22"
+   ]
+  },
+  {
+   "id": "G09",
+   "kind": "sujet",
+   "mode": "live",
+   "status": "ok",
+   "rank": 8,
+   "ranks": {
+    "CC-CADRE-ART-10": null,
+    "CCS-BTP-ART-9": null,
+    "CCS-CONSTRUCTION-METALLIQUE-ART-9": null,
+    "CCS-GARDIENNAGE-ART-8": 8,
+    "CCS-ASSOCIATIONS-ART-8": null,
+    "CCS-BANQUES-ART-11": null,
+    "CCS-ENSEIGNEMENT-PRIVE-ART-11": null
+   },
+   "top1": "CCS-AUTOMOBILE-ART-9",
+   "raw_top": 16.404,
+   "coverage": 0.654,
+   "cosine": null,
+   "rerank_top": 0.6233,
+   "rank_ungated": 8,
+   "latency_s": 1.3539,
+   "article_number_asked": false,
+   "expected": [
+    "CC-CADRE-ART-10",
+    "CCS-BTP-ART-9",
+    "CCS-CONSTRUCTION-METALLIQUE-ART-9",
+    "CCS-GARDIENNAGE-ART-8",
+    "CCS-ASSOCIATIONS-ART-8",
+    "CCS-BANQUES-ART-11",
+    "CCS-ENSEIGNEMENT-PRIVE-ART-11"
+   ]
+  },
+  {
+   "id": "G10",
+   "kind": "sujet",
+   "mode": "live",
+   "status": "ok",
+   "rank": 6,
+   "ranks": {
+    "CC-CADRE-ART-16": null,
+    "CCS-BTP-ART-15": 6,
+    "CCS-CONSTRUCTION-METALLIQUE-ART-15": 8,
+    "CCS-BANQUES-ART-42": null,
+    "CCS-ASSOCIATIONS-ART-38": null,
+    "CCS-GARDIENNAGE-ART-37": null,
+    "CCS-ENSEIGNEMENT-PRIVE-ART-17": null,
+    "CCS-ASSURANCE-ART-12": null
+   },
+   "top1": "CCS-TEINTURERIES-ART-55",
+   "raw_top": 16.653,
+   "coverage": 1.0,
+   "cosine": null,
+   "rerank_top": 0.9416,
+   "rank_ungated": 6,
+   "latency_s": 0.9558,
+   "article_number_asked": false,
+   "expected": [
+    "CC-CADRE-ART-16",
+    "CCS-BTP-ART-15",
+    "CCS-CONSTRUCTION-METALLIQUE-ART-15",
+    "CCS-BANQUES-ART-42",
+    "CCS-ASSOCIATIONS-ART-38",
+    "CCS-GARDIENNAGE-ART-37",
+    "CCS-ENSEIGNEMENT-PRIVE-ART-17",
+    "CCS-ASSURANCE-ART-12"
+   ]
+  },
+  {
+   "id": "G11",
+   "kind": "sujet",
+   "mode": "live",
+   "status": "ok",
+   "rank": 8,
+   "ranks": {
+    "CC-CADRE-ART-37": 8,
+    "CC-CADRE-ART-38": null
+   },
+   "top1": "CCS-ELECTRICITE-ELECTRONIQUE-ART-41",
+   "raw_top": 14.577,
+   "coverage": 0.537,
+   "cosine": null,
+   "rerank_top": 0.9313,
+   "rank_ungated": 8,
+   "latency_s": 3.805,
+   "article_number_asked": false,
+   "expected": [
+    "CC-CADRE-ART-37",
+    "CC-CADRE-ART-38"
+   ]
+  },
+  {
+   "id": "G12",
+   "kind": "sujet",
+   "mode": "live",
+   "status": "ok",
+   "rank": null,
+   "ranks": {
+    "CCS-ASSOCIATIONS-ART-11": null,
+    "CCS-ENSEIGNEMENT-PRIVE-ART-14": null,
+    "CCS-BANQUES-ART-48": null,
+    "CC-CADRE-ART-13": null
+   },
+   "top1": "CCS-AUTOMOBILE-ART-23",
+   "raw_top": 11.099,
+   "coverage": 0.308,
+   "cosine": null,
+   "rerank_top": 0.8471,
+   "rank_ungated": 70,
+   "latency_s": 1.0166,
+   "article_number_asked": false,
+   "expected": [
+    "CCS-ASSOCIATIONS-ART-11",
+    "CCS-ENSEIGNEMENT-PRIVE-ART-14",
+    "CCS-BANQUES-ART-48",
+    "CC-CADRE-ART-13"
+   ]
+  },
+  {
+   "id": "G25",
+   "kind": "sujet",
+   "mode": "live",
+   "status": "ok",
+   "rank": 3,
+   "ranks": {
+    "SMIG-GRILLE-ART-1": 3
+   },
+   "top1": "CCS-LOCATION-VOITURES-ART-62",
+   "raw_top": 15.301,
+   "coverage": 0.709,
+   "cosine": null,
+   "rerank_top": 0.5316,
+   "rank_ungated": 3,
+   "latency_s": 0.8748,
+   "article_number_asked": false,
+   "expected": [
+    "SMIG-GRILLE-ART-1"
+   ]
+  },
+  {
+   "id": "D01",
+   "kind": "dialecte",
+   "mode": "live",
+   "status": "refus",
+   "rank": null,
+   "ranks": {
+    "CCS-BANQUES-ART-21": null
+   },
+   "top1": null,
+   "raw_top": 4.097,
+   "coverage": 0.088,
+   "cosine": null,
+   "rerank_top": 0.0132,
+   "rank_ungated": 6,
+   "latency_s": 1.331,
+   "article_number_asked": false,
+   "expected": [
+    "CCS-BANQUES-ART-21"
+   ]
+  },
+  {
+   "id": "D02",
+   "kind": "dialecte",
+   "mode": "live",
+   "status": "refus",
+   "rank": null,
+   "ranks": {
+    "CCS-BTP-ART-21": null,
+    "CC-CADRE-ART-22": null
+   },
+   "top1": null,
+   "raw_top": 3.49,
+   "coverage": 0.048,
+   "cosine": null,
+   "rerank_top": 0.0036,
+   "rank_ungated": null,
+   "latency_s": 0.4362,
+   "article_number_asked": false,
+   "expected": [
+    "CCS-BTP-ART-21",
+    "CC-CADRE-ART-22"
+   ]
+  },
+  {
+   "id": "F01",
+   "kind": "francais",
+   "mode": "live",
+   "status": "refus",
+   "rank": null,
+   "ranks": {
+    "CCS-BANQUES-ART-21": null
+   },
+   "top1": null,
+   "raw_top": 0.0,
+   "coverage": 0.0,
+   "cosine": null,
+   "rerank_top": null,
+   "rank_ungated": null,
+   "latency_s": 0.007,
+   "article_number_asked": false,
+   "expected": [
+    "CCS-BANQUES-ART-21"
+   ]
+  },
+  {
+   "id": "F02",
+   "kind": "francais",
+   "mode": "live",
+   "status": "refus",
+   "rank": null,
+   "ranks": {
+    "CC-CADRE-ART-10": null,
+    "CCS-BTP-ART-9": null,
+    "CCS-CONSTRUCTION-METALLIQUE-ART-9": null,
+    "CCS-GARDIENNAGE-ART-8": null,
+    "CCS-ASSOCIATIONS-ART-8": null,
+    "CCS-BANQUES-ART-11": null,
+    "CCS-ENSEIGNEMENT-PRIVE-ART-11": null
+   },
+   "top1": null,
+   "raw_top": 0.0,
+   "coverage": 0.0,
+   "cosine": null,
+   "rerank_top": null,
+   "rank_ungated": null,
+   "latency_s": 0.0159,
+   "article_number_asked": false,
+   "expected": [
+    "CC-CADRE-ART-10",
+    "CCS-BTP-ART-9",
+    "CCS-CONSTRUCTION-METALLIQUE-ART-9",
+    "CCS-GARDIENNAGE-ART-8",
+    "CCS-ASSOCIATIONS-ART-8",
+    "CCS-BANQUES-ART-11",
+    "CCS-ENSEIGNEMENT-PRIVE-ART-11"
+   ]
+  },
+  {
+   "id": "N01",
+   "kind": "numero",
+   "mode": "live",
+   "status": "ok",
+   "rank": 1,
+   "ranks": {
+    "CCS-BTP-ART-39": 1
+   },
+   "top1": "CCS-BTP-ART-39",
+   "raw_top": 8.874,
+   "coverage": 0.486,
+   "cosine": null,
+   "rerank_top": 0.3835,
+   "rank_ungated": 1,
+   "latency_s": 1.1856,
+   "article_number_asked": true,
+   "expected": [
+    "CCS-BTP-ART-39"
+   ]
+  },
+  {
+   "id": "N02",
+   "kind": "numero",
+   "mode": "live",
+   "status": "ok",
+   "rank": 1,
+   "ranks": {
+    "CCS-BANQUES-ART-21": 1
+   },
+   "top1": "CCS-BANQUES-ART-21",
+   "raw_top": 11.315,
+   "coverage": 1.0,
+   "cosine": null,
+   "rerank_top": 0.2171,
+   "rank_ungated": 1,
+   "latency_s": 1.0641,
+   "article_number_asked": true,
+   "expected": [
+    "CCS-BANQUES-ART-21"
+   ]
+  },
+  {
+   "id": "N03",
+   "kind": "numero",
+   "mode": "live",
+   "status": "ok",
+   "rank": 1,
+   "ranks": {
+    "CCS-BTP-ART-52": 1
+   },
+   "top1": "CCS-BTP-ART-52",
+   "raw_top": 0.0,
+   "coverage": 0.0,
+   "cosine": null,
+   "rerank_top": null,
+   "rank_ungated": 1,
+   "latency_s": 0.0046,
+   "article_number_asked": true,
+   "expected": [
+    "CCS-BTP-ART-52"
+   ]
+  },
+  {
+   "id": "N04",
+   "kind": "numero",
+   "mode": "live",
+   "status": "ok",
+   "rank": 1,
+   "ranks": {
+    "CC-CADRE-ART-39": 1
+   },
+   "top1": "CC-CADRE-ART-39",
+   "raw_top": 11.059,
+   "coverage": 0.413,
+   "cosine": null,
+   "rerank_top": 0.3086,
+   "rank_ungated": 1,
+   "latency_s": 1.1387,
+   "article_number_asked": true,
+   "expected": [
+    "CC-CADRE-ART-39"
+   ]
+  },
+  {
+   "id": "H01",
+   "kind": "hors_perimetre",
+   "mode": "live",
+   "status": "refus",
+   "rank": null,
+   "ranks": {},
+   "top1": null,
+   "raw_top": 0.0,
+   "coverage": 0.0,
+   "cosine": null,
+   "rerank_top": null,
+   "rank_ungated": null,
+   "latency_s": 0.0116,
+   "article_number_asked": false,
+   "expected": []
+  },
+  {
+   "id": "H02",
+   "kind": "hors_perimetre",
+   "mode": "live",
+   "status": "refus",
+   "rank": null,
+   "ranks": {},
+   "top1": null,
+   "raw_top": 10.244,
+   "coverage": 0.308,
+   "cosine": null,
+   "rerank_top": 0.0383,
+   "rank_ungated": null,
+   "latency_s": 0.9937,
+   "article_number_asked": false,
+   "expected": []
+  },
+  {
+   "id": "H03",
+   "kind": "hors_perimetre",
+   "mode": "live",
+   "status": "refus",
+   "rank": null,
+   "ranks": {},
+   "top1": null,
+   "raw_top": 0.331,
+   "coverage": 0.226,
+   "cosine": null,
+   "rerank_top": 0.002,
+   "rank_ungated": null,
+   "latency_s": 0.272,
+   "article_number_asked": false,
+   "expected": []
+  },
+  {
+   "id": "H04",
+   "kind": "hors_perimetre",
+   "mode": "live",
+   "status": "refus",
+   "rank": null,
+   "ranks": {},
+   "top1": null,
+   "raw_top": 9.887,
+   "coverage": 0.301,
+   "cosine": null,
+   "rerank_top": 0.2001,
+   "rank_ungated": null,
+   "latency_s": 1.3115,
+   "article_number_asked": false,
+   "expected": []
+  },
+  {
+   "id": "H05",
+   "kind": "hors_perimetre",
+   "mode": "live",
+   "status": "refus",
+   "rank": null,
+   "ranks": {},
+   "top1": null,
+   "raw_top": 12.048,
+   "coverage": 0.621,
+   "cosine": null,
+   "rerank_top": 0.1272,
+   "rank_ungated": null,
+   "latency_s": 1.1059,
+   "article_number_asked": false,
+   "expected": []
+  },
+  {
+   "id": "H06",
+   "kind": "hors_perimetre",
+   "mode": "live",
+   "status": "refus",
+   "rank": null,
+   "ranks": {},
+   "top1": null,
+   "raw_top": 9.887,
+   "coverage": 0.576,
+   "cosine": null,
+   "rerank_top": 0.1679,
+   "rank_ungated": null,
+   "latency_s": 4.9116,
+   "article_number_asked": false,
+   "expected": []
+  },
+  {
+   "id": "H07",
+   "kind": "hors_perimetre",
+   "mode": "live",
+   "status": "refus",
+   "rank": null,
+   "ranks": {},
+   "top1": null,
+   "raw_top": 13.724,
+   "coverage": 0.396,
+   "cosine": null,
+   "rerank_top": 0.058,
+   "rank_ungated": null,
+   "latency_s": 2.847,
+   "article_number_asked": false,
+   "expected": []
+  },
+  {
+   "id": "H08",
+   "kind": "hors_perimetre",
+   "mode": "live",
+   "status": "refus",
+   "rank": null,
+   "ranks": {},
+   "top1": null,
+   "raw_top": 15.955,
+   "coverage": 0.339,
+   "cosine": null,
+   "rerank_top": 0.0785,
+   "rank_ungated": null,
+   "latency_s": 1.142,
+   "article_number_asked": false,
+   "expected": []
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-28",
+  "base_main": "284721ca06d6f22bd5675f1b8951ff7edd2fbd72",
+  "inputs": {
+    "bulletin_fictif_scan.pdf": "2f58278738f9bf7cf50e1d208a3ede52fb72eefb3e5e3eb279a435ac8c4959e7",
+    "jpeg_received_as_fihce.txt": "ede175ce043958ce6c69fa9f5b16921109114c2005e1a942b46e36fe978f38c2",
+    "valeurs_attendues_scan_fictif.md": "431a94451249bdc336aa39aa852f15097b316e678a9c7e11524289f2493c74df"
+  },
+  "runtime": {
+    "python": "3.10.5",
+    "paddlepaddle": "3.3.1",
+    "paddleocr": "3.7.0",
+    "paddlex": "3.7.2",
+    "pymupdf": "1.28.2",
+    "numpy": "2.2.6",
+    "google-genai": "2.31.0"
+  },
+  "scope": "Actual PaddleOCR and Gemini; scripted confirmation; no DS2, DS4 or DS5 call; no human legal validation",
+  "artifact_sha256": {
+    "jpg_ds3_attempt_001.json": "dd2909dcbd3e26888924113effbf255cca89ab5d2f24329fae29040d3dea74e0",
+    "jpg_ds3_final.json": "4d43133b3e5c40ecbb8ad933b2d25be417d64b4f60e241a298f7f68d1af734c1",
+    "jpg_summary.json": "74c67aeb83b4c89e0184746a3e4243e42dc6d9c35b2d0f3debc99c9240282067",
+    "pdf_correctif_ds3_attempt_001.json": "cd2112f417369a340d5fafffcc9a0d135e8ce572cdf702706e009e751b739798",
+    "pdf_correctif_ds3_final.json": "e37095e38b7f20263a41eb5e6283c32a6c5100b3a660df404d59646e500eaa25",
+    "pdf_correctif_summary.json": "05e9d52834ea04b0ac0845306ad78c02687aaa7ffd26a0514fd3caa6544b97f4",
+    "pdf_ds3_attempt_001.json": "759905f1cbaad3127e60401a579b59ea97c5383b1350951690ee7dcfb05d33b0",
+    "pdf_ds3_final.json": "c403b2979839f809ede2f6710fa382bcfe04817783ba1d6c1bb1a07b27876476",
+    "pdf_summary.json": "df3fbbd4baadf3eaffadd867b02a107aeef4ad55daa307b885376a6d8f28b788"
+  }
+}

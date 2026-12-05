@@ -1,0 +1,3 @@
+doc_id,fichier,type_document,langue,format,source,url,licence,date_telechargement,donnees_personnelles,anonymise,stockage,collecte_par,remarques
+FICTIF-X01,paie_fictive_x01.xlsx,fiche_de_paie,fr,xlsx,fictif,,création de l'équipe,2026-11-30,non,na,src/document_intelligence/evaluation/golden_sets/documents/,Hadil,généré par fictive_tableurs.py
+FICTIF-X02,paie_fictive_x02.csv,fiche_de_paie,fr,csv,fictif,,création de l'équipe,2026-11-30,non,na,src/document_intelligence/evaluation/golden_sets/documents/,Hadil,généré par fictive_tableurs.py

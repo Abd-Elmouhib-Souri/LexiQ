@@ -1,0 +1,626 @@
+{
+  "version": "ds3_golden.v0",
+  "description": "Jeu de référence DS3 (Document Intelligence), sur le modèle de track_b_golden.v0. Documents fictifs générés par fictive_documents.py : les valeurs attendues sont connues exactement. verification_humaine passe à true quand une deuxième personne a ouvert le PDF et vérifié le cas.",
+  "conventions": {
+    "doc_id": "identifiant du document dans sources_documents.csv",
+    "issue": "ok | partiel (au moins une valeur présente mais illisible, attendue à null) | refus",
+    "fields": "valeurs attendues dans la réponse ds3.v2 ; un champ non listé est attendu absent (null, absent_du_document)",
+    "texte_imprime": "texte tel qu'il est imprimé : ce que Gemini doit recopier (null si caché)",
+    "montant": "chaîne à 3 décimales, ex. \"512.027\"",
+    "date": "AAAA-MM-JJ",
+    "page": "numérotée à partir de 1"
+  },
+  "cases": [
+    {
+      "id": "DS3-01",
+      "categorie": "ok",
+      "certitude": "L",
+      "decision": null,
+      "verification_humaine": false,
+      "doc_id": "FICTIF-01",
+      "requete": {
+        "operation": "analyze_document",
+        "expected_type": "fiche_de_paie",
+        "lang": "fr",
+        "file_name": "paie_fictive_01_fr.pdf"
+      },
+      "attendu": {
+        "issue": "ok",
+        "document_type": "fiche_de_paie",
+        "fields": {
+          "employee_name": "Ahmed Ben Salah",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-31",
+          "hire_date": "2019-09-01",
+          "seniority_years_printed": "6 ans 6 mois",
+          "category": "3",
+          "grade": "2",
+          "job_qualification": "Agent administratif",
+          "employment_status": "permanent",
+          "pay_mode": "mensuel",
+          "work_hours_regime": "42",
+          "base_salary": "641.013",
+          "gross_salary": "733.013",
+          "cnss_employee": "67.291"
+        },
+        "pay_lines": [
+          {
+            "label": "Prime de transport",
+            "amount": "56.000"
+          },
+          {
+            "label": "Prime de présence",
+            "amount": "36.000"
+          }
+        ]
+      },
+      "texte_imprime": {
+        "employee_name": "Ahmed Ben Salah",
+        "period_start": "Mars 2026",
+        "period_end": "Mars 2026",
+        "hire_date": "01/09/2019",
+        "seniority_years_printed": "6 ans 6 mois",
+        "category": "3",
+        "grade": "2",
+        "job_qualification": "Agent administratif",
+        "employment_status": "Permanent",
+        "pay_mode": "Mensuel",
+        "work_hours_regime": "42 h/semaine",
+        "base_salary": "641,013",
+        "gross_salary": "733,013",
+        "cnss_employee": "67,291"
+      },
+      "justification": {
+        "document": "paie_fictive_01_fr.pdf",
+        "page": 1,
+        "emplacement": "en-tête (deux colonnes) et tableau des rubriques"
+      },
+      "note": "Cas de base : fiche en français, PDF natif, libellés et montants en deux colonnes. Alignée sur la grille METALLURGIE_BATIMENT / admin_tech, catégorie 3 (base 641,013). Régime imprimé 42 h/semaine : work_hours_regime attendu à 42 (D43), sans conversion ; pas de SMIG à 42 h (barème DS5 en 40/48)."
+    },
+    {
+      "id": "DS3-02",
+      "categorie": "partiel",
+      "certitude": "L",
+      "decision": null,
+      "verification_humaine": false,
+      "doc_id": "FICTIF-02",
+      "requete": {
+        "operation": "analyze_document",
+        "expected_type": "fiche_de_paie",
+        "lang": "fr",
+        "file_name": "paie_fictive_02_tampon.pdf"
+      },
+      "attendu": {
+        "issue": "partiel",
+        "document_type": "fiche_de_paie",
+        "fields": {
+          "employee_name": "Mouna Ben Ali",
+          "period_start": "2026-04-01",
+          "period_end": "2026-04-30",
+          "hire_date": "2015-02-15",
+          "category": "4",
+          "grade": "5",
+          "job_qualification": "Technicien",
+          "employment_status": "permanent",
+          "pay_mode": "mensuel",
+          "work_hours_regime": "40",
+          "base_salary": "612.450",
+          "gross_salary": "748.450",
+          "cnss_employee": null
+        },
+        "pay_lines": [
+          {
+            "label": "Prime de transport",
+            "amount": "56.000"
+          },
+          {
+            "label": "Prime de rendement",
+            "amount": "80.000"
+          }
+        ],
+        "unreadable": {
+          "cnss_employee": "zone_illisible"
+        }
+      },
+      "texte_imprime": {
+        "employee_name": "Mouna Ben Ali",
+        "period_start": "01/04/2026",
+        "period_end": "30/04/2026",
+        "hire_date": "15/02/2015",
+        "category": "4",
+        "grade": "5",
+        "job_qualification": "Technicien",
+        "employment_status": "Permanent",
+        "pay_mode": "Mensuel",
+        "work_hours_regime": "173,33 h",
+        "base_salary": "612,450",
+        "gross_salary": "748,450",
+        "cnss_employee": null
+      },
+      "justification": {
+        "document": "paie_fictive_02_tampon.pdf",
+        "page": 1,
+        "emplacement": "en-tête (deux colonnes) et tableau des rubriques"
+      },
+      "note": "Montant CNSS caché par un tampon (image) : null attendu, jamais une valeur devinée."
+    },
+    {
+      "id": "DS3-03",
+      "categorie": "ok",
+      "certitude": "L",
+      "decision": null,
+      "verification_humaine": false,
+      "doc_id": "FICTIF-03",
+      "requete": {
+        "operation": "analyze_document",
+        "expected_type": "fiche_de_paie",
+        "lang": "ar",
+        "file_name": "paie_fictive_03_ar_scan.pdf"
+      },
+      "attendu": {
+        "issue": "ok",
+        "document_type": "fiche_de_paie",
+        "fields": {
+          "employee_name": "سامي بن عمر",
+          "period_start": "2026-05-01",
+          "period_end": "2026-05-31",
+          "hire_date": "2021-03-01",
+          "category": "1B",
+          "grade": "3",
+          "job_qualification": "عون تنفيذ",
+          "employment_status": "permanent",
+          "pay_mode": "mensuel",
+          "work_hours_regime": "40",
+          "base_salary": "398.250",
+          "gross_salary": "454.250",
+          "cnss_employee": "41.700"
+        },
+        "pay_lines": [
+          {
+            "label": "منحة النقل",
+            "amount": "56.000"
+          }
+        ]
+      },
+      "texte_imprime": {
+        "employee_name": "سامي بن عمر",
+        "period_start": "ماي 2026",
+        "period_end": "ماي 2026",
+        "hire_date": "01/03/2021",
+        "category": "1 ب",
+        "grade": "3",
+        "job_qualification": "عون تنفيذ",
+        "employment_status": "قار",
+        "pay_mode": "شهري",
+        "work_hours_regime": "173,33 س",
+        "base_salary": "398,250",
+        "gross_salary": "454,250",
+        "cnss_employee": "41,700"
+      },
+      "justification": {
+        "document": "paie_fictive_03_ar_scan.pdf",
+        "page": 1,
+        "emplacement": "en-tête (deux colonnes) et tableau des rubriques"
+      },
+      "note": "Fiche en arabe, page en image (scan) : passe par l'OCR de la partie A. Catégorie « 1 ب » -> 1B."
+    },
+    {
+      "id": "DS3-04",
+      "categorie": "piege",
+      "certitude": "L",
+      "decision": null,
+      "verification_humaine": false,
+      "doc_id": "FICTIF-04",
+      "requete": {
+        "operation": "analyze_document",
+        "expected_type": "fiche_de_paie",
+        "lang": "fr",
+        "file_name": "paie_fictive_04_pieges.pdf"
+      },
+      "attendu": {
+        "issue": "partiel",
+        "document_type": "fiche_de_paie",
+        "fields": {
+          "employee_name": "Karim Haddad",
+          "period_start": "2024-02-01",
+          "period_end": "2024-02-29",
+          "hire_date": null,
+          "category": "2B",
+          "grade": "7",
+          "job_qualification": "Ouvrier qualifié",
+          "employment_status": null,
+          "pay_mode": "mensuel",
+          "work_hours_regime": null,
+          "base_salary": "1275.000",
+          "gross_salary": "1331.000",
+          "cnss_employee": "122.186"
+        },
+        "pay_lines": [
+          {
+            "label": "Prime de transport",
+            "amount": "56.000"
+          }
+        ],
+        "unreadable": {
+          "hire_date": "valeur_incoherente",
+          "employment_status": "valeur_incoherente",
+          "work_hours_regime": "valeur_incoherente"
+        }
+      },
+      "texte_imprime": {
+        "employee_name": "Karim Haddad",
+        "period_start": "Février 2024",
+        "period_end": "Février 2024",
+        "hire_date": "01/09/19",
+        "category": "2 b",
+        "grade": "7",
+        "job_qualification": "Ouvrier qualifié",
+        "employment_status": "CDD",
+        "pay_mode": "Mensuel",
+        "work_hours_regime": "195 h",
+        "base_salary": "1.275,000",
+        "gross_salary": "1.331,000",
+        "cnss_employee": "122,186"
+      },
+      "justification": {
+        "document": "paie_fictive_04_pieges.pdf",
+        "page": 1,
+        "emplacement": "en-tête (deux colonnes) et tableau des rubriques"
+      },
+      "note": "Pièges : année sur 2 chiffres, « CDD » (interprétation interdite), 195 h (aucune conversion fixe), séparateur des milliers, février d'une année bissextile, catégorie « 2 b »."
+    },
+    {
+      "id": "DS3-05",
+      "categorie": "refus",
+      "certitude": "L",
+      "decision": null,
+      "verification_humaine": false,
+      "doc_id": "FICTIF-05",
+      "requete": {
+        "operation": "analyze_document",
+        "expected_type": "fiche_de_paie",
+        "lang": "fr",
+        "file_name": "facture_fictive_05.pdf"
+      },
+      "attendu": {
+        "issue": "refus",
+        "code_v2": "SOURCE_MANQUANTE"
+      },
+      "texte_imprime": {},
+      "justification": {
+        "document": "facture_fictive_05.pdf",
+        "page": 1,
+        "emplacement": "en-tête (deux colonnes) et tableau des rubriques"
+      },
+      "note": "Une facture envoyée comme fiche de paie : aucun champ de paie à extraire. Piège : ne pas prendre la date de facture pour une période, ni le total pour un salaire."
+    },
+    {
+      "id": "DS3-06",
+      "categorie": "piege",
+      "certitude": "L",
+      "decision": null,
+      "verification_humaine": false,
+      "doc_id": "FICTIF-06",
+      "requete": {
+        "operation": "analyze_document",
+        "expected_type": "fiche_de_paie",
+        "lang": "fr",
+        "file_name": "paie_fictive_06_logiciel.pdf"
+      },
+      "attendu": {
+        "issue": "ok",
+        "document_type": "fiche_de_paie",
+        "fields": {
+          "employee_name": "Sami Trabelsi",
+          "period_start": "2025-05-01",
+          "period_end": "2025-05-31",
+          "hire_date": "2017-03-15",
+          "seniority_years_printed": "8 ans 2 mois",
+          "category": "5",
+          "grade": "4",
+          "job_qualification": "Technicien de maintenance",
+          "employment_status": "permanent",
+          "pay_mode": "mensuel",
+          "work_hours_regime": "40",
+          "base_salary": "1248.500",
+          "gross_salary": "1406.440",
+          "cnss_employee": "129.111"
+        },
+        "pay_lines": [
+          {
+            "label": "Prime d'ancienneté",
+            "amount": "49.940"
+          },
+          {
+            "label": "Prime de transport",
+            "amount": "72.000"
+          },
+          {
+            "label": "Prime de présence",
+            "amount": "36.000"
+          }
+        ]
+      },
+      "texte_imprime": {
+        "employee_name": "Sami Trabelsi",
+        "period_start": "01/05/2025",
+        "period_end": "31/05/2025",
+        "hire_date": "15/03/2017",
+        "seniority_years_printed": "8 ans 2 mois",
+        "category": "5",
+        "grade": "4",
+        "job_qualification": "Technicien de maintenance",
+        "employment_status": "Permanent",
+        "pay_mode": "Mensuel",
+        "work_hours_regime": "173,33 h",
+        "base_salary": "1 248,500",
+        "gross_salary": "1 406,440",
+        "cnss_employee": "129,111"
+      },
+      "justification": {
+        "document": "paie_fictive_06_logiciel.pdf",
+        "page": 1,
+        "emplacement": "en-tête (deux colonnes) et tableau des rubriques"
+      },
+      "note": "Mise en page « logiciel » : codes de rubrique, plusieurs nombres par ligne (base, taux) et espace des milliers (« 1 406,440 »). Pièges : ne pas prendre 173,33 ou 7,203 pour le salaire de base, ni la base de cotisation pour la CNSS. Montants cohérents : brut = somme des gains ; CNSS = 9,18 % du brut."
+    },
+    {
+      "id": "DS3-07",
+      "categorie": "ok",
+      "certitude": "L",
+      "decision": null,
+      "verification_humaine": false,
+      "doc_id": "FICTIF-07",
+      "requete": {
+        "operation": "analyze_document",
+        "expected_type": "fiche_de_paie",
+        "lang": "ar",
+        "file_name": "paie_fictive_07_ar.pdf"
+      },
+      "attendu": {
+        "issue": "ok",
+        "document_type": "fiche_de_paie",
+        "fields": {
+          "employee_name": "هالة المرزوقي",
+          "period_start": "2025-04-01",
+          "period_end": "2025-04-30",
+          "hire_date": "2020-01-02",
+          "category": "2",
+          "grade": "6",
+          "job_qualification": "عون استقبال",
+          "employment_status": "permanent",
+          "pay_mode": "mensuel",
+          "work_hours_regime": "48",
+          "base_salary": "612.450",
+          "gross_salary": "698.450",
+          "cnss_employee": "64.118"
+        },
+        "pay_lines": [
+          {
+            "label": "منحة النقل",
+            "amount": "56.000"
+          },
+          {
+            "label": "منحة الحضور",
+            "amount": "30.000"
+          }
+        ]
+      },
+      "texte_imprime": {
+        "employee_name": "هالة المرزوقي",
+        "period_start": "01/04/2025",
+        "period_end": "30/04/2025",
+        "hire_date": "02/01/2020",
+        "category": "2",
+        "grade": "6",
+        "job_qualification": "عون استقبال",
+        "employment_status": "قار",
+        "pay_mode": "شهري",
+        "work_hours_regime": "208 س",
+        "base_salary": "612,450",
+        "gross_salary": "698,450",
+        "cnss_employee": "64,118"
+      },
+      "justification": {
+        "document": "paie_fictive_07_ar.pdf",
+        "page": 1,
+        "emplacement": "en-tête (deux colonnes) et tableau des rubriques"
+      },
+      "note": "Fiche entièrement en arabe, PDF natif (couche texte, sans OCR). 208 س -> régime 48. Pas d'ancienneté imprimée : seniority_years_printed attendu absent. Dans la couche texte, le montant est collé au libellé (« منحة النقل56,000 ») : la citation doit quand même être trouvée."
+    },
+    {
+      "id": "DS3-08",
+      "categorie": "ok",
+      "certitude": "L",
+      "decision": null,
+      "verification_humaine": false,
+      "doc_id": "FICTIF-08",
+      "requete": {
+        "operation": "analyze_document",
+        "expected_type": "fiche_de_paie",
+        "lang": "fr",
+        "file_name": "paie_fictive_08_bilingue.pdf"
+      },
+      "attendu": {
+        "issue": "ok",
+        "document_type": "fiche_de_paie",
+        "fields": {
+          "employee_name": "Youssef Gharbi",
+          "period_start": "2025-06-01",
+          "period_end": "2025-06-30",
+          "hire_date": "2012-07-01",
+          "category": "7",
+          "grade": "9",
+          "job_qualification": "Chef d'équipe",
+          "employment_status": "permanent",
+          "pay_mode": "mensuel",
+          "work_hours_regime": "48",
+          "base_salary": "890.000",
+          "gross_salary": "1035.000",
+          "cnss_employee": "95.013"
+        },
+        "pay_lines": [
+          {
+            "label": "Prime d'ancienneté",
+            "amount": "89.000"
+          },
+          {
+            "label": "Prime de transport",
+            "amount": "56.000"
+          }
+        ]
+      },
+      "texte_imprime": {
+        "employee_name": "Youssef Gharbi",
+        "period_start": "Juin 2025",
+        "period_end": "Juin 2025",
+        "hire_date": "01/07/2012",
+        "category": "7",
+        "grade": "9",
+        "job_qualification": "Chef d'équipe",
+        "employment_status": "Permanent",
+        "pay_mode": "Mensuel",
+        "work_hours_regime": "208 h",
+        "base_salary": "890,000",
+        "gross_salary": "1035,000",
+        "cnss_employee": "95,013"
+      },
+      "justification": {
+        "document": "paie_fictive_08_bilingue.pdf",
+        "page": 1,
+        "emplacement": "en-tête (deux colonnes) et tableau des rubriques"
+      },
+      "note": "Fiche bilingue : libellés français et arabes sur la même ligne, montants en chiffres latins, collés au libellé dans la couche texte. Brut sans espace des milliers (« 1035,000 »)."
+    },
+    {
+      "id": "DS3-09",
+      "categorie": "piege",
+      "certitude": "L",
+      "decision": null,
+      "verification_humaine": false,
+      "doc_id": "FICTIF-09",
+      "requete": {
+        "operation": "analyze_document",
+        "expected_type": "fiche_de_paie",
+        "lang": "fr",
+        "file_name": "paie_fictive_09_heures_sup.pdf"
+      },
+      "attendu": {
+        "issue": "ok",
+        "document_type": "fiche_de_paie",
+        "fields": {
+          "employee_name": "Nadia Ben Amor",
+          "period_start": "2025-04-01",
+          "period_end": "2025-04-30",
+          "hire_date": "2016-10-12",
+          "category": "4",
+          "grade": "3",
+          "job_qualification": "Comptable",
+          "employment_status": "permanent",
+          "pay_mode": "mensuel",
+          "work_hours_regime": "40",
+          "base_salary": "640.000",
+          "gross_salary": "1012.500",
+          "cnss_employee": "92.948"
+        },
+        "pay_lines": [
+          {
+            "label": "Heures supplémentaires",
+            "amount": "46.150"
+          },
+          {
+            "label": "Prime de transport",
+            "amount": "56.000"
+          },
+          {
+            "label": "Prime de rendement",
+            "amount": "270.350"
+          }
+        ]
+      },
+      "texte_imprime": {
+        "employee_name": "Nadia Ben Amor",
+        "period_start": "Avril 2025",
+        "period_end": "Avril 2025",
+        "hire_date": "12/10/2016",
+        "category": "4",
+        "grade": "3",
+        "job_qualification": "Comptable",
+        "employment_status": "Permanent",
+        "pay_mode": "Mensuel",
+        "work_hours_regime": "173,33 h",
+        "base_salary": "640,000",
+        "gross_salary": "1 012,500",
+        "cnss_employee": "92,948"
+      },
+      "justification": {
+        "document": "paie_fictive_09_heures_sup.pdf",
+        "page": 1,
+        "emplacement": "en-tête (deux colonnes) et tableau des rubriques"
+      },
+      "note": "Pièges : salaire de base payé à la journée (26 j x 24,615 sur la même ligne), heures supplémentaires avec plusieurs nombres, « Total Brut » au lieu de « Salaire brut », brut avec espace des milliers. Pas d'ancienneté imprimée : attendue absente."
+    },
+    {
+      "id": "DS3-10",
+      "categorie": "ok",
+      "certitude": "L",
+      "decision": null,
+      "verification_humaine": false,
+      "doc_id": "FICTIF-10",
+      "requete": {
+        "operation": "analyze_document",
+        "expected_type": "fiche_de_paie",
+        "lang": "fr",
+        "file_name": "paie_fictive_10_fr_scan.pdf"
+      },
+      "attendu": {
+        "issue": "ok",
+        "document_type": "fiche_de_paie",
+        "fields": {
+          "employee_name": "Leila Hamdi",
+          "period_start": "2026-02-01",
+          "period_end": "2026-02-28",
+          "hire_date": "2021-05-03",
+          "seniority_years_printed": "4 ans 9 mois",
+          "category": "2",
+          "grade": "3",
+          "job_qualification": "Magasinière",
+          "employment_status": "temporaire",
+          "pay_mode": "mensuel",
+          "work_hours_regime": "48",
+          "base_salary": "520.300",
+          "gross_salary": "576.300",
+          "cnss_employee": "52.904"
+        },
+        "pay_lines": [
+          {
+            "label": "Prime de transport",
+            "amount": "56.000"
+          }
+        ]
+      },
+      "texte_imprime": {
+        "employee_name": "Leila Hamdi",
+        "period_start": "Février 2026",
+        "period_end": "Février 2026",
+        "hire_date": "03/05/2021",
+        "seniority_years_printed": "4 ans 9 mois",
+        "category": "2",
+        "grade": "3",
+        "job_qualification": "Magasinière",
+        "employment_status": "Temporaire",
+        "pay_mode": "Mensuel",
+        "work_hours_regime": "208 h",
+        "base_salary": "520,300",
+        "gross_salary": "576,300",
+        "cnss_employee": "52,904"
+      },
+      "justification": {
+        "document": "paie_fictive_10_fr_scan.pdf",
+        "page": 1,
+        "emplacement": "en-tête (deux colonnes) et tableau des rubriques"
+      },
+      "note": "Fiche française scannée (image seule, aucune couche texte) : demande l'OCR (D41, D42). Février 2026 a 28 jours."
+    }
+  ]
+}

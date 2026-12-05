@@ -1,0 +1,174 @@
+[
+  {
+    "card_id": "company-demo-001",
+    "organization_id": "org-demo",
+    "card_type": "company",
+    "data": {
+      "name": "Société Démo Tunis",
+      "employees": [
+        {
+          "employee_id": "employee-demo-01",
+          "name": "Ahmed Ben Salah",
+          "gross_salary_tnd": "1500.000",
+          "track_b_profile": {
+            "secteur": "METALLURGIE_BATIMENT",
+            "population": "admin_tech",
+            "categorie": "4",
+            "anciennete_annees": 15
+          }
+        }
+      ],
+      "period": "2024-06",
+      "documents": [
+        {
+          "document_id": "doc-company-payslip-01",
+          "label": "Fiche de paie fictive — mars 2026",
+          "file_name": "paie_fictive_01_fr.pdf",
+          "mime_type": "application/pdf",
+          "storage_ref": "tradrly://cards/company-demo-001/documents/doc-company-payslip-01"
+        },
+        {
+          "document_id": "doc-company-payslip-02",
+          "label": "Fiche de paie fictive avec pièges — février 2024",
+          "file_name": "paie_fictive_04_pieges.pdf",
+          "mime_type": "application/pdf",
+          "storage_ref": "tradrly://cards/company-demo-001/documents/doc-company-payslip-02"
+        },
+        {
+          "document_id": "doc-company-payslip-scan-01",
+          "label": "Fiche de paie scannée — mars 2026",
+          "file_name": "paie_mars_2026_scan_illisible.jpg",
+          "mime_type": "image/jpeg",
+          "storage_ref": "tradrly://cards/company-demo-001/documents/doc-company-payslip-scan-01"
+        },
+        {
+          "document_id": "doc-company-wage-grid-01",
+          "label": "Convention collective — grille des salaires",
+          "file_name": "convention_gardiennage.pdf",
+          "mime_type": "application/pdf",
+          "storage_ref": "tradrly://cards/company-demo-001/documents/doc-company-wage-grid-01"
+        }
+      ],
+      "track_b_defaults": {"secteur": "METALLURGIE_BATIMENT", "groupe": "cadres"}
+    }
+  },
+  {
+    "card_id": "client-demo-001",
+    "organization_id": "org-demo",
+    "card_type": "client",
+    "data": {
+      "name": "Client Démo",
+      "invoices": [{"invoice_id": "invoice-demo-01", "amount_tnd": "420.000"}],
+      "documents": [
+        {
+          "document_id": "doc-client-invoice-01",
+          "label": "Facture client",
+          "file_name": "facture_client.pdf",
+          "mime_type": "application/pdf",
+          "storage_ref": "tradrly://cards/client-demo-001/documents/doc-client-invoice-01"
+        }
+      ]
+    }
+  },
+  {
+    "card_id": "case-demo-001",
+    "organization_id": "org-demo",
+    "card_type": "case",
+    "data": {
+      "title": "Affaire Démo",
+      "jurisdiction": "TN",
+      "parties": [
+        {
+          "party_id": "party-employee-001",
+          "name": "Ahmed Ben Salah",
+          "role": "employee",
+          "party_type": "physical_person"
+        },
+        {
+          "party_id": "party-employer-001",
+          "name": "Société Démo Tunis SARL",
+          "role": "employer",
+          "party_type": "legal_entity"
+        }
+      ],
+      "documents": [
+        {
+          "document_id": "doc-case-contract-01",
+          "label": "Contrat de travail",
+          "file_name": "contrat_travail.pdf",
+          "mime_type": "application/pdf",
+          "storage_ref": "tradrly://cards/case-demo-001/documents/doc-case-contract-01"
+        },
+        {
+          "document_id": "doc-case-termination-01",
+          "label": "Lettre de licenciement",
+          "file_name": "lettre_licenciement.pdf",
+          "mime_type": "application/pdf",
+          "storage_ref": "tradrly://cards/case-demo-001/documents/doc-case-termination-01"
+        }
+      ],
+      "events": [
+        {
+          "event_id": "event-contract-start-001",
+          "date": "2024-01-01",
+          "date_precision": "exact",
+          "description": "Le contrat de travail indique un début de relation le 1er janvier 2024.",
+          "evidence_ids": ["evidence-contract-start-001"],
+          "confidence": 0.98
+        },
+        {
+          "event_id": "event-termination-001",
+          "date": "2026-09-10",
+          "date_precision": "exact",
+          "description": "La lettre indique une notification de licenciement le 10 septembre 2026.",
+          "evidence_ids": ["evidence-termination-letter-001"],
+          "confidence": 0.97
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "claim-no-notice-001",
+          "party_id": "party-employee-001",
+          "text": "Le salarié déclare ne pas avoir reçu de préavis.",
+          "claim_type": "notice",
+          "event_ids": ["event-termination-001"],
+          "evidence_ids": ["evidence-termination-letter-001"],
+          "confidence": 0.6
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "evidence-contract-start-001",
+          "document_id": "doc-case-contract-01",
+          "type": "employment_contract",
+          "description": "Clause du contrat mentionnant la date de début.",
+          "citation": {
+            "citation_id": "case-citation-001",
+            "page": 1,
+            "excerpt": "Le présent contrat prend effet le 1er janvier 2024."
+          },
+          "confidence": 0.98,
+          "supports": [
+            {"fact_type": "event", "fact_id": "event-contract-start-001"}
+          ]
+        },
+        {
+          "evidence_id": "evidence-termination-letter-001",
+          "document_id": "doc-case-termination-01",
+          "type": "termination_letter",
+          "description": "Lettre notifiant la rupture du contrat.",
+          "citation": {
+            "citation_id": "case-citation-002",
+            "page": 1,
+            "excerpt": "Nous vous notifions la rupture de votre contrat à compter du 10 septembre 2026."
+          },
+          "confidence": 0.97,
+          "supports": [
+            {"fact_type": "event", "fact_id": "event-termination-001"},
+            {"fact_type": "claim", "fact_id": "claim-no-notice-001"}
+          ]
+        }
+      ]
+    }
+  }
+]

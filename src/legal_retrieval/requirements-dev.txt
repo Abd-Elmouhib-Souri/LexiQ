@@ -1,0 +1,6 @@
+# DS2 — outillage de développement et vérification statique. Versions figées (==).
+# Installation (depuis la racine, dans le .venv) :
+#   .venv\Scripts\python -m pip install -r src/legal_retrieval/requirements-dev.txt
+ruff==0.17.6
+mypy==2.4.1
+types-jsonschema==4.26.0.20261006

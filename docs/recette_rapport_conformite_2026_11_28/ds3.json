@@ -1,0 +1,290 @@
+{
+  "contract_version": "ds3.v2",
+  "request_id": "chat-d5be3806-20e3-43db-af8e-59a052a6a1dc",
+  "status": "ok",
+  "refus": null,
+  "computed_by": "document_intelligence.service",
+  "mode": "live",
+  "operation": "analyze_document",
+  "card_id": "company-demo-001",
+  "document_id": "doc-company-payslip-01",
+  "citations": [
+    {
+      "citation_id": "p1_l4",
+      "document_id": "doc-company-payslip-01",
+      "page": 1,
+      "bbox": [
+        60.0,
+        131.2,
+        438.1,
+        145.0
+      ],
+      "excerpt": "Nom : Ahmed Ben Salah  Date d'entrée : 01/09/2019"
+    },
+    {
+      "citation_id": "p1_l3",
+      "document_id": "doc-company-payslip-01",
+      "page": 1,
+      "bbox": [
+        60.0,
+        109.2,
+        410.0,
+        123.0
+      ],
+      "excerpt": "Société Atlas Services SARL (fictive)  Période : Mars 2026"
+    },
+    {
+      "citation_id": "p1_l5",
+      "document_id": "doc-company-payslip-01",
+      "page": 1,
+      "bbox": [
+        60.0,
+        153.2,
+        435.6,
+        167.0
+      ],
+      "excerpt": "Ancienneté : 6 ans 6 mois  Catégorie : 3   Échelon : 2"
+    },
+    {
+      "citation_id": "p1_l6",
+      "document_id": "doc-company-payslip-01",
+      "page": 1,
+      "bbox": [
+        60.0,
+        175.2,
+        403.4,
+        189.0
+      ],
+      "excerpt": "Emploi : Agent administratif  Statut : Permanent"
+    },
+    {
+      "citation_id": "p1_l7",
+      "document_id": "doc-company-payslip-01",
+      "page": 1,
+      "bbox": [
+        60.0,
+        197.2,
+        421.1,
+        211.0
+      ],
+      "excerpt": "Mode de paiement : Mensuel  Horaire : 42 h/semaine"
+    },
+    {
+      "citation_id": "p1_l8",
+      "document_id": "doc-company-payslip-01",
+      "page": 1,
+      "bbox": [
+        60.0,
+        241.2,
+        496.1,
+        255.0
+      ],
+      "excerpt": "Salaire de base  641,013"
+    },
+    {
+      "citation_id": "p1_l11",
+      "document_id": "doc-company-payslip-01",
+      "page": 1,
+      "bbox": [
+        60.0,
+        307.2,
+        496.1,
+        321.0
+      ],
+      "excerpt": "Salaire brut  733,013"
+    },
+    {
+      "citation_id": "p1_l12",
+      "document_id": "doc-company-payslip-01",
+      "page": 1,
+      "bbox": [
+        60.0,
+        329.2,
+        490.6,
+        343.0
+      ],
+      "excerpt": "Retenue CNSS  67,291"
+    },
+    {
+      "citation_id": "p1_l9",
+      "document_id": "doc-company-payslip-01",
+      "page": 1,
+      "bbox": [
+        60.0,
+        263.2,
+        490.6,
+        277.0
+      ],
+      "excerpt": "Prime de transport  56,000"
+    },
+    {
+      "citation_id": "p1_l10",
+      "document_id": "doc-company-payslip-01",
+      "page": 1,
+      "bbox": [
+        60.0,
+        285.2,
+        490.6,
+        299.0
+      ],
+      "excerpt": "Prime de présence  36,000"
+    }
+  ],
+  "result": {
+    "document_type": "fiche_de_paie",
+    "document_type_confidence": 0.8,
+    "languages": [
+      "fr"
+    ],
+    "page_count": 1,
+    "complete": false,
+    "summary": "Fiche de paie du 2026-03-01 au 2026-03-31, catégorie 3, échelon 2.",
+    "fields": {
+      "employee_name": {
+        "value": "Ahmed Ben Salah",
+        "value_type": "texte",
+        "confidence": 1.0,
+        "citation_id": "p1_l4",
+        "unreadable_reason": null,
+        "currency": null
+      },
+      "period_start": {
+        "value": "2026-03-01",
+        "value_type": "date",
+        "confidence": 1.0,
+        "citation_id": "p1_l3",
+        "unreadable_reason": null,
+        "currency": null
+      },
+      "period_end": {
+        "value": "2026-03-31",
+        "value_type": "date",
+        "confidence": 1.0,
+        "citation_id": "p1_l3",
+        "unreadable_reason": null,
+        "currency": null
+      },
+      "hire_date": {
+        "value": "2019-09-01",
+        "value_type": "date",
+        "confidence": 1.0,
+        "citation_id": "p1_l4",
+        "unreadable_reason": null,
+        "currency": null
+      },
+      "seniority_years_printed": {
+        "value": "6 ans 6 mois",
+        "value_type": "texte",
+        "confidence": 1.0,
+        "citation_id": "p1_l5",
+        "unreadable_reason": null,
+        "currency": null
+      },
+      "category": {
+        "value": "3",
+        "value_type": "texte",
+        "confidence": 1.0,
+        "citation_id": "p1_l5",
+        "unreadable_reason": null,
+        "currency": null
+      },
+      "sub_category": {
+        "value": null,
+        "value_type": "texte",
+        "confidence": 0.0,
+        "citation_id": null,
+        "unreadable_reason": "absent_du_document",
+        "currency": null
+      },
+      "grade": {
+        "value": "2",
+        "value_type": "entier",
+        "confidence": 1.0,
+        "citation_id": "p1_l5",
+        "unreadable_reason": null,
+        "currency": null
+      },
+      "job_qualification": {
+        "value": "Agent administratif",
+        "value_type": "texte",
+        "confidence": 1.0,
+        "citation_id": "p1_l6",
+        "unreadable_reason": null,
+        "currency": null
+      },
+      "employment_status": {
+        "value": "permanent",
+        "value_type": "enum",
+        "confidence": 1.0,
+        "citation_id": "p1_l6",
+        "unreadable_reason": null,
+        "currency": null
+      },
+      "pay_mode": {
+        "value": "mensuel",
+        "value_type": "enum",
+        "confidence": 1.0,
+        "citation_id": "p1_l7",
+        "unreadable_reason": null,
+        "currency": null
+      },
+      "work_hours_regime": {
+        "value": null,
+        "value_type": "entier",
+        "confidence": 1.0,
+        "citation_id": "p1_l7",
+        "unreadable_reason": "valeur_incoherente",
+        "currency": null
+      },
+      "base_salary": {
+        "value": "641.013",
+        "value_type": "montant",
+        "confidence": 1.0,
+        "citation_id": "p1_l8",
+        "unreadable_reason": null,
+        "currency": "TND"
+      },
+      "gross_salary": {
+        "value": "733.013",
+        "value_type": "montant",
+        "confidence": 1.0,
+        "citation_id": "p1_l11",
+        "unreadable_reason": null,
+        "currency": "TND"
+      },
+      "cnss_employee": {
+        "value": "67.291",
+        "value_type": "montant",
+        "confidence": 1.0,
+        "citation_id": "p1_l12",
+        "unreadable_reason": null,
+        "currency": "TND"
+      }
+    },
+    "pay_lines": [
+      {
+        "label": "Prime de transport",
+        "amount": "56.000",
+        "confidence": 1.0,
+        "citation_id": "p1_l9",
+        "unreadable_reason": null
+      },
+      {
+        "label": "Prime de présence",
+        "amount": "36.000",
+        "confidence": 1.0,
+        "citation_id": "p1_l10",
+        "unreadable_reason": null
+      }
+    ],
+    "tables": []
+  },
+  "warnings": [
+    "work_hours_regime : « 42 h/semaine » imprimé mais non convertible, valeur non renvoyée."
+  ],
+  "ds3_code": null,
+  "meta": {
+    "pipeline_version": "ds3-extract-0.1.0",
+    "processing_ms": 13188
+  }
+}

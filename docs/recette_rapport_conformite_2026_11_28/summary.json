@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "gemini": "real",
+  "languages": [
+    "fr",
+    "ar"
+  ],
+  "salary": "641.013",
+  "seniority": 6.49589,
+  "work_hours_regime": null,
+  "report_lines": [
+    {
+      "rubrique": "salaire_base",
+      "statut": "conforme",
+      "motif": null
+    },
+    {
+      "rubrique": "prime",
+      "statut": "non_verifiable",
+      "motif": "GROUPE_NON_LU"
+    },
+    {
+      "rubrique": "prime",
+      "statut": "conforme",
+      "motif": null
+    },
+    {
+      "rubrique": "prime_absente",
+      "statut": "absente_de_la_fiche",
+      "motif": null
+    },
+    {
+      "rubrique": "smig",
+      "statut": "non_verifiable",
+      "motif": "CHAMP_ABSENT"
+    }
+  ]
+}

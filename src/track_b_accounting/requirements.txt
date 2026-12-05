@@ -1,0 +1,6 @@
+# Dépendances du module comptable (Track B)
+# Installation : python -m pip install -r src/track_b_accounting/requirements.txt
+pytest==9.1.1
+pymupdf==1.28.2
+pytest-cov==7.1.0
+jsonschema==4.26.0

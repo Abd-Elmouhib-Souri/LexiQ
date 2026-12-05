@@ -1,0 +1,172 @@
+{
+  "evaluation": "profil_ocr",
+  "date": "2026-12-01",
+  "resultats": [
+    {
+      "reglage": "actuel",
+      "cas": "DS3-03",
+      "langue": "ar",
+      "chargement_s": 25.9,
+      "ocr_s": 47.7,
+      "lectures": [
+        [
+          "ar",
+          47.49
+        ]
+      ],
+      "valeurs_retrouvees": "7/13",
+      "erreur": null
+    },
+    {
+      "reglage": "actuel",
+      "cas": "DS3-10",
+      "langue": "fr",
+      "chargement_s": 25.9,
+      "ocr_s": 107.1,
+      "lectures": [
+        [
+          "ar",
+          46.0
+        ],
+        [
+          "fr",
+          60.85
+        ]
+      ],
+      "valeurs_retrouvees": "14/14",
+      "erreur": null
+    },
+    {
+      "reglage": "langue_connue",
+      "cas": "DS3-03",
+      "langue": "ar",
+      "chargement_s": 3.5,
+      "ocr_s": 58.3,
+      "lectures": [
+        [
+          "ar",
+          57.5
+        ]
+      ],
+      "valeurs_retrouvees": "7/13",
+      "erreur": null
+    },
+    {
+      "reglage": "langue_connue",
+      "cas": "DS3-10",
+      "langue": "fr",
+      "chargement_s": 3.5,
+      "ocr_s": 50.9,
+      "lectures": [
+        [
+          "fr",
+          49.89
+        ]
+      ],
+      "valeurs_retrouvees": "14/14",
+      "erreur": null
+    },
+    {
+      "reglage": "detecteur_2000",
+      "cas": "DS3-03",
+      "langue": "ar",
+      "chargement_s": 3.3,
+      "ocr_s": 36.4,
+      "lectures": [
+        [
+          "ar",
+          35.51
+        ]
+      ],
+      "valeurs_retrouvees": "8/13",
+      "erreur": null
+    },
+    {
+      "reglage": "detecteur_2000",
+      "cas": "DS3-10",
+      "langue": "fr",
+      "chargement_s": 3.3,
+      "ocr_s": 72.4,
+      "lectures": [
+        [
+          "ar",
+          34.06
+        ],
+        [
+          "fr",
+          37.36
+        ]
+      ],
+      "valeurs_retrouvees": "14/14",
+      "erreur": null
+    },
+    {
+      "reglage": "detecteur_1600",
+      "cas": "DS3-03",
+      "langue": "ar",
+      "chargement_s": 3.2,
+      "ocr_s": 25.5,
+      "lectures": [
+        [
+          "ar",
+          24.61
+        ]
+      ],
+      "valeurs_retrouvees": "8/13",
+      "erreur": null
+    },
+    {
+      "reglage": "detecteur_1600",
+      "cas": "DS3-10",
+      "langue": "fr",
+      "chargement_s": 3.2,
+      "ocr_s": 64.2,
+      "lectures": [
+        [
+          "ar",
+          32.83
+        ],
+        [
+          "fr",
+          30.37
+        ]
+      ],
+      "valeurs_retrouvees": "14/14",
+      "erreur": null
+    },
+    {
+      "reglage": "dpi_200",
+      "cas": "DS3-03",
+      "langue": "ar",
+      "chargement_s": 3.3,
+      "ocr_s": 40.6,
+      "lectures": [
+        [
+          "ar",
+          40.11
+        ]
+      ],
+      "valeurs_retrouvees": "8/13",
+      "erreur": null
+    },
+    {
+      "reglage": "dpi_200",
+      "cas": "DS3-10",
+      "langue": "fr",
+      "chargement_s": 3.3,
+      "ocr_s": 84.7,
+      "lectures": [
+        [
+          "ar",
+          42.28
+        ],
+        [
+          "fr",
+          41.85
+        ]
+      ],
+      "valeurs_retrouvees": "14/14",
+      "erreur": null
+    }
+  ]
+}

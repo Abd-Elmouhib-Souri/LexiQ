@@ -1,0 +1,23 @@
+# DS3 partie A (OCR) — dépendances de l'OCR PaddleOCR et de l'expérience Transfer Learning / Fine-Tuning,
+# ainsi que les outils de test et de couverture (pytest, pytest-cov, coverage).
+# Séparé de requirements.txt (dépendances lourdes, CPU). Versions figées (==), testées sous Windows / Python 3.13.
+# Installation (depuis la racine, dans le .venv) :
+#   python -m venv --system-site-packages .venv
+#   .venv\Scripts\python -m pip install -r requirements-ocr.txt
+paddlepaddle==3.3.1
+paddleocr==3.7.0
+paddlex==3.7.2
+PyYAML==6.0.2
+pymupdf==1.28.2
+# OpenCV : la variante « contrib » imposée par paddlex[ocr-core] (dépendance de paddleocr 3.7.0), même version.
+# Ne pas ajouter opencv-python : les deux paquets écrivent le même dossier cv2 et se mélangent.
+opencv-contrib-python==4.10.0.84
+pillow==12.3.0
+matplotlib==3.11.2
+mypy==2.4.1
+# outils de test et de couverture : python -m pytest --cov=src/document_intelligence/reading --cov=scripts
+# Ici car aucun fichier commun n'épingle pytest (seulement les requirements de DS2 et de DS5, même version 9.1.1) ;
+# à déplacer dans un fichier commun s'il est créé.
+pytest==9.1.1
+pytest-cov==7.1.0
+coverage==7.17.2

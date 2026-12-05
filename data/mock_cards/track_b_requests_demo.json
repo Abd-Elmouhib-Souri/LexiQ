@@ -1,0 +1,2842 @@
+[
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-01-salaire-admin-2022",
+    "operation": "salaire_base",
+    "params": {"secteur": "METALLURGIE_BATIMENT", "population": "admin_tech", "categorie": "4",
+               "anciennete_annees": 15, "date": "2022-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-02-salaire-execution-2024",
+    "operation": "salaire_base",
+    "params": {"secteur": "METALLURGIE_BATIMENT", "population": "execution", "categorie": "7",
+               "anciennete_annees": 21, "date": "2024-03-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-03-prime-transport-cadres",
+    "operation": "prime",
+    "params": {"secteur": "METALLURGIE_BATIMENT", "code": "prime_transport", "date": "2024-06-01",
+               "groupe": "cadres"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-04-prime-panier-reduite",
+    "operation": "prime",
+    "params": {"secteur": "METALLURGIE_BATIMENT", "code": "prime_panier_qefa", "date": "2024-06-01",
+               "transport_assure": true},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-05-smig-mensuel-48h",
+    "operation": "smig",
+    "params": {"mode": "mensuel", "regime_heures": 48, "date": "2024-01-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-06-smig-horaire-40h",
+    "operation": "smig",
+    "params": {"mode": "horaire", "regime_heures": 40, "date": "2023-05-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-07-refus-cnss",
+    "operation": "cotisation_cnss",
+    "params": {"salaire_brut": "1000.000", "date": "2024-01-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-08-refus-date-anterieure",
+    "operation": "salaire_base",
+    "params": {"secteur": "METALLURGIE_BATIMENT", "population": "admin_tech", "categorie": "4",
+               "anciennete_annees": 15, "date": "2021-11-30"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-09-refus-categorie-inconnue",
+    "operation": "salaire_base",
+    "params": {"secteur": "METALLURGIE_BATIMENT", "population": "admin_tech", "categorie": "19",
+               "anciennete_annees": 5, "date": "2024-01-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-10-refus-secteur-non-couvert",
+    "operation": "salaire_base",
+    "params": {"secteur": "SECTEUR_FICTIF_NON_SUPPORTE", "population": "admin_tech", "categorie": "4",
+               "anciennete_annees": 5, "date": "2024-01-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-11-salaire-btp-admin-2024",
+    "operation": "salaire_base",
+    "params": {"secteur": "BATIMENT_TRAVAUX_PUBLICS", "population": "admin_tech", "categorie": "4",
+               "anciennete_annees": 13, "date": "2024-03-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-12-salaire-btp-occasionnel-chef-equipe",
+    "operation": "salaire_base",
+    "params": {"secteur": "BATIMENT_TRAVAUX_PUBLICS", "population": "ouvriers_occasionnels", "categorie": "7",
+               "sous_categorie": "2", "date": "2023-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-13-refus-btp-anciennete-27-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "BATIMENT_TRAVAUX_PUBLICS", "population": "admin_tech", "categorie": "19",
+               "anciennete_annees": 28, "date": "2024-01-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-14-salaire-metallurgie-25-ans-article-13",
+    "operation": "salaire_base",
+    "params": {"secteur": "METALLURGIE_BATIMENT", "population": "admin_tech", "categorie": "4",
+               "anciennete_annees": 25, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-15-prime-transport-associations",
+    "operation": "prime",
+    "params": {"secteur": "ASSOCIATIONS_PERSONNES_HANDICAPEES", "code": "prime_transport", "date": "2024-06-01",
+               "groupe": "execution_et_gestion"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-16-salaire-associations-alias-categorie",
+    "operation": "salaire_base",
+    "params": {"secteur": "ASSOCIATIONS_PERSONNES_HANDICAPEES", "population": "ouvriers_administratifs_surveillants",
+               "categorie": "3", "anciennete_annees": 7, "date": "2023-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-17-refus-associations-anciennete-33-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "ASSOCIATIONS_PERSONNES_HANDICAPEES", "population": "sport", "categorie": "I",
+               "anciennete_annees": 33, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-18-salaire-associations-date-effet-exacte",
+    "operation": "salaire_base",
+    "params": {"secteur": "ASSOCIATIONS_PERSONNES_HANDICAPEES", "population": "education_specialisee",
+               "categorie": "II", "anciennete_annees": 1, "date": "2023-01-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-19-salaire-assurance-table-2020",
+    "operation": "salaire_base",
+    "params": {"secteur": "ASSURANCE", "population": "tous_agents", "categorie": "14", "anciennete_annees": 9,
+               "date": "2021-01-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-20-salaire-assurance-table-2021",
+    "operation": "salaire_base",
+    "params": {"secteur": "ASSURANCE", "population": "tous_agents", "categorie": "9", "anciennete_annees": 11,
+               "date": "2022-01-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-21-salaire-assurance-dernier-degre-ouvert",
+    "operation": "salaire_base",
+    "params": {"secteur": "ASSURANCE", "categorie": "17", "anciennete_annees": 40, "date": "2023-01-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-22-prime-transport-assurance",
+    "operation": "prime",
+    "params": {"secteur": "ASSURANCE", "code": "prime_transport", "date": "2018-01-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-23-refus-assurance-avant-2020-10-01",
+    "operation": "salaire_base",
+    "params": {"secteur": "ASSURANCE", "population": "tous_agents", "categorie": "21", "anciennete_annees": 5,
+               "date": "2020-09-30"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-24-refus-assurance-borne-exacte",
+    "operation": "salaire_base",
+    "params": {"secteur": "ASSURANCE", "population": "tous_agents", "categorie": "15", "anciennete_annees": 13,
+               "date": "2022-01-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-25-salaire-enseignement-ouvriers",
+    "operation": "salaire_base",
+    "params": {"secteur": "ENSEIGNEMENT_PRIVE", "population": "ouvriers", "categorie": "ouvrier_qualifie", "anciennete_annees": 7, "date": "2016-03-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-26-salaire-enseignement-administratifs-alias-rang",
+    "operation": "salaire_base",
+    "params": {"secteur": "ENSEIGNEMENT_PRIVE", "population": "administratifs_surveillants", "categorie": "surveillant_2e_rang", "anciennete_annees": 15, "date": "2017-01-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-27-salaire-enseignement-instituteurs",
+    "operation": "salaire_base",
+    "params": {"secteur": "ENSEIGNEMENT_PRIVE", "population": "instituteurs", "categorie": "instituteur_application", "anciennete_annees": 20, "date": "2018-09-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-28-salaire-enseignement-secondaire",
+    "operation": "salaire_base",
+    "params": {"secteur": "ENSEIGNEMENT_PRIVE", "population": "secondaire_formateurs", "categorie": "professeur", "anciennete_annees": 3, "date": "2016-09-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-29-salaire-enseignement-professeurs-primaire",
+    "operation": "salaire_base",
+    "params": {"secteur": "ENSEIGNEMENT_PRIVE", "population": "professeurs_primaire", "categorie": "professeur_ecole_primaire_2e_rang", "anciennete_annees": 31, "date": "2019-01-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-30-prime-transport-enseignement-secondaire",
+    "operation": "prime",
+    "params": {"secteur": "ENSEIGNEMENT_PRIVE", "code": "prime_transport_secondaire", "date": "2017-01-01", "groupe": "formateur_1er_rang"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-31-prime-pedagogique-enseignement-primaire",
+    "operation": "prime",
+    "params": {"secteur": "ENSEIGNEMENT_PRIVE", "code": "prime_pedagogique_primaire", "date": "2009-07-01", "groupe": "instituteur"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-32-refus-enseignement-borne-exacte",
+    "operation": "salaire_base",
+    "params": {"secteur": "ENSEIGNEMENT_PRIVE", "population": "ouvriers", "categorie": "ouvrier_specialise", "anciennete_annees": 10, "date": "2016-01-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-33-refus-enseignement-au-dela-36-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "ENSEIGNEMENT_PRIVE", "population": "secondaire_formateurs", "categorie": "professeur_principal", "anciennete_annees": 36, "date": "2016-01-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-34-salaire-banques-table-1",
+    "operation": "salaire_base",
+    "params": {"secteur": "BANQUES", "population": "tous_agents", "categorie": "redacteur_2", "anciennete_annees": 10, "date": "2020-12-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-35-salaire-banques-table-2-population-omise",
+    "operation": "salaire_base",
+    "params": {"secteur": "BANQUES", "categorie": "agent_bureau_4", "anciennete_annees": 0.5, "date": "2022-01-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-36-refus-banques-prime-transport-sans-date",
+    "operation": "prime",
+    "params": {"secteur": "BANQUES", "code": "prime_transport", "date": "2022-01-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-37-refus-banques-borne-exacte",
+    "operation": "salaire_base",
+    "params": {"secteur": "BANQUES", "categorie": "commis_1", "anciennete_annees": 5, "date": "2022-01-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-38-refus-banques-avant-2020-09-01",
+    "operation": "salaire_base",
+    "params": {"secteur": "BANQUES", "categorie": "commis_1", "anciennete_annees": 6, "date": "2020-08-31"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-39-refus-banques-anciennete-33-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "BANQUES", "categorie": "directeur_1", "anciennete_annees": 33, "date": "2022-01-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-40-salaire-gardiennage",
+    "operation": "salaire_base",
+    "params": {"secteur": "GARDIENNAGE_SECURITE_TRANSPORT_FONDS", "population": "tous_agents", "categorie": "5", "anciennete_annees": 7, "date": "2010-10-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-41-salaire-gardiennage-population-omise",
+    "operation": "salaire_base",
+    "params": {"secteur": "GARDIENNAGE_SECURITE_TRANSPORT_FONDS", "categorie": "2", "anciennete_annees": 25, "date": "2011-03-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-42-prime-transport-gardiennage-cadres",
+    "operation": "prime",
+    "params": {"secteur": "GARDIENNAGE_SECURITE_TRANSPORT_FONDS", "code": "prime_transport", "date": "2012-06-01", "groupe": "cadres"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-43-refus-gardiennage-borne-exacte",
+    "operation": "salaire_base",
+    "params": {"secteur": "GARDIENNAGE_SECURITE_TRANSPORT_FONDS", "categorie": "8", "anciennete_annees": 24, "date": "2010-10-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-44-refus-gardiennage-avant-2010-05-01",
+    "operation": "salaire_base",
+    "params": {"secteur": "GARDIENNAGE_SECURITE_TRANSPORT_FONDS", "categorie": "8", "anciennete_annees": 5, "date": "2010-04-30"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-45-refus-gardiennage-prime-risque-sans-date",
+    "operation": "prime",
+    "params": {"secteur": "GARDIENNAGE_SECURITE_TRANSPORT_FONDS", "code": "prime_risque_exceptionnel", "date": "2012-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-46-refus-gardiennage-grille-revisee-avenant-7",
+    "operation": "salaire_base",
+    "params": {"secteur": "GARDIENNAGE_SECURITE_TRANSPORT_FONDS", "categorie": "8", "anciennete_annees": 5, "date": "2011-05-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-47-salaire-cafe-ouvriers",
+    "operation": "salaire_base",
+    "params": {"secteur": "TORREFACTION_CAFE", "population": "ouvriers_horaires", "categorie": "3", "anciennete_annees": 5, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-48-prime-transport-cafe",
+    "operation": "prime",
+    "params": {"secteur": "TORREFACTION_CAFE", "code": "prime_transport", "date": "2023-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-49-refus-cafe-borne-exacte",
+    "operation": "salaire_base",
+    "params": {"secteur": "TORREFACTION_CAFE", "categorie": "3", "anciennete_annees": 4, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-50-refus-cafe-avant-2021-12-01",
+    "operation": "salaire_base",
+    "params": {"secteur": "TORREFACTION_CAFE", "categorie": "3", "anciennete_annees": 5, "date": "2021-11-30"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-51-refus-cafe-prime-production",
+    "operation": "prime",
+    "params": {"secteur": "TORREFACTION_CAFE", "code": "prime_production", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-52-refus-cafe-employes-mensuels",
+    "operation": "salaire_base",
+    "params": {"secteur": "TORREFACTION_CAFE", "population": "employes_mensuels", "categorie": "3", "anciennete_annees": 5, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-53-salaire-voyages-degre-13-ouvert",
+    "operation": "salaire_base",
+    "params": {"secteur": "AGENCES_VOYAGES", "categorie": "6", "anciennete_annees": 30, "date": "2023-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-54-prime-presence-par-jour-voyages",
+    "operation": "prime",
+    "params": {"secteur": "AGENCES_VOYAGES", "code": "prime_presence_par_jour", "date": "2023-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-55-refus-voyages-borne-exacte",
+    "operation": "salaire_base",
+    "params": {"secteur": "AGENCES_VOYAGES", "categorie": "2", "anciennete_annees": 3, "date": "2023-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-56-refus-voyages-avant-2022-05-01",
+    "operation": "salaire_base",
+    "params": {"secteur": "AGENCES_VOYAGES", "categorie": "2", "anciennete_annees": 2, "date": "2022-04-30"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-57-refus-voyages-prime-repas-periode",
+    "operation": "prime",
+    "params": {"secteur": "AGENCES_VOYAGES", "code": "prime_repas", "date": "2023-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-58-salaire-hotels-alias-cadre",
+    "operation": "salaire_base",
+    "params": {"secteur": "HOTELS_TOURISTIQUES", "categorie": "cadre_1", "anciennete_annees": 10, "date": "2023-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-59-prime-transport-hotels",
+    "operation": "prime",
+    "params": {"secteur": "HOTELS_TOURISTIQUES", "code": "prime_transport", "date": "2023-06-01", "groupe": "superieur_1_et_cadres", "condition_remplie": true},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-60-refus-hotels-5-etoiles",
+    "operation": "salaire_base",
+    "params": {"secteur": "HOTELS_TOURISTIQUES", "population": "hotels_5_etoiles", "categorie": "services", "anciennete_annees": 2, "date": "2023-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-61-refus-hotels-anciennete-30-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "HOTELS_TOURISTIQUES", "categorie": "services", "anciennete_annees": 30, "date": "2023-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-62-refus-hotels-avant-2022-05-01",
+    "operation": "salaire_base",
+    "params": {"secteur": "HOTELS_TOURISTIQUES", "categorie": "services", "anciennete_annees": 2, "date": "2022-04-30"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-63-salaire-confiserie-art-14-ecart",
+    "operation": "salaire_base",
+    "params": {"secteur": "CONFISERIE_BISCUITERIE_CHOCOLATERIE", "population": "mensuels", "categorie": "4", "anciennete_annees": 31, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-64-salaire-confiserie-horaires",
+    "operation": "salaire_base",
+    "params": {"secteur": "CONFISERIE_BISCUITERIE_CHOCOLATERIE", "population": "horaires", "categorie": "2", "anciennete_annees": 11, "date": "2023-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-65-salaire-confiserie-degre-15-imprime",
+    "operation": "salaire_base",
+    "params": {"secteur": "CONFISERIE_BISCUITERIE_CHOCOLATERIE", "population": "mensuels", "categorie": "2", "anciennete_annees": 27, "date": "2022-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-66-refus-confiserie-population-omise",
+    "operation": "salaire_base",
+    "params": {"secteur": "CONFISERIE_BISCUITERIE_CHOCOLATERIE", "categorie": "2", "anciennete_annees": 11, "date": "2023-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-67-refus-confiserie-art-53-4-a-5-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "CONFISERIE_BISCUITERIE_CHOCOLATERIE", "population": "mensuels", "categorie": "1", "anciennete_annees": 4.5, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-68-refus-confiserie-cellule-illisible",
+    "operation": "salaire_base",
+    "params": {"secteur": "CONFISERIE_BISCUITERIE_CHOCOLATERIE", "population": "mensuels", "categorie": "2", "anciennete_annees": 13, "date": "2022-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-69-refus-confiserie-ecart-negatif",
+    "operation": "salaire_base",
+    "params": {"secteur": "CONFISERIE_BISCUITERIE_CHOCOLATERIE", "population": "mensuels", "categorie": "2", "anciennete_annees": 29, "date": "2022-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-70-prime-presence-confiserie",
+    "operation": "prime",
+    "params": {"secteur": "CONFISERIE_BISCUITERIE_CHOCOLATERIE", "code": "prime_presence", "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-71-salaire-pates-horaires",
+    "operation": "salaire_base",
+    "params": {"secteur": "PATES_ALIMENTAIRES_COUSCOUS", "population": "horaires", "categorie": "III", "sous_categorie": "2", "anciennete_annees": 6, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-72-salaire-pates-art-14-ecart",
+    "operation": "salaire_base",
+    "params": {"secteur": "PATES_ALIMENTAIRES_COUSCOUS", "population": "mensuels", "categorie": "V", "sous_categorie": "III", "anciennete_annees": 28.5, "date": "2023-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-73-refus-pates-sous-categorie-manquante",
+    "operation": "salaire_base",
+    "params": {"secteur": "PATES_ALIMENTAIRES_COUSCOUS", "population": "mensuels", "categorie": "IV", "anciennete_annees": 6, "date": "2023-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-74-refus-pates-palier-art-14",
+    "operation": "salaire_base",
+    "params": {"secteur": "PATES_ALIMENTAIRES_COUSCOUS", "population": "horaires", "categorie": "I", "sous_categorie": "1", "anciennete_annees": 25, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-75-prime-logement-pates",
+    "operation": "prime",
+    "params": {"secteur": "PATES_ALIMENTAIRES_COUSCOUS", "code": "prime_logement", "date": "2023-06-01", "groupe": "categorie_3"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-76-refus-pates-transport-niveau-smig",
+    "operation": "prime",
+    "params": {"secteur": "PATES_ALIMENTAIRES_COUSCOUS", "code": "prime_transport_niveau_salaire_minimum", "date": "2023-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-77-salaire-cosmetiques-degre-12-ouvert",
+    "operation": "salaire_base",
+    "params": {"secteur": "COSMETIQUES_PARFUMS", "population": "administratifs", "categorie": "9", "anciennete_annees": 30, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-78-salaire-cosmetiques-production-categorie-1",
+    "operation": "salaire_base",
+    "params": {"secteur": "COSMETIQUES_PARFUMS", "population": "production_categorie_1", "categorie": "1", "anciennete_annees": 0.5, "date": "2023-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-79-refus-cosmetiques-categorie-1-apres-un-an",
+    "operation": "salaire_base",
+    "params": {"secteur": "COSMETIQUES_PARFUMS", "population": "production_categorie_1", "categorie": "1", "anciennete_annees": 2, "date": "2023-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-80-refus-cosmetiques-cellule-illisible",
+    "operation": "salaire_base",
+    "params": {"secteur": "COSMETIQUES_PARFUMS", "population": "administratifs", "categorie": "6", "anciennete_annees": 15, "date": "2022-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-81-refus-cosmetiques-transport-cadres",
+    "operation": "prime",
+    "params": {"secteur": "COSMETIQUES_PARFUMS", "code": "prime_transport_cadres", "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-82-prime-presence-cosmetiques",
+    "operation": "prime",
+    "params": {"secteur": "COSMETIQUES_PARFUMS", "code": "prime_presence", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-83-refus-cosmetiques-avant-2021-12-01",
+    "operation": "salaire_base",
+    "params": {"secteur": "COSMETIQUES_PARFUMS", "population": "production", "categorie": "3", "anciennete_annees": 6, "date": "2021-11-30"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-84-salaire-savonnerie-horaires",
+    "operation": "salaire_base",
+    "params": {"secteur": "SAVONNERIE_RAFFINAGE_GRIGNONS", "population": "horaires", "categorie": "V_bis", "anciennete_annees": 4, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-85-salaire-savonnerie-mensuels",
+    "operation": "salaire_base",
+    "params": {"secteur": "SAVONNERIE_RAFFINAGE_GRIGNONS", "population": "mensuels", "categorie": "XII", "anciennete_annees": 20, "date": "2023-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-86-prime-transport-savonnerie-cadres",
+    "operation": "prime",
+    "params": {"secteur": "SAVONNERIE_RAFFINAGE_GRIGNONS", "code": "prime_transport", "date": "2024-06-01", "groupe": "cadres"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-87-refus-savonnerie-borne-exacte",
+    "operation": "salaire_base",
+    "params": {"secteur": "SAVONNERIE_RAFFINAGE_GRIGNONS", "population": "horaires", "categorie": "I", "anciennete_annees": 3, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-88-refus-savonnerie-21-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "SAVONNERIE_RAFFINAGE_GRIGNONS", "population": "mensuels", "categorie": "VI", "anciennete_annees": 21, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-89-refus-savonnerie-prime-panier",
+    "operation": "prime",
+    "params": {"secteur": "SAVONNERIE_RAFFINAGE_GRIGNONS", "code": "prime_panier", "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-90-refus-savonnerie-population-omise",
+    "operation": "salaire_base",
+    "params": {"secteur": "SAVONNERIE_RAFFINAGE_GRIGNONS", "categorie": "VI", "anciennete_annees": 5, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-91-salaire-petrole-colonne-entree",
+    "operation": "salaire_base",
+    "params": {"secteur": "COMMERCE_DISTRIBUTION_PETROLE", "categorie": "5", "sous_categorie": "4", "anciennete_annees": 0.5, "date": "2022-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-92-salaire-petrole-dernier-degre",
+    "operation": "salaire_base",
+    "params": {"secteur": "COMMERCE_DISTRIBUTION_PETROLE", "categorie": "1", "sous_categorie": "2", "anciennete_annees": 31, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-93-prime-scolaire-petrole-superieur",
+    "operation": "prime",
+    "params": {"secteur": "COMMERCE_DISTRIBUTION_PETROLE", "code": "prime_scolaire_superieur", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-94-refus-petrole-32-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "COMMERCE_DISTRIBUTION_PETROLE", "categorie": "1", "sous_categorie": "1", "anciennete_annees": 33, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-95-refus-petrole-prime-responsabilite",
+    "operation": "prime",
+    "params": {"secteur": "COMMERCE_DISTRIBUTION_PETROLE", "code": "prime_responsabilite", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-96-refus-petrole-sous-categorie-manquante",
+    "operation": "salaire_base",
+    "params": {"secteur": "COMMERCE_DISTRIBUTION_PETROLE", "categorie": "3", "anciennete_annees": 5, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-97-refus-petrole-avant-2021-12-01",
+    "operation": "salaire_base",
+    "params": {"secteur": "COMMERCE_DISTRIBUTION_PETROLE", "categorie": "3", "sous_categorie": "1", "anciennete_annees": 5, "date": "2021-11-30"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-98-salaire-plasturgie-employes",
+    "operation": "salaire_base",
+    "params": {"secteur": "PLASTURGIE", "population": "employes_maitrise", "categorie": "8", "anciennete_annees": 31, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-99-salaire-plasturgie-ouvriers",
+    "operation": "salaire_base",
+    "params": {"secteur": "PLASTURGIE", "population": "ouvriers_horaires", "categorie": "1", "anciennete_annees": 1, "date": "2023-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-100-prime-plasturgie-complement-presence",
+    "operation": "prime",
+    "params": {"secteur": "PLASTURGIE", "code": "prime_presence_complement_sans_panier", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-101-refus-plasturgie-32-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "PLASTURGIE", "population": "ouvriers_horaires", "categorie": "3", "anciennete_annees": 32.5, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-102-refus-plasturgie-population-omise",
+    "operation": "salaire_base",
+    "params": {"secteur": "PLASTURGIE", "categorie": "3", "anciennete_annees": 5, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-103-refus-plasturgie-prime-production",
+    "operation": "prime",
+    "params": {"secteur": "PLASTURGIE", "code": "prime_production", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-104-salaire-minoteries-art-14-ecart",
+    "operation": "salaire_base",
+    "params": {"secteur": "MINOTERIES", "population": "horaires", "categorie": "V", "anciennete_annees": 30, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-105-salaire-minoteries-mensuels-degre-0",
+    "operation": "salaire_base",
+    "params": {"secteur": "MINOTERIES", "population": "mensuels", "categorie": "11", "anciennete_annees": 0.5, "date": "2022-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-106-refus-minoteries-promotion-non-calculee",
+    "operation": "salaire_base",
+    "params": {"secteur": "MINOTERIES", "population": "horaires", "categorie": "I", "anciennete_annees": 28, "date": "2023-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-107-refus-minoteries-palier-27",
+    "operation": "salaire_base",
+    "params": {"secteur": "MINOTERIES", "population": "mensuels", "categorie": "11", "anciennete_annees": 27, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-108-prime-panier-minoteries",
+    "operation": "prime",
+    "params": {"secteur": "MINOTERIES", "code": "prime_panier", "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-109-refus-minoteries-prime-caisse",
+    "operation": "prime",
+    "params": {"secteur": "MINOTERIES", "code": "prime_caisse", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-110-salaire-teintureries-dernier-degre-ouvert",
+    "operation": "salaire_base",
+    "params": {"secteur": "TEINTURERIES_PRESSINGS", "population": "execution", "categorie": "6", "anciennete_annees": 40, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-111-salaire-teintureries-administratifs",
+    "operation": "salaire_base",
+    "params": {"secteur": "TEINTURERIES_PRESSINGS", "population": "administratifs_techniciens", "categorie": "10", "anciennete_annees": 2.5, "date": "2023-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-112-prime-etudes-teintureries-jardin",
+    "operation": "prime",
+    "params": {"secteur": "TEINTURERIES_PRESSINGS", "code": "prime_etudes_jardin_enfants", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-113-refus-teintureries-borne-exacte",
+    "operation": "salaire_base",
+    "params": {"secteur": "TEINTURERIES_PRESSINGS", "population": "execution", "categorie": "2", "anciennete_annees": 23, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-114-refus-teintureries-avant-2021-12-01",
+    "operation": "salaire_base",
+    "params": {"secteur": "TEINTURERIES_PRESSINGS", "population": "execution", "categorie": "2", "anciennete_annees": 5.5, "date": "2021-11-30"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-115-refus-teintureries-prime-lait-salete",
+    "operation": "prime",
+    "params": {"secteur": "TEINTURERIES_PRESSINGS", "code": "prime_lait_salete", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-116-salaire-boissons-horaires",
+    "operation": "salaire_base",
+    "params": {"secteur": "BOISSONS_GAZEUSES", "population": "horaires", "categorie": "6", "anciennete_annees": 28, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-117-salaire-boissons-mensuels",
+    "operation": "salaire_base",
+    "params": {"secteur": "BOISSONS_GAZEUSES", "population": "mensuels", "categorie": "9", "anciennete_annees": 1.5, "date": "2022-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-118-refus-boissons-cellule-illisible",
+    "operation": "salaire_base",
+    "params": {"secteur": "BOISSONS_GAZEUSES", "population": "horaires", "categorie": "5", "anciennete_annees": 13, "date": "2022-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-119-refus-boissons-30-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "BOISSONS_GAZEUSES", "population": "mensuels", "categorie": "1", "anciennete_annees": 30.5, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-120-refus-boissons-prime-panier-periode",
+    "operation": "prime",
+    "params": {"secteur": "BOISSONS_GAZEUSES", "code": "prime_panier", "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-121-prime-froid-boissons",
+    "operation": "prime",
+    "params": {"secteur": "BOISSONS_GAZEUSES", "code": "prime_froid", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-122-refus-boissons-population-omise",
+    "operation": "salaire_base",
+    "params": {"secteur": "BOISSONS_GAZEUSES", "categorie": "2", "anciennete_annees": 5, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-123-salaire-mecanique-execution",
+    "operation": "salaire_base",
+    "params": {"secteur": "MECANIQUE_STATIONS_SERVICE", "categorie": "1", "anciennete_annees": 1, "date": "2021-12-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-124-salaire-mecanique-cadres",
+    "operation": "salaire_base",
+    "params": {"secteur": "MECANIQUE_STATIONS_SERVICE", "population": "tous_agents", "categorie": "16", "anciennete_annees": 29, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-125-prime-transport-mecanique-cadres",
+    "operation": "prime",
+    "params": {"secteur": "MECANIQUE_STATIONS_SERVICE", "code": "prime_transport", "date": "2024-06-01", "groupe": "cadres"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-126-prime-fonction-mecanique-sous-directeur",
+    "operation": "prime",
+    "params": {"secteur": "MECANIQUE_STATIONS_SERVICE", "code": "prime_fonction_sous_directeur", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-127-refus-mecanique-30-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "MECANIQUE_STATIONS_SERVICE", "categorie": "16", "anciennete_annees": 30, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-128-refus-mecanique-borne-exacte",
+    "operation": "salaire_base",
+    "params": {"secteur": "MECANIQUE_STATIONS_SERVICE", "categorie": "5", "anciennete_annees": 2, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-129-refus-mecanique-avant-2021-12-01",
+    "operation": "salaire_base",
+    "params": {"secteur": "MECANIQUE_STATIONS_SERVICE", "categorie": "1", "anciennete_annees": 1, "date": "2021-11-30"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-130-salaire-alcool-mensuels",
+    "operation": "salaire_base",
+    "params": {"secteur": "BOISSONS_ALCOOLISEES", "population": "mensuels", "categorie": "X", "anciennete_annees": 33, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-131-salaire-alcool-horaires",
+    "operation": "salaire_base",
+    "params": {"secteur": "BOISSONS_ALCOOLISEES", "population": "horaires", "categorie": "aide_ouvrier", "anciennete_annees": 6, "date": "2023-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-132-prime-logement-alcool-gestion-moyenne",
+    "operation": "prime",
+    "params": {"secteur": "BOISSONS_ALCOOLISEES", "code": "prime_logement", "date": "2023-06-01", "groupe": "gestion_moyenne"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-133-refus-alcool-34-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "BOISSONS_ALCOOLISEES", "population": "mensuels", "categorie": "X", "anciennete_annees": 34, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-134-refus-alcool-prime-panier",
+    "operation": "prime",
+    "params": {"secteur": "BOISSONS_ALCOOLISEES", "code": "prime_panier", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-135-refus-alcool-transport-niveau-smig",
+    "operation": "prime",
+    "params": {"secteur": "BOISSONS_ALCOOLISEES", "code": "prime_transport_niveau_salaire_minimum", "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-136-refus-alcool-population-omise",
+    "operation": "salaire_base",
+    "params": {"secteur": "BOISSONS_ALCOOLISEES", "categorie": "I", "anciennete_annees": 5.5, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-137-salaire-bois-mensuels-degre-13",
+    "operation": "salaire_base",
+    "params": {"secteur": "BOIS_AMEUBLEMENT_LIEGE", "population": "mensuels", "categorie": "14", "anciennete_annees": 26.5, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-138-salaire-bois-horaires",
+    "operation": "salaire_base",
+    "params": {"secteur": "BOIS_AMEUBLEMENT_LIEGE", "population": "horaires", "categorie": "7", "anciennete_annees": 8, "date": "2023-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-139-prime-presence-bois",
+    "operation": "prime",
+    "params": {"secteur": "BOIS_AMEUBLEMENT_LIEGE", "code": "prime_presence", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-140-refus-bois-palier-27",
+    "operation": "salaire_base",
+    "params": {"secteur": "BOIS_AMEUBLEMENT_LIEGE", "population": "mensuels", "categorie": "1", "anciennete_annees": 27, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-141-refus-bois-au-dela-27-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "BOIS_AMEUBLEMENT_LIEGE", "population": "horaires", "categorie": "1", "anciennete_annees": 30, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-142-refus-bois-aide-deces",
+    "operation": "prime",
+    "params": {"secteur": "BOIS_AMEUBLEMENT_LIEGE", "code": "aide_deces", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-143-refus-bois-avant-2021-12-01",
+    "operation": "salaire_base",
+    "params": {"secteur": "BOIS_AMEUBLEMENT_LIEGE", "population": "mensuels", "categorie": "1", "anciennete_annees": 0.5, "date": "2021-11-30"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-144-salaire-dechets-2020",
+    "operation": "salaire_base",
+    "params": {"secteur": "GESTION_DECHETS", "categorie": "1", "anciennete_annees": 1, "date": "2020-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-145-salaire-dechets-2024",
+    "operation": "salaire_base",
+    "params": {"secteur": "GESTION_DECHETS", "population": "tous_agents", "categorie": "19", "anciennete_annees": 25, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-146-salaire-dechets-ligne-8-degre-3",
+    "operation": "salaire_base",
+    "params": {"secteur": "GESTION_DECHETS", "categorie": "8", "anciennete_annees": 5, "date": "2022-01-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-147-prime-transport-dechets-2020",
+    "operation": "prime",
+    "params": {"secteur": "GESTION_DECHETS", "code": "prime_transport", "date": "2021-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-148-refus-dechets-cellule-illisible",
+    "operation": "salaire_base",
+    "params": {"secteur": "GESTION_DECHETS", "categorie": "11", "anciennete_annees": 19, "date": "2020-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-149-refus-dechets-palier-26",
+    "operation": "salaire_base",
+    "params": {"secteur": "GESTION_DECHETS", "categorie": "19", "anciennete_annees": 26, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-150-refus-dechets-prime-lait",
+    "operation": "prime",
+    "params": {"secteur": "GESTION_DECHETS", "code": "prime_lait", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-151-refus-dechets-avant-2020-05-01",
+    "operation": "salaire_base",
+    "params": {"secteur": "GESTION_DECHETS", "categorie": "1", "anciennete_annees": 1, "date": "2020-04-30"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-152-salaire-habillement-horaires",
+    "operation": "salaire_base",
+    "params": {"secteur": "HABILLEMENT", "population": "horaires", "categorie": "I", "anciennete_annees": 0.5, "date": "2021-09-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-153-salaire-habillement-mensuels-1b",
+    "operation": "salaire_base",
+    "params": {"secteur": "HABILLEMENT", "population": "mensuels", "categorie": "1", "sous_categorie": "b", "anciennete_annees": 16, "date": "2022-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-154-prime-transport-habillement-cadres",
+    "operation": "prime",
+    "params": {"secteur": "HABILLEMENT", "code": "prime_transport", "date": "2024-06-01", "groupe": "cadres"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-155-refus-habillement-33-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "HABILLEMENT", "population": "horaires", "categorie": "VI", "anciennete_annees": 33, "date": "2022-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-156-refus-habillement-prime-assiduite",
+    "operation": "prime",
+    "params": {"secteur": "HABILLEMENT", "code": "prime_assiduite", "date": "2022-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-157-refus-habillement-avant-2021-09-01",
+    "operation": "salaire_base",
+    "params": {"secteur": "HABILLEMENT", "population": "mensuels", "categorie": "2", "anciennete_annees": 0.5, "date": "2021-08-31"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-158-salaire-commerce-ligne-horaire",
+    "operation": "salaire_base",
+    "params": {"secteur": "COMMERCE_GROS_DETAIL", "population": "agents", "categorie": "ouvrier_horaire_ligne_imprimee", "anciennete_annees": 1, "date": "2021-12-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-159-salaire-commerce-chefs",
+    "operation": "salaire_base",
+    "params": {"secteur": "COMMERCE_GROS_DETAIL", "population": "chefs_rayon_gerants", "categorie": "17", "sous_categorie": "e", "anciennete_annees": 1, "date": "2023-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-160-salaire-commerce-categorie-21-ecart",
+    "operation": "salaire_base",
+    "params": {"secteur": "COMMERCE_GROS_DETAIL", "population": "agents", "categorie": "21", "anciennete_annees": 27, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-161-prime-caisse-commerce-plus-10-ans",
+    "operation": "prime",
+    "params": {"secteur": "COMMERCE_GROS_DETAIL", "code": "prime_caisse_plus_10_ans", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-162-refus-commerce-promotion-non-calculee",
+    "operation": "salaire_base",
+    "params": {"secteur": "COMMERCE_GROS_DETAIL", "population": "agents", "categorie": "20", "anciennete_annees": 27, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-163-refus-commerce-palier-26",
+    "operation": "salaire_base",
+    "params": {"secteur": "COMMERCE_GROS_DETAIL", "population": "agents", "categorie": "21", "anciennete_annees": 26, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-164-refus-commerce-population-omise",
+    "operation": "salaire_base",
+    "params": {"secteur": "COMMERCE_GROS_DETAIL", "categorie": "16", "anciennete_annees": 1, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-165-refus-commerce-prime-fin-annee",
+    "operation": "prime",
+    "params": {"secteur": "COMMERCE_GROS_DETAIL", "code": "prime_fin_annee", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-166-salaire-imprimerie-administratif-rang-5",
+    "operation": "salaire_base",
+    "params": {"secteur": "IMPRIMERIE_EDITION_CARTONNAGE", "population": "administratifs_mensuels", "categorie": "5", "anciennete_annees": 3, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-167-salaire-imprimerie-horaires-ii-2",
+    "operation": "salaire_base",
+    "params": {"secteur": "IMPRIMERIE_EDITION_CARTONNAGE", "population": "horaires", "categorie": "II", "sous_categorie": "2", "anciennete_annees": 3, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-168-salaire-imprimerie-techniciens-iv-3",
+    "operation": "salaire_base",
+    "params": {"secteur": "IMPRIMERIE_EDITION_CARTONNAGE", "population": "techniciens_mensuels", "categorie": "IV", "sous_categorie": "3", "anciennete_annees": 30, "date": "2023-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-169-prime-transport-imprimerie",
+    "operation": "prime",
+    "params": {"secteur": "IMPRIMERIE_EDITION_CARTONNAGE", "code": "prime_transport", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-170-refus-imprimerie-31-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "IMPRIMERIE_EDITION_CARTONNAGE", "population": "administratifs_mensuels", "categorie": "1", "anciennete_annees": 31, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-171-refus-imprimerie-borne-exacte",
+    "operation": "salaire_base",
+    "params": {"secteur": "IMPRIMERIE_EDITION_CARTONNAGE", "population": "horaires", "categorie": "I", "sous_categorie": "1", "anciennete_annees": 28, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-172-refus-imprimerie-avant-2021-12-01",
+    "operation": "salaire_base",
+    "params": {"secteur": "IMPRIMERIE_EDITION_CARTONNAGE", "population": "administratifs_mensuels", "categorie": "1", "anciennete_annees": 1, "date": "2021-11-30"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-173-refus-imprimerie-prime-fin-annee",
+    "operation": "prime",
+    "params": {"secteur": "IMPRIMERIE_EDITION_CARTONNAGE", "code": "prime_production_fin_annee", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-174-refus-verre-salaire-horaires",
+    "operation": "salaire_base",
+    "params": {"secteur": "VERRE_MIROIRS", "population": "horaires", "categorie": "3", "anciennete_annees": 0, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-175-refus-verre-salaire-mensuels",
+    "operation": "salaire_base",
+    "params": {"secteur": "VERRE_MIROIRS", "population": "mensuels", "categorie": "1", "sous_categorie": "b", "anciennete_annees": 12, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-176-prime-transport-verre",
+    "operation": "prime",
+    "params": {"secteur": "VERRE_MIROIRS", "code": "prime_transport", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-177-prime-transport-verre-complement",
+    "operation": "prime",
+    "params": {"secteur": "VERRE_MIROIRS", "code": "prime_transport", "date": "2023-06-01", "variante": "complement_si_prime_superieure"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-178-prime-aid-adha-verre",
+    "operation": "prime",
+    "params": {"secteur": "VERRE_MIROIRS", "code": "prime_aid_adha", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-179-prime-risque-verre",
+    "operation": "prime",
+    "params": {"secteur": "VERRE_MIROIRS", "code": "prime_risque", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-180-refus-verre-prime-globale",
+    "operation": "prime",
+    "params": {"secteur": "VERRE_MIROIRS", "code": "prime_globale_temporaire", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-181-salaire-agricole-categorie-1",
+    "operation": "salaire_base",
+    "params": {"secteur": "CONCESSIONNAIRES_MATERIEL_AGRICOLE", "categorie": "1", "anciennete_annees": 0.5, "date": "2021-12-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-182-salaire-agricole-cadre-16",
+    "operation": "salaire_base",
+    "params": {"secteur": "CONCESSIONNAIRES_MATERIEL_AGRICOLE", "population": "tous_agents", "categorie": "16", "anciennete_annees": 38, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-183-salaire-agricole-categorie-12",
+    "operation": "salaire_base",
+    "params": {"secteur": "CONCESSIONNAIRES_MATERIEL_AGRICOLE", "categorie": "12", "anciennete_annees": 15.5, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-184-refus-agricole-cellule-illisible",
+    "operation": "salaire_base",
+    "params": {"secteur": "CONCESSIONNAIRES_MATERIEL_AGRICOLE", "categorie": "12", "anciennete_annees": 12, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-185-prime-demi-journee-agricole",
+    "operation": "prime",
+    "params": {"secteur": "CONCESSIONNAIRES_MATERIEL_AGRICOLE", "code": "prime_demi_journee", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-186-prime-fonction-agricole-directeur",
+    "operation": "prime",
+    "params": {"secteur": "CONCESSIONNAIRES_MATERIEL_AGRICOLE", "code": "prime_fonction_directeur", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-187-refus-agricole-prime-transport",
+    "operation": "prime",
+    "params": {"secteur": "CONCESSIONNAIRES_MATERIEL_AGRICOLE", "code": "prime_transport", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-188-refus-agricole-40-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "CONCESSIONNAIRES_MATERIEL_AGRICOLE", "categorie": "1", "anciennete_annees": 40, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-189-salaire-boulangerie-administratif",
+    "operation": "salaire_base",
+    "params": {"secteur": "BOULANGERIES", "population": "administratifs", "categorie": "8", "anciennete_annees": 23, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-190-salaire-boulangerie-chef-de-four-horaire",
+    "operation": "salaire_base",
+    "params": {"secteur": "BOULANGERIES", "population": "traditionnelles_horaires", "categorie": "chef_de_four", "anciennete_annees": 0.5, "date": "2022-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-191-salaire-boulangerie-industrielle-mensuel",
+    "operation": "salaire_base",
+    "params": {"secteur": "BOULANGERIES", "population": "industrielles_mensuels", "categorie": "5", "anciennete_annees": 11, "date": "2023-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-192-refus-boulangerie-cellule-illisible",
+    "operation": "salaire_base",
+    "params": {"secteur": "BOULANGERIES", "population": "traditionnelles_horaires", "categorie": "petrisseur", "anciennete_annees": 1.5, "date": "2023-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-193-prime-panier-boulangerie",
+    "operation": "prime",
+    "params": {"secteur": "BOULANGERIES", "code": "prime_panier", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-194-refus-boulangerie-24-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "BOULANGERIES", "population": "administratifs", "categorie": "1", "anciennete_annees": 24, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-195-refus-boulangerie-population-omise",
+    "operation": "salaire_base",
+    "params": {"secteur": "BOULANGERIES", "categorie": "1", "anciennete_annees": 1.5, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-196-salaire-textile-horaires-titularisation",
+    "operation": "salaire_base",
+    "params": {"secteur": "TEXTILE", "population": "horaires", "categorie": "I", "anciennete_annees": 0.5, "date": "2021-09-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-197-salaire-textile-mensuels-1b",
+    "operation": "salaire_base",
+    "params": {"secteur": "TEXTILE", "population": "mensuels", "categorie": "1", "sous_categorie": "b", "anciennete_annees": 20.5, "date": "2022-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-198-salaire-textile-horaires-iv-2",
+    "operation": "salaire_base",
+    "params": {"secteur": "TEXTILE", "population": "horaires", "categorie": "IV", "sous_categorie": "2", "anciennete_annees": 34, "date": "2022-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-199-refus-textile-colonne-stage",
+    "operation": "salaire_base",
+    "params": {"secteur": "TEXTILE", "population": "mensuels", "categorie": "5", "anciennete_annees": 0.5, "date": "2022-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-200-refus-textile-35-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "TEXTILE", "population": "horaires", "categorie": "I", "anciennete_annees": 35, "date": "2022-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-201-prime-transport-textile-cadres",
+    "operation": "prime",
+    "params": {"secteur": "TEXTILE", "code": "prime_transport", "date": "2022-06-01", "groupe": "cadres"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-202-refus-textile-prime-assiduite",
+    "operation": "prime",
+    "params": {"secteur": "TEXTILE", "code": "prime_assiduite", "date": "2022-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-203-salaire-fonderie-mensuels-1a",
+    "operation": "salaire_base",
+    "params": {"secteur": "FONDERIE_METALLURGIE_MECANIQUE", "population": "mensuels", "categorie": "1", "sous_categorie": "a", "anciennete_annees": 1, "date": "2021-12-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-204-salaire-fonderie-horaires-dernier-degre",
+    "operation": "salaire_base",
+    "params": {"secteur": "FONDERIE_METALLURGIE_MECANIQUE", "population": "horaires", "categorie": "7", "anciennete_annees": 33, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-205-salaire-fonderie-mensuels-18",
+    "operation": "salaire_base",
+    "params": {"secteur": "FONDERIE_METALLURGIE_MECANIQUE", "population": "mensuels", "categorie": "18", "anciennete_annees": 30, "date": "2023-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-206-refus-fonderie-cellule-illisible",
+    "operation": "salaire_base",
+    "params": {"secteur": "FONDERIE_METALLURGIE_MECANIQUE", "population": "mensuels", "categorie": "3", "anciennete_annees": 21, "date": "2021-12-15"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-207-prime-transport-fonderie-2021",
+    "operation": "prime",
+    "params": {"secteur": "FONDERIE_METALLURGIE_MECANIQUE", "code": "prime_transport", "date": "2022-06-01", "groupe": "execution_maitrise"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-208-prime-chaleur-complement-fonderie",
+    "operation": "prime",
+    "params": {"secteur": "FONDERIE_METALLURGIE_MECANIQUE", "code": "prime_chaleur_complement", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-209-refus-fonderie-prime-panier",
+    "operation": "prime",
+    "params": {"secteur": "FONDERIE_METALLURGIE_MECANIQUE", "code": "prime_panier", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-210-refus-fonderie-borne-exacte",
+    "operation": "salaire_base",
+    "params": {"secteur": "FONDERIE_METALLURGIE_MECANIQUE", "population": "horaires", "categorie": "1", "anciennete_annees": 14, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-211-refus-fonderie-35-ans-et-plus",
+    "operation": "salaire_base",
+    "params": {"secteur": "FONDERIE_METALLURGIE_MECANIQUE", "population": "horaires", "categorie": "7", "anciennete_annees": 40, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-212-salaire-entretien-javel-horaires",
+    "operation": "salaire_base",
+    "params": {"secteur": "PRODUITS_ENTRETIEN_INSECTICIDES", "population": "javel_horaires", "categorie": "3", "anciennete_annees": 5, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-213-salaire-entretien-detergents-mensuels-10",
+    "operation": "salaire_base",
+    "params": {"secteur": "PRODUITS_ENTRETIEN_INSECTICIDES", "population": "detergents_mensuels", "categorie": "10", "anciennete_annees": 18, "date": "2022-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-214-salaire-entretien-javel-mensuels-1",
+    "operation": "salaire_base",
+    "params": {"secteur": "PRODUITS_ENTRETIEN_INSECTICIDES", "population": "javel_mensuels", "categorie": "1", "anciennete_annees": 0.5, "date": "2023-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-215-prime-transport-entretien",
+    "operation": "prime",
+    "params": {"secteur": "PRODUITS_ENTRETIEN_INSECTICIDES", "code": "prime_transport", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-216-prime-logement-entretien",
+    "operation": "prime",
+    "params": {"secteur": "PRODUITS_ENTRETIEN_INSECTICIDES", "code": "prime_logement", "date": "2023-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-217-refus-entretien-palier-22-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "PRODUITS_ENTRETIEN_INSECTICIDES", "population": "detergents_horaires", "categorie": "6", "anciennete_annees": 22, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-218-refus-entretien-prime-lait",
+    "operation": "prime",
+    "params": {"secteur": "PRODUITS_ENTRETIEN_INSECTICIDES", "code": "lait_nature", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-219-salaire-automobiles-mensuels-16-dernier-degre",
+    "operation": "salaire_base",
+    "params": {"secteur": "CONSTRUCTEURS_CONCESSIONNAIRES_AUTOMOBILES", "population": "mensuels", "categorie": "16", "anciennete_annees": 28, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-220-salaire-automobiles-horaires-5",
+    "operation": "salaire_base",
+    "params": {"secteur": "CONSTRUCTEURS_CONCESSIONNAIRES_AUTOMOBILES", "population": "horaires", "categorie": "5", "anciennete_annees": 4, "date": "2023-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-221-refus-automobiles-cellule-illisible-7",
+    "operation": "salaire_base",
+    "params": {"secteur": "CONSTRUCTEURS_CONCESSIONNAIRES_AUTOMOBILES", "population": "mensuels", "categorie": "7", "anciennete_annees": 0.5, "date": "2023-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-222-refus-automobiles-cellule-illisible-12",
+    "operation": "salaire_base",
+    "params": {"secteur": "CONSTRUCTEURS_CONCESSIONNAIRES_AUTOMOBILES", "population": "mensuels", "categorie": "12", "anciennete_annees": 18, "date": "2023-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-223-prime-transport-automobiles-cadres",
+    "operation": "prime",
+    "params": {"secteur": "CONSTRUCTEURS_CONCESSIONNAIRES_AUTOMOBILES", "code": "prime_transport", "date": "2024-06-01", "groupe": "cadres"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-224-prime-demi-journee-automobiles",
+    "operation": "prime",
+    "params": {"secteur": "CONSTRUCTEURS_CONCESSIONNAIRES_AUTOMOBILES", "code": "prime_demi_journee", "date": "2022-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-225-refus-automobiles-aid-adha",
+    "operation": "prime",
+    "params": {"secteur": "CONSTRUCTEURS_CONCESSIONNAIRES_AUTOMOBILES", "code": "aide_aid_adha", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-226-refus-automobiles-palier-29-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "CONSTRUCTEURS_CONCESSIONNAIRES_AUTOMOBILES", "population": "horaires", "categorie": "1", "anciennete_annees": 29, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-227-salaire-materiaux-horaires-1-premier-degre",
+    "operation": "salaire_base",
+    "params": {"secteur": "MATERIAUX_CONSTRUCTION", "population": "horaires", "categorie": "1", "anciennete_annees": 0.5, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-228-salaire-materiaux-mensuels-16-dernier-degre",
+    "operation": "salaire_base",
+    "params": {"secteur": "MATERIAUX_CONSTRUCTION", "population": "mensuels", "categorie": "16", "anciennete_annees": 38, "date": "2023-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-229-refus-materiaux-periode-contredite",
+    "operation": "salaire_base",
+    "params": {"secteur": "MATERIAUX_CONSTRUCTION", "population": "mensuels", "categorie": "3", "anciennete_annees": 4, "date": "2022-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-230-salaire-materiaux-apres-la-periode",
+    "operation": "salaire_base",
+    "params": {"secteur": "MATERIAUX_CONSTRUCTION", "population": "horaires", "categorie": "6", "anciennete_annees": 10, "date": "2022-12-15"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-231-refus-materiaux-39-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "MATERIAUX_CONSTRUCTION", "population": "horaires", "categorie": "11", "anciennete_annees": 39, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-232-prime-transport-materiaux-execution",
+    "operation": "prime",
+    "params": {"secteur": "MATERIAUX_CONSTRUCTION", "code": "prime_transport", "date": "2024-06-01", "groupe": "execution_cat1", "transport_assure": false},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-233-prime-transport-materiaux-transport-assure",
+    "operation": "prime",
+    "params": {"secteur": "MATERIAUX_CONSTRUCTION", "code": "prime_transport", "date": "2023-06-01", "groupe": "autres", "transport_assure": true},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-234-prime-presence-materiaux",
+    "operation": "prime",
+    "params": {"secteur": "MATERIAUX_CONSTRUCTION", "code": "prime_presence", "date": "2022-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-235-refus-peintures-salaire-execution",
+    "operation": "salaire_base",
+    "params": {"secteur": "PEINTURES", "population": "execution_horaires", "categorie": "ouvrier", "anciennete_annees": 3, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-236-refus-peintures-salaire-administratifs",
+    "operation": "salaire_base",
+    "params": {"secteur": "PEINTURES", "population": "administratifs_techniciens", "categorie": "23", "anciennete_annees": 0, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-237-prime-transport-peintures-complement",
+    "operation": "prime",
+    "params": {"secteur": "PEINTURES", "code": "prime_transport", "date": "2024-06-01", "groupe": "cadres", "variante": "complement_si_prime_superieure"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-238-prime-poussiere-savon-peintures",
+    "operation": "prime",
+    "params": {"secteur": "PEINTURES", "code": "prime_poussiere_savon", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-239-prime-panier-peintures",
+    "operation": "prime",
+    "params": {"secteur": "PEINTURES", "code": "prime_panier", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-240-prime-nuitee-peintures",
+    "operation": "prime",
+    "params": {"secteur": "PEINTURES", "code": "prime_deplacement_nuitee", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-241-refus-peintures-secours-deces",
+    "operation": "prime",
+    "params": {"secteur": "PEINTURES", "code": "secours_deces", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-242-refus-chaussure-salaire-horaires",
+    "operation": "salaire_base",
+    "params": {"secteur": "CHAUSSURE", "population": "horaires", "categorie": "III", "anciennete_annees": 10, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-243-refus-chaussure-salaire-mensuels",
+    "operation": "salaire_base",
+    "params": {"secteur": "CHAUSSURE", "population": "mensuels", "categorie": "1", "sous_categorie": "a", "anciennete_annees": 2, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-244-prime-transport-chaussure",
+    "operation": "prime",
+    "params": {"secteur": "CHAUSSURE", "code": "prime_transport", "date": "2024-06-01", "groupe": "execution_gestion"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-245-prime-regroupee-chaussure",
+    "operation": "prime",
+    "params": {"secteur": "CHAUSSURE", "code": "prime_regroupee", "date": "2023-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-246-refus-chaussure-prime-panier",
+    "operation": "prime",
+    "params": {"secteur": "CHAUSSURE", "code": "prime_panier", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-247-refus-chaussure-population-omise",
+    "operation": "salaire_base",
+    "params": {"secteur": "CHAUSSURE", "categorie": "2", "anciennete_annees": 3, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-248-salaire-cuirs-mensuels-14-dernier-degre",
+    "operation": "salaire_base",
+    "params": {"secteur": "CUIRS_TANNERIE", "population": "mensuels", "categorie": "14", "anciennete_annees": 28.5, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-249-salaire-cuirs-horaires-v-degre-1",
+    "operation": "salaire_base",
+    "params": {"secteur": "CUIRS_TANNERIE", "population": "horaires", "categorie": "V", "anciennete_annees": 0.5, "date": "2023-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-250-salaire-cuirs-anomalie-imprimee",
+    "operation": "salaire_base",
+    "params": {"secteur": "CUIRS_TANNERIE", "population": "mensuels", "categorie": "7", "anciennete_annees": 9.5, "date": "2022-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-251-refus-cuirs-29-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "CUIRS_TANNERIE", "population": "mensuels", "categorie": "1", "anciennete_annees": 29, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-252-prime-transport-cuirs",
+    "operation": "prime",
+    "params": {"secteur": "CUIRS_TANNERIE", "code": "prime_transport", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-253-prime-presence-cuirs",
+    "operation": "prime",
+    "params": {"secteur": "CUIRS_TANNERIE", "code": "prime_presence", "date": "2023-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-254-refus-cuirs-prime-salissure",
+    "operation": "prime",
+    "params": {"secteur": "CUIRS_TANNERIE", "code": "prime_salissure", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-255-refus-cuirs-borne-exacte",
+    "operation": "salaire_base",
+    "params": {"secteur": "CUIRS_TANNERIE", "population": "horaires", "categorie": "I", "anciennete_annees": 5, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-256-salaire-clercs-clerc-degre-4",
+    "operation": "salaire_base",
+    "params": {"secteur": "CLERCS_AVOCATS", "categorie": "2", "anciennete_annees": 5, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-257-salaire-clercs-anomalie-degre-2",
+    "operation": "salaire_base",
+    "params": {"secteur": "CLERCS_AVOCATS", "categorie": "1", "anciennete_annees": 1.5, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-258-salaire-clercs-premier-clerc-date-effet",
+    "operation": "salaire_base",
+    "params": {"secteur": "CLERCS_AVOCATS", "categorie": "3", "anciennete_annees": 29.5, "date": "2014-05-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-259-refus-clercs-30-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "CLERCS_AVOCATS", "categorie": "3", "anciennete_annees": 30, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-260-refus-clercs-avant-entree-en-vigueur",
+    "operation": "salaire_base",
+    "params": {"secteur": "CLERCS_AVOCATS", "categorie": "1", "anciennete_annees": 3, "date": "2014-04-30"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-261-refus-clercs-perte-emploi",
+    "operation": "prime",
+    "params": {"secteur": "CLERCS_AVOCATS", "code": "indemnite_perte_emploi", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-262-refus-clercs-borne-exacte",
+    "operation": "salaire_base",
+    "params": {"secteur": "CLERCS_AVOCATS", "categorie": "1", "anciennete_annees": 2, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-263-salaire-pharmacies-tableau-1",
+    "operation": "salaire_base",
+    "params": {"secteur": "PERSONNEL_PHARMACIES", "categorie": "I", "anciennete_annees": 0.5, "date": "2021-01-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-264-salaire-pharmacies-dernier-jour",
+    "operation": "salaire_base",
+    "params": {"secteur": "PERSONNEL_PHARMACIES", "categorie": "V", "anciennete_annees": 28, "date": "2021-12-31"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-265-salaire-pharmacies-tableau-2",
+    "operation": "salaire_base",
+    "params": {"secteur": "PERSONNEL_PHARMACIES", "categorie": "IV", "anciennete_annees": 7, "date": "2021-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-266-refus-pharmacies-avenant-16",
+    "operation": "salaire_base",
+    "params": {"secteur": "PERSONNEL_PHARMACIES", "categorie": "III", "anciennete_annees": 10, "date": "2022-01-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-267-refus-pharmacies-29-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "PERSONNEL_PHARMACIES", "categorie": "II", "anciennete_annees": 29, "date": "2021-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-268-refus-pharmacies-avant-tableau-1",
+    "operation": "salaire_base",
+    "params": {"secteur": "PERSONNEL_PHARMACIES", "categorie": "I", "anciennete_annees": 1.5, "date": "2020-10-31"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-269-prime-travail-nuit-pharmacies",
+    "operation": "prime",
+    "params": {"secteur": "PERSONNEL_PHARMACIES", "code": "prime_travail_nuit", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-270-salaire-conserveries-horaires-1",
+    "operation": "salaire_base",
+    "params": {"secteur": "CONSERVERIES_CONDITIONNEMENT_HUILES", "population": "horaires", "categorie": "1", "anciennete_annees": 1, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-271-salaire-conserveries-mensuels-3",
+    "operation": "salaire_base",
+    "params": {"secteur": "CONSERVERIES_CONDITIONNEMENT_HUILES", "population": "mensuels", "categorie": "3", "anciennete_annees": 15, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-272-salaire-conserveries-ecart-cumule",
+    "operation": "salaire_base",
+    "params": {"secteur": "CONSERVERIES_CONDITIONNEMENT_HUILES", "population": "mensuels", "categorie": "5", "anciennete_annees": 27, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-273-refus-conserveries-palier-26-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "CONSERVERIES_CONDITIONNEMENT_HUILES", "population": "horaires", "categorie": "3", "anciennete_annees": 26, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-274-refus-conserveries-avant-tableau",
+    "operation": "salaire_base",
+    "params": {"secteur": "CONSERVERIES_CONDITIONNEMENT_HUILES", "population": "mensuels", "categorie": "2", "anciennete_annees": 3, "date": "2019-05-31"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-275-prime-transport-conserveries-2018",
+    "operation": "prime",
+    "params": {"secteur": "CONSERVERIES_CONDITIONNEMENT_HUILES", "code": "prime_transport", "date": "2018-07-01", "groupe": "categories_4_5"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-276-prime-etudes-conserveries",
+    "operation": "prime",
+    "params": {"secteur": "CONSERVERIES_CONDITIONNEMENT_HUILES", "code": "prime_etudes", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-277-refus-conserveries-avantages-nature",
+    "operation": "prime",
+    "params": {"secteur": "CONSERVERIES_CONDITIONNEMENT_HUILES", "code": "avantages_nature", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-278-salaire-grossistes-sous-ligne-b",
+    "operation": "salaire_base",
+    "params": {"secteur": "GROSSISTES_REPARTITEURS_MEDICAMENTS", "categorie": "IV", "sous_categorie": "2", "anciennete_annees": 17.5, "date": "2020-01-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-279-salaire-grossistes-observation",
+    "operation": "salaire_base",
+    "params": {"secteur": "GROSSISTES_REPARTITEURS_MEDICAMENTS", "categorie": "IV", "sous_categorie": "2", "anciennete_annees": 16, "date": "2020-01-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-280-salaire-grossistes-vi-date-tableau",
+    "operation": "salaire_base",
+    "params": {"secteur": "GROSSISTES_REPARTITEURS_MEDICAMENTS", "categorie": "VI", "anciennete_annees": 0.5, "date": "2010-05-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-281-refus-grossistes-avant-tableau-3",
+    "operation": "salaire_base",
+    "params": {"secteur": "GROSSISTES_REPARTITEURS_MEDICAMENTS", "categorie": "I", "sous_categorie": "1", "anciennete_annees": 2, "date": "2010-04-30"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-282-refus-grossistes-29-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "GROSSISTES_REPARTITEURS_MEDICAMENTS", "categorie": "V", "sous_categorie": "1", "anciennete_annees": 29, "date": "2020-01-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-283-refus-grossistes-sous-ligne-manquante",
+    "operation": "salaire_base",
+    "params": {"secteur": "GROSSISTES_REPARTITEURS_MEDICAMENTS", "categorie": "II", "anciennete_annees": 2, "date": "2020-01-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-284-prime-transport-grossistes-2008",
+    "operation": "prime",
+    "params": {"secteur": "GROSSISTES_REPARTITEURS_MEDICAMENTS", "code": "prime_transport", "date": "2008-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-285-salaire-cinema-directeur-degre-13",
+    "operation": "salaire_base",
+    "params": {"secteur": "SALLES_CINEMA", "categorie": "III_6", "anciennete_annees": 25, "date": "2020-01-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-286-salaire-cinema-ouvrier-degre-1",
+    "operation": "salaire_base",
+    "params": {"secteur": "SALLES_CINEMA", "categorie": "I_1", "anciennete_annees": 1, "date": "2011-05-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-287-refus-cinema-26-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "SALLES_CINEMA", "categorie": "II_2", "anciennete_annees": 26, "date": "2020-01-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-288-prime-caisse-cinema-en-lettres",
+    "operation": "prime",
+    "params": {"secteur": "SALLES_CINEMA", "code": "prime_caisse", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-289-prime-encouragement-cinema-salle-b",
+    "operation": "prime",
+    "params": {"secteur": "SALLES_CINEMA", "code": "prime_encouragement_salle_b_cat2", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-290-prime-scolaire-cinema",
+    "operation": "prime",
+    "params": {"secteur": "SALLES_CINEMA", "code": "prime_scolaire_preparatoire_secondaire", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-291-refus-cinema-deux-longs-metrages",
+    "operation": "prime",
+    "params": {"secteur": "SALLES_CINEMA", "code": "majoration_deux_longs_metrages", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-292-salaire-transport-degre-ouvert",
+    "operation": "salaire_base",
+    "params": {"secteur": "TRANSPORT_ROUTIER_MARCHANDISES", "categorie": "20", "anciennete_annees": 40, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-293-salaire-transport-categorie-7",
+    "operation": "salaire_base",
+    "params": {"secteur": "TRANSPORT_ROUTIER_MARCHANDISES", "categorie": "7", "anciennete_annees": 7, "date": "2020-01-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-294-refus-transport-avant-tableau-2",
+    "operation": "salaire_base",
+    "params": {"secteur": "TRANSPORT_ROUTIER_MARCHANDISES", "categorie": "1", "anciennete_annees": 0.5, "date": "2017-04-30"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-295-prime-kilometrique-transport-tunisie",
+    "operation": "prime",
+    "params": {"secteur": "TRANSPORT_ROUTIER_MARCHANDISES", "code": "prime_kilometrique_tunisie", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-296-prime-kilometrique-transport-etranger",
+    "operation": "prime",
+    "params": {"secteur": "TRANSPORT_ROUTIER_MARCHANDISES", "code": "prime_kilometrique_etranger", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-297-prime-aid-adha-transport-en-lettres",
+    "operation": "prime",
+    "params": {"secteur": "TRANSPORT_ROUTIER_MARCHANDISES", "code": "prime_aid_adha", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-298-prime-transport-transport-2016-cadres",
+    "operation": "prime",
+    "params": {"secteur": "TRANSPORT_ROUTIER_MARCHANDISES", "code": "prime_transport", "date": "2016-09-01", "groupe": "cadres"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-299-prime-sans-accompagnateur-transport",
+    "operation": "prime",
+    "params": {"secteur": "TRANSPORT_ROUTIER_MARCHANDISES", "code": "prime_travail_sans_accompagnateur", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-300-salaire-jardins-ouvriers-3",
+    "operation": "salaire_base",
+    "params": {"secteur": "JARDINS_ENFANTS_CRECHES", "population": "ouvriers", "categorie": "3", "anciennete_annees": 9, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-301-salaire-jardins-jardins-7-degre-16",
+    "operation": "salaire_base",
+    "params": {"secteur": "JARDINS_ENFANTS_CRECHES", "population": "jardins", "categorie": "7", "anciennete_annees": 35, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-302-salaire-jardins-creches-date-tableau",
+    "operation": "salaire_base",
+    "params": {"secteur": "JARDINS_ENFANTS_CRECHES", "population": "creches", "categorie": "2", "anciennete_annees": 0.5, "date": "2011-07-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-303-salaire-jardins-administratifs-2",
+    "operation": "salaire_base",
+    "params": {"secteur": "JARDINS_ENFANTS_CRECHES", "population": "administratifs", "categorie": "2", "anciennete_annees": 20, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-304-refus-jardins-36-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "JARDINS_ENFANTS_CRECHES", "population": "jardins", "categorie": "1", "anciennete_annees": 36, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-305-refus-jardins-avant-tableau",
+    "operation": "salaire_base",
+    "params": {"secteur": "JARDINS_ENFANTS_CRECHES", "population": "ouvriers", "categorie": "1", "anciennete_annees": 3, "date": "2011-06-30"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-306-prime-pedagogique-jardins-rang-1",
+    "operation": "prime",
+    "params": {"secteur": "JARDINS_ENFANTS_CRECHES", "code": "prime_pedagogique_rang_1", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-307-prime-presence-jardins-2003",
+    "operation": "prime",
+    "params": {"secteur": "JARDINS_ENFANTS_CRECHES", "code": "prime_presence_ouvriers", "date": "2003-08-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-308-refus-jardins-pedagogique-quatre-decimales",
+    "operation": "prime",
+    "params": {"secteur": "JARDINS_ENFANTS_CRECHES", "code": "prime_pedagogique_rang_6", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-309-prime-transport-creches-rang-3",
+    "operation": "prime",
+    "params": {"secteur": "JARDINS_ENFANTS_CRECHES", "code": "prime_transport_creches_rang_3", "date": "2004-07-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-310-salaire-cliniques-c2-degre-15",
+    "operation": "salaire_base",
+    "params": {"secteur": "CLINIQUES_PRIVEES", "population": "cliniques", "categorie": "C2", "anciennete_annees": 29, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-311-salaire-cliniques-dialyse-e1",
+    "operation": "salaire_base",
+    "params": {"secteur": "CLINIQUES_PRIVEES", "population": "centres_dialyse", "categorie": "E1", "anciennete_annees": 0.5, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-312-salaire-cliniques-m3",
+    "operation": "salaire_base",
+    "params": {"secteur": "CLINIQUES_PRIVEES", "population": "cliniques", "categorie": "M3", "anciennete_annees": 12, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-313-refus-cliniques-30-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "CLINIQUES_PRIVEES", "population": "centres_dialyse", "categorie": "C1", "anciennete_annees": 30, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-314-refus-cliniques-avant-tableau",
+    "operation": "salaire_base",
+    "params": {"secteur": "CLINIQUES_PRIVEES", "population": "cliniques", "categorie": "E2", "anciennete_annees": 3.5, "date": "2019-04-30"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-315-prime-transport-cliniques-2016",
+    "operation": "prime",
+    "params": {"secteur": "CLINIQUES_PRIVEES", "code": "prime_transport", "date": "2016-09-01", "groupe": "maitrise"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-316-prime-nuit-cliniques",
+    "operation": "prime",
+    "params": {"secteur": "CLINIQUES_PRIVEES", "code": "prime_travail_nuit", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-317-prime-specialite-dialyse-technicien",
+    "operation": "prime",
+    "params": {"secteur": "CLINIQUES_PRIVEES", "code": "prime_specialite_dialyse_technicien_superieur_sante", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-318-salaire-location-17-degre-16",
+    "operation": "salaire_base",
+    "params": {"secteur": "LOCATION_VOITURES", "categorie": "17", "anciennete_annees": 29, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-319-salaire-location-1-degre-1",
+    "operation": "salaire_base",
+    "params": {"secteur": "LOCATION_VOITURES", "categorie": "1", "anciennete_annees": 0.5, "date": "2019-05-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-320-salaire-location-pas-irregulier",
+    "operation": "salaire_base",
+    "params": {"secteur": "LOCATION_VOITURES", "categorie": "17", "anciennete_annees": 11, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-321-refus-location-31-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "LOCATION_VOITURES", "categorie": "5", "anciennete_annees": 31, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-322-refus-location-avant-tableau",
+    "operation": "salaire_base",
+    "params": {"secteur": "LOCATION_VOITURES", "categorie": "8", "anciennete_annees": 4.5, "date": "2019-04-30"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-323-prime-presence-location-cadres-2018",
+    "operation": "prime",
+    "params": {"secteur": "LOCATION_VOITURES", "code": "prime_presence", "date": "2018-06-01", "groupe": "cadres"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-324-prime-scolaire-location-secondaire",
+    "operation": "prime",
+    "params": {"secteur": "LOCATION_VOITURES", "code": "prime_scolaire_secondaire", "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-325-refus-location-13e-mois",
+    "operation": "prime",
+    "params": {"secteur": "LOCATION_VOITURES", "code": "salaire_13e_mois", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-326-salaire-materiaux-horaires-1",
+    "operation": "salaire_base",
+    "params": {"secteur": "COMMERCE_MATERIAUX_BOIS_ACIER", "population": "horaires", "categorie": "1", "anciennete_annees": 2.5, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-327-salaire-materiaux-mensuels-2-2018",
+    "operation": "salaire_base",
+    "params": {"secteur": "COMMERCE_MATERIAUX_BOIS_ACIER", "population": "mensuels", "categorie": "2", "anciennete_annees": 10, "date": "2018-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-328-salaire-materiaux-mensuels-20",
+    "operation": "salaire_base",
+    "params": {"secteur": "COMMERCE_MATERIAUX_BOIS_ACIER", "population": "mensuels", "categorie": "20", "anciennete_annees": 26, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-329-salaire-materiaux-maitrise-1",
+    "operation": "salaire_base",
+    "params": {"secteur": "COMMERCE_MATERIAUX_BOIS_ACIER", "population": "mensuels", "categorie": "10", "anciennete_annees": 0.5, "date": "2019-05-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-330-refus-materiaux-27-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "COMMERCE_MATERIAUX_BOIS_ACIER", "population": "mensuels", "categorie": "5", "anciennete_annees": 27, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-331-refus-materiaux-avant-tableau-1",
+    "operation": "salaire_base",
+    "params": {"secteur": "COMMERCE_MATERIAUX_BOIS_ACIER", "population": "horaires", "categorie": "2", "anciennete_annees": 1.5, "date": "2018-04-30"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-332-prime-transport-materiaux-2019",
+    "operation": "prime",
+    "params": {"secteur": "COMMERCE_MATERIAUX_BOIS_ACIER", "code": "prime_transport", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-333-prime-panier-materiaux",
+    "operation": "prime",
+    "params": {"secteur": "COMMERCE_MATERIAUX_BOIS_ACIER", "code": "prime_panier", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-334-salaire-cafes-grands-recrutement",
+    "operation": "salaire_base",
+    "params": {"secteur": "CAFES_RESTAURANTS_BARS", "population": "grands", "categorie": "8", "anciennete_annees": 0.5, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-335-salaire-cafes-cat1-degre-ouvert",
+    "operation": "salaire_base",
+    "params": {"secteur": "CAFES_RESTAURANTS_BARS", "population": "cafes_categorie_1", "categorie": "1", "anciennete_annees": 40, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-336-salaire-cafes-moyens-petits-4",
+    "operation": "salaire_base",
+    "params": {"secteur": "CAFES_RESTAURANTS_BARS", "population": "moyens_petits", "categorie": "4", "anciennete_annees": 6, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-337-refus-cafes-entre-1-et-3-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "CAFES_RESTAURANTS_BARS", "population": "grands", "categorie": "2", "anciennete_annees": 2, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-338-refus-cafes-avant-tableau",
+    "operation": "salaire_base",
+    "params": {"secteur": "CAFES_RESTAURANTS_BARS", "population": "moyens_petits", "categorie": "1", "anciennete_annees": 5.5, "date": "2010-06-30"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-339-prime-transport-cafes-petits-2008",
+    "operation": "prime",
+    "params": {"secteur": "CAFES_RESTAURANTS_BARS", "code": "prime_transport_cat4_6_petits", "date": "2008-10-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-340-refus-cafes-transport-petits-aout-2008",
+    "operation": "prime",
+    "params": {"secteur": "CAFES_RESTAURANTS_BARS", "code": "prime_transport_cat4_6_petits", "date": "2008-08-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-341-prime-transport-cafes-moyens-grands-2008",
+    "operation": "prime",
+    "params": {"secteur": "CAFES_RESTAURANTS_BARS", "code": "prime_transport_cat7_8_moyens_grands", "date": "2008-08-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-342-prime-caisse-cafes-en-lettres",
+    "operation": "prime",
+    "params": {"secteur": "CAFES_RESTAURANTS_BARS", "code": "prime_caisse_grands", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-343-salaire-ports-manutention-ligne-croisee",
+    "operation": "salaire_base",
+    "params": {"secteur": "PORTS_CHARGEMENT_DECHARGEMENT", "population": "manutention", "categorie": "1", "anciennete_annees": 55, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-344-salaire-ports-manutention-2-degre-19",
+    "operation": "salaire_base",
+    "params": {"secteur": "PORTS_CHARGEMENT_DECHARGEMENT", "population": "manutention", "categorie": "2", "anciennete_annees": 52, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-345-salaire-ports-exploitation-24",
+    "operation": "salaire_base",
+    "params": {"secteur": "PORTS_CHARGEMENT_DECHARGEMENT", "population": "exploitation_administration", "categorie": "24", "anciennete_annees": 0.5, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-346-salaire-ports-titularises-10",
+    "operation": "salaire_base",
+    "params": {"secteur": "PORTS_CHARGEMENT_DECHARGEMENT", "population": "titularises_2005", "categorie": "10", "anciennete_annees": 2, "date": "2010-05-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-347-refus-ports-cellule-non-tranchee",
+    "operation": "salaire_base",
+    "params": {"secteur": "PORTS_CHARGEMENT_DECHARGEMENT", "population": "manutention", "categorie": "2", "anciennete_annees": 27, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-348-refus-ports-exploitation-1-degre-1",
+    "operation": "salaire_base",
+    "params": {"secteur": "PORTS_CHARGEMENT_DECHARGEMENT", "population": "exploitation_administration", "categorie": "1", "anciennete_annees": 0.5, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-349-refus-ports-56-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "PORTS_CHARGEMENT_DECHARGEMENT", "population": "titularises_2005", "categorie": "15", "anciennete_annees": 56, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-350-refus-ports-avant-tableau",
+    "operation": "salaire_base",
+    "params": {"secteur": "PORTS_CHARGEMENT_DECHARGEMENT", "population": "manutention", "categorie": "3", "anciennete_annees": 4, "date": "2010-04-30"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-351-prime-logement-ports-art-75",
+    "operation": "prime",
+    "params": {"secteur": "PORTS_CHARGEMENT_DECHARGEMENT", "code": "prime_logement_titularises_2005", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-352-refus-ports-logement-art-43-tableau-9",
+    "operation": "prime",
+    "params": {"secteur": "PORTS_CHARGEMENT_DECHARGEMENT", "code": "prime_logement_art43_titularises_2005", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-353-prime-risque-ports-art-75-conducteurs",
+    "operation": "prime",
+    "params": {"secteur": "PORTS_CHARGEMENT_DECHARGEMENT", "code": "prime_risque_titularises_2005_conducteurs_chefs", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-354-refus-ports-risque-art-47-tableau-9",
+    "operation": "prime",
+    "params": {"secteur": "PORTS_CHARGEMENT_DECHARGEMENT", "code": "prime_risque_art47_titularises_2005_conducteurs_chefs", "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-355-prime-logement-ports-art-43",
+    "operation": "prime",
+    "params": {"secteur": "PORTS_CHARGEMENT_DECHARGEMENT", "code": "prime_logement", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-356-prime-productivite-ports-en-lettres",
+    "operation": "prime",
+    "params": {"secteur": "PORTS_CHARGEMENT_DECHARGEMENT", "code": "prime_productivite_exploitation", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-357-prime-transport-ports-2008",
+    "operation": "prime",
+    "params": {"secteur": "PORTS_CHARGEMENT_DECHARGEMENT", "code": "prime_transport_manutention", "date": "2008-06-01", "groupe": "encadrement"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-358-salaire-electricite-execution-40h-e6",
+    "operation": "salaire_base",
+    "params": {"secteur": "ELECTRICITE_ELECTRONIQUE", "population": "execution_40h", "categorie": "E6", "anciennete_annees": 13, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-359-salaire-electricite-cadres-48h-c5",
+    "operation": "salaire_base",
+    "params": {"secteur": "ELECTRICITE_ELECTRONIQUE", "population": "maitrise_cadres_48h", "categorie": "C5", "anciennete_annees": 29, "date": "2023-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-360-salaire-electricite-execution-48h-date-tableau",
+    "operation": "salaire_base",
+    "params": {"secteur": "ELECTRICITE_ELECTRONIQUE", "population": "execution_48h", "categorie": "E1", "anciennete_annees": 0.5, "date": "2021-12-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-361-refus-electricite-degre-7-trait-blanc",
+    "operation": "salaire_base",
+    "params": {"secteur": "ELECTRICITE_ELECTRONIQUE", "population": "execution_40h", "categorie": "E6", "anciennete_annees": 13, "date": "2022-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-362-refus-electricite-cellule-signalee-construction",
+    "operation": "salaire_base",
+    "params": {"secteur": "ELECTRICITE_ELECTRONIQUE", "population": "execution_40h", "categorie": "E4", "anciennete_annees": 3, "date": "2022-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-363-refus-electricite-30-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "ELECTRICITE_ELECTRONIQUE", "population": "maitrise_cadres_40h", "categorie": "M1", "anciennete_annees": 30, "date": "2024-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-364-refus-electricite-avant-tableau",
+    "operation": "salaire_base",
+    "params": {"secteur": "ELECTRICITE_ELECTRONIQUE", "population": "execution_48h", "categorie": "E2", "anciennete_annees": 5, "date": "2021-11-30"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-365-prime-transport-electricite-cadres-48h",
+    "operation": "prime",
+    "params": {"secteur": "ELECTRICITE_ELECTRONIQUE", "code": "prime_transport", "date": "2024-06-01", "groupe": "cadres_48h"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-366-prime-panier-electricite-en-lettres",
+    "operation": "prime",
+    "params": {"secteur": "ELECTRICITE_ELECTRONIQUE", "code": "prime_panier", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-367-salaire-presse-horaires-11",
+    "operation": "salaire_base",
+    "params": {"secteur": "PRESSE_ECRITE", "population": "horaires", "categorie": "11", "anciennete_annees": 0.5, "date": "2022-05-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-368-salaire-presse-mensuels-52",
+    "operation": "salaire_base",
+    "params": {"secteur": "PRESSE_ECRITE", "population": "mensuels", "categorie": "52", "anciennete_annees": 15.5, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-369-salaire-presse-mensuels-83-degre-28",
+    "operation": "salaire_base",
+    "params": {"secteur": "PRESSE_ECRITE", "population": "mensuels", "categorie": "83", "anciennete_annees": 27.5, "date": "2023-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-370-salaire-presse-horaires-42",
+    "operation": "salaire_base",
+    "params": {"secteur": "PRESSE_ECRITE", "population": "horaires", "categorie": "42", "anciennete_annees": 10.5, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-371-refus-presse-28-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "PRESSE_ECRITE", "population": "mensuels", "categorie": "31", "anciennete_annees": 28, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-372-refus-presse-avant-tableau",
+    "operation": "salaire_base",
+    "params": {"secteur": "PRESSE_ECRITE", "population": "horaires", "categorie": "21", "anciennete_annees": 3.5, "date": "2022-04-30"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-373-prime-presence-presse-2023",
+    "operation": "prime",
+    "params": {"secteur": "PRESSE_ECRITE", "code": "prime_presence", "date": "2023-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-374-refus-presse-scolaire-deux-versions",
+    "operation": "prime",
+    "params": {"secteur": "PRESSE_ECRITE", "code": "prime_scolaire", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-375-prime-presse-carte-professionnelle",
+    "operation": "prime",
+    "params": {"secteur": "PRESSE_ECRITE", "code": "prime_presse", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-376-prime-cout-particulier-presse-cadres-2022",
+    "operation": "prime",
+    "params": {"secteur": "PRESSE_ECRITE", "code": "prime_cout_particulier", "date": "2022-06-01", "groupe": "cadres"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-377-salaire-lait-maitrise-iii-b",
+    "operation": "salaire_base",
+    "params": {"secteur": "INDUSTRIE_LAITIERE", "population": "maitrise_techniciens", "categorie": "III_b", "anciennete_annees": 5, "date": "2020-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-378-salaire-lait-ouvriers-horaire",
+    "operation": "salaire_base",
+    "params": {"secteur": "INDUSTRIE_LAITIERE", "population": "ouvriers", "categorie": "I_a", "anciennete_annees": 0.5, "date": "2019-05-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-379-salaire-lait-administratifs-x-b-dernier-jour",
+    "operation": "salaire_base",
+    "params": {"secteur": "INDUSTRIE_LAITIERE", "population": "services_administratifs", "categorie": "X_b", "anciennete_annees": 22.5, "date": "2021-11-30"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-380-refus-lait-apres-avenant-16",
+    "operation": "salaire_base",
+    "params": {"secteur": "INDUSTRIE_LAITIERE", "population": "ouvriers", "categorie": "VI_c", "anciennete_annees": 9, "date": "2022-01-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-381-refus-lait-23-ans",
+    "operation": "salaire_base",
+    "params": {"secteur": "INDUSTRIE_LAITIERE", "population": "maitrise_techniciens", "categorie": "I_a", "anciennete_annees": 23, "date": "2020-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-382-refus-lait-avant-tableau",
+    "operation": "salaire_base",
+    "params": {"secteur": "INDUSTRIE_LAITIERE", "population": "services_administratifs", "categorie": "I_a", "anciennete_annees": 1, "date": "2019-04-30"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-383-prime-presence-lait-2024",
+    "operation": "prime",
+    "params": {"secteur": "INDUSTRIE_LAITIERE", "code": "prime_presence", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-384-prime-caisse-lait-lettres-et-chiffres",
+    "operation": "prime",
+    "params": {"secteur": "INDUSTRIE_LAITIERE", "code": "prime_caisse", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-385-prime-transport-lait-cadres-2023",
+    "operation": "prime",
+    "params": {"secteur": "INDUSTRIE_LAITIERE", "code": "prime_transport", "date": "2023-06-01", "groupe": "cadres"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-386-refus-explosifs-salaire-tableau-2",
+    "operation": "salaire_base",
+    "params": {"secteur": "EXPLOSIFS_ARTIFICES", "population": "tableau_2_2019", "categorie": "5", "anciennete_annees": 3, "date": "2022-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-387-refus-explosifs-salaire-tableau-1",
+    "operation": "salaire_base",
+    "params": {"secteur": "EXPLOSIFS_ARTIFICES", "population": "tableau_1_2018", "categorie": "1", "anciennete_annees": 0.5, "date": "2018-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-388-prime-transport-explosifs-2019",
+    "operation": "prime",
+    "params": {"secteur": "EXPLOSIFS_ARTIFICES", "code": "prime_transport", "date": "2024-06-01", "transport_assure": false},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-389-prime-transport-explosifs-bus-societe",
+    "operation": "prime",
+    "params": {"secteur": "EXPLOSIFS_ARTIFICES", "code": "prime_transport", "date": "2024-06-01", "transport_assure": true},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-390-prime-risques-speciaux-explosifs",
+    "operation": "prime",
+    "params": {"secteur": "EXPLOSIFS_ARTIFICES", "code": "prime_risques_speciaux", "date": "2013-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-391-refus-explosifs-risques-speciaux-avant-2013",
+    "operation": "prime",
+    "params": {"secteur": "EXPLOSIFS_ARTIFICES", "code": "prime_risques_speciaux", "date": "2013-04-30"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-392-prime-presence-explosifs-2018",
+    "operation": "prime",
+    "params": {"secteur": "EXPLOSIFS_ARTIFICES", "code": "prime_presence", "date": "2018-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-393-prime-employe-modele-maitrise-explosifs",
+    "operation": "prime",
+    "params": {"secteur": "EXPLOSIFS_ARTIFICES", "code": "prime_employe_modele_maitrise", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-394-refus-explosifs-productivite",
+    "operation": "prime",
+    "params": {"secteur": "EXPLOSIFS_ARTIFICES", "code": "prime_productivite", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-395-salaire-salines-ouvriers-mensuels-7a-degre-ouvert",
+    "operation": "salaire_base",
+    "params": {"secteur": "SALINES", "population": "ouvriers_mensuels", "categorie": "7a", "anciennete_annees": 50, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-396-salaire-salines-gardiens-mensuels-1",
+    "operation": "salaire_base",
+    "params": {"secteur": "SALINES", "population": "gardiens_mensuels", "categorie": "1", "anciennete_annees": 10, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-397-refus-salines-maitrise-par-l-anciennete",
+    "operation": "salaire_base",
+    "params": {"secteur": "SALINES", "population": "maitrise", "categorie": "2", "anciennete_annees": 5, "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-398-refus-salines-cellule-non-tranchee",
+    "operation": "salaire_base",
+    "params": {"secteur": "SALINES", "population": "employes_mensuels", "categorie": "2", "anciennete_annees": 4, "date": "2022-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-399-prime-ferrocyanure-salines",
+    "operation": "prime",
+    "params": {"secteur": "SALINES", "code": "prime_ferrocyanure", "date": "2024-06-01", "condition_remplie": true},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-400-prime-presence-salines-mensuelle",
+    "operation": "prime",
+    "params": {"secteur": "SALINES", "code": "prime_presence", "date": "2022-06-01"},
+    "lang": "ar"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-401-prime-deplacement-salines-employes-nuitee",
+    "operation": "prime",
+    "params": {"secteur": "SALINES", "code": "prime_deplacement_employes_nuitee", "date": "2024-06-01", "groupe": "hors_service_tunis"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-402-refus-salines-poussiere-v0",
+    "operation": "prime",
+    "params": {"secteur": "SALINES", "code": "prime_poussiere", "date": "2024-06-01"},
+    "lang": "fr"
+  },
+  {
+    "contract_version": "track_b.v0",
+    "request_id": "demo-403-refus-salines-bareme-chargement",
+    "operation": "prime",
+    "params": {"secteur": "SALINES", "code": "bareme_chargement_navires", "date": "2024-06-01"},
+    "lang": "fr"
+  }
+]

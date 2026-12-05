@@ -1,0 +1,13 @@
+{
+  "_doc": "Dates d'effet posees a la main quand le condense n'en donne aucune. Une entree ne s'applique qu'aux ARTICLES de sa source dont la date calculee est None ; elle ne remplace jamais une date calculee. L'origine commence par 'override:' et dit son statut ('hypothese') : ce n'est pas une date lue dans les metadonnees de la source. Les articles concernes restent dans 'sans_date' du rapport et sont listes dans 'date_par_override'.",
+  "overrides": [
+    {
+      "source_id": "CCS-CLERCS-AVOCATS",
+      "doc_kind": "article",
+      "effective_from": "2014-05-01",
+      "effective_from_origin": "override:hypothese:D84",
+      "decision_ref": "D84",
+      "justification": "Aucune date dans le condense (ni avenant, ni signed_date, ni jort). Hypothese D84 (DS5, vague 6, point 2) : entree en vigueur de la convention declaree a l'art. 47 (p.11), au 2014-05-01."
+    }
+  ]
+}

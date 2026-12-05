@@ -1,0 +1,163 @@
+{
+  "reference_date": "2026-03-01",
+  "reference_date_role": "Période du scénario synthétique, pas validation d’applicabilité",
+  "recipe_script_sha256": "59c114e7d63b33663350643436158e781ef48abb9c76bb83f26f7c87001684ea",
+  "tested_revision": "8b99343b1f5aeef7fae11a25787a4c8665d1330a",
+  "registry_entries": 56,
+  "corpus_documents": 3743,
+  "corpus_sources": 57,
+  "vocabulary_entries": 7,
+  "d30_entries": 54,
+  "missing_vocabulary_codes": [
+    "agences_voyages",
+    "bois_meubles_chaussons",
+    "boissons_alcoolisees",
+    "boissons_gazeuses_jus_eaux_minerales",
+    "boulangeries",
+    "cadre",
+    "cadre_agricole",
+    "cafes_restaurants_bars",
+    "chaussures",
+    "clercs_avocats",
+    "cliniques_privees",
+    "commerce_gros_demi_gros_detail",
+    "commerce_materiaux_bois_acier",
+    "confection_vetements",
+    "confiserie_biscuiterie_chocolaterie",
+    "conserves_alimentaires_huiles",
+    "constructeurs_concessionnaires_automobiles",
+    "cosmetiques_parfums",
+    "cuir_tannerie",
+    "dechets_solides_liquides",
+    "distributeurs_medicaments",
+    "distribution_petrole",
+    "electricite_electronique",
+    "employes_pharmacie",
+    "explosifs",
+    "fonderies_metallurgie_constructions_mecaniques",
+    "hotels_touristiques",
+    "imprimerie_edition_carton_photographie",
+    "jardins_enfants_creches",
+    "lait_derives",
+    "location_voitures",
+    "manutention_portuaire",
+    "materiaux_construction",
+    "materiel_agricole_genie_civil",
+    "mecanique_generale_stations_service",
+    "minoteries",
+    "pates_alimentaires_couscous",
+    "peinture",
+    "plastique",
+    "presse_ecrite",
+    "produits_nettoyage_insecticides",
+    "salines",
+    "salles_cinema",
+    "savon_raffinage_grignons",
+    "teintureries_blanchisseries",
+    "textile",
+    "torrefaction_cafe",
+    "transport_routier_marchandises",
+    "verre_miroir"
+  ],
+  "missing_d30_codes": [],
+  "framework_codes_without_salary_grid": [
+    "cadre",
+    "cadre_agricole"
+  ],
+  "d30_eligible_sector_count": 54,
+  "classification_reference": "D74, Mise à jour DS5, PR #105",
+  "routing": {
+    "ds2": "construction_metallique",
+    "ds5": "METALLURGIE_BATIMENT",
+    "ambiguous_metallurgie": true
+  },
+  "framework": {
+    "source_id": "CC-CADRE",
+    "corpus_sector": null,
+    "note": "Transversale ; ne pas imposer un total de 56 secteurs routables."
+  },
+  "metal_documents": 71,
+  "metal_status_counts": {
+    "en_vigueur": 57,
+    "abroge": 5,
+    "inconnu": 9
+  },
+  "metal_source_digest_sha256": [
+    "24ab7c0dc5ed363fd5e99bce9fed5c805c0bfadd9aeee44e8a004237665fb4fd"
+  ],
+  "digest_artifact": "condense_json_ingestion",
+  "pdf_integrity_verified": false,
+  "condense_bytes_rehashed": false,
+  "artifact_note": "Empreinte déclarée du condensé relevée dans le corpus ; ni condensé original ni PDF vérifiés par cette recette.",
+  "files_sha256": {
+    "data/processed/legal_corpus/legal_articles.jsonl": "ca380308fff1c97b44b89917caf94fae5920bef68e8918594167192de94f9ae9",
+    "data/processed/legal_corpus/legal_sources.json": "a11ccdbe8ad6a11e6d628e60605cc99f56d80de7936317650df308f167599e0c",
+    "data/mock_cards/legal_retrieval_vocabulary.v0.json": "6a45bd70471a31a52ceddfe68194ec8c543b3313839c22cbce9b652b2710f8ee",
+    "src/shared/sectors/sectors.v0.json": "230698d800606312c8b547bd2db26f3a2ccd251dc78e675fc3b02d931f36beb5",
+    "data/mock_cards/schemas/legal_retrieval_search_response.v0.schema.json": "2447c9e5e9d57a67ba2a39d8c5e8b6f45fc8b337ed9bd9a46945e964f839cd14"
+  },
+  "executions": [
+    {
+      "article": 23,
+      "mode": "live",
+      "request_sha256": "c032f0b03244a231cc8c049202cd191e00cd78ee4210bbd84b02775a482a5bdf",
+      "response_sha256": "d903c787128330a35d6dd860f8600dfaab97a1db2f6a69ba6af56a86c1fbcc3d",
+      "results": [
+        {
+          "article_id": "CCS-CONSTRUCTION-METALLIQUE-ART-23-v1",
+          "source_id": "CCS-CONSTRUCTION-METALLIQUE",
+          "sector": "construction_metallique",
+          "doc_kind": "article",
+          "citable": true,
+          "page": 11,
+          "effective_from": "2002-07-01",
+          "effective_from_origin": "avenant:7",
+          "status": "en_vigueur"
+        },
+        {
+          "article_id": "CC-CADRE-ART-23-v1",
+          "source_id": "CC-CADRE",
+          "sector": null,
+          "doc_kind": "article",
+          "citable": true,
+          "page": 7,
+          "effective_from": "1973-03-20",
+          "effective_from_origin": "convention",
+          "status": "en_vigueur"
+        }
+      ]
+    },
+    {
+      "article": 26,
+      "mode": "live",
+      "request_sha256": "75212aee6b9baf5be555c9717060d122f99e76a2150dc8157a14cea6a9acbce5",
+      "response_sha256": "449c54bf4f206a90184ecaad768f09568d7ff92f1f80d3dfb5296f25c6f6c1f2",
+      "results": [
+        {
+          "article_id": "CCS-CONSTRUCTION-METALLIQUE-ART-26-v1",
+          "source_id": "CCS-CONSTRUCTION-METALLIQUE",
+          "sector": "construction_metallique",
+          "doc_kind": "article",
+          "citable": true,
+          "page": 11,
+          "effective_from": "2002-07-01",
+          "effective_from_origin": "avenant:7",
+          "status": "en_vigueur"
+        },
+        {
+          "article_id": "CC-CADRE-ART-26-v1",
+          "source_id": "CC-CADRE",
+          "sector": null,
+          "doc_kind": "article",
+          "citable": true,
+          "page": 8,
+          "effective_from": "1973-03-20",
+          "effective_from_origin": "convention",
+          "status": "en_vigueur"
+        }
+      ]
+    }
+  ],
+  "legal_conclusion": null,
+  "lawyer_validated": false
+}

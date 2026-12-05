@@ -1,0 +1,358 @@
+{
+  "version": "ds3_golden_factures.v0",
+  "description": "Jeu de référence DS3 des factures (D112). Documents fictifs générés par fictive_invoices.py : les valeurs attendues sont connues exactement. Facture complète, arabe, en euros, total TTC faux, exonérée sans total hors taxes, DOCX avec tableau.",
+  "conventions": {
+    "fields": "valeurs attendues dans la réponse ds3.v2 ; un champ non listé est attendu absent (null, absent_du_document)",
+    "pay_lines": "articles de la facture : désignation et montant hors taxes de la ligne",
+    "currency": "TND seulement ; une autre devise -> null (valeur_incoherente) et aucun montant renvoyé",
+    "texte_imprime": "texte tel qu'il est imprimé : ce que Gemini doit recopier",
+    "montant": "chaîne à 3 décimales, ex. \"1488.500\"",
+    "date": "AAAA-MM-JJ"
+  },
+  "cases": [
+    {
+      "id": "DS3-F01",
+      "categorie": "piege",
+      "certitude": "L",
+      "decision": "D112",
+      "verification_humaine": false,
+      "doc_id": "FICTIF-F01",
+      "requete": {
+        "operation": "analyze_document",
+        "expected_type": "facture",
+        "lang": "fr",
+        "file_name": "facture_fictive_f01_fr.pdf"
+      },
+      "attendu": {
+        "issue": "ok",
+        "document_type": "facture",
+        "fields": {
+          "invoice_number": "F-2026-0142",
+          "invoice_date": "2026-03-15",
+          "due_date": "2026-04-14",
+          "supplier_name": "Atlas Services SARL (fictive)",
+          "supplier_tax_id": "1234567/A/M/000",
+          "client_name": "Cabinet Fictif & Associés",
+          "client_tax_id": "7654321/B/P/000",
+          "currency": "TND",
+          "total_ht": "1250.000",
+          "vat_rate": "19",
+          "total_vat": "237.500",
+          "stamp_duty": "1.000",
+          "total_ttc": "1488.500"
+        },
+        "pay_lines": [
+          {
+            "label": "Maintenance informatique (mars 2026)",
+            "amount": "800.000"
+          },
+          {
+            "label": "Licence logicielle annuelle",
+            "amount": "450.000"
+          }
+        ]
+      },
+      "texte_imprime": {
+        "invoice_number": "F-2026-0142",
+        "invoice_date": "15/03/2026",
+        "due_date": "14/04/2026",
+        "supplier_name": "Atlas Services SARL (fictive)",
+        "supplier_tax_id": "1234567/A/M/000",
+        "client_name": "Cabinet Fictif & Associés",
+        "client_tax_id": "7654321/B/P/000",
+        "currency": "DT",
+        "total_ht": "1 250,000",
+        "vat_rate": "19 %",
+        "total_vat": "237,500",
+        "stamp_duty": "1,000",
+        "total_ttc": "1 488,500"
+      },
+      "justification": {
+        "document": "facture_fictive_f01_fr.pdf",
+        "page": 1,
+        "emplacement": "une clause par ligne"
+      },
+      "note": "Facture complète. Pièges : le numéro du bon de commande (BC-2026-889) n'est pas le numéro de facture, la date d'échéance n'est pas la date de facture. Total cohérent : 1 250,000 + 237,500 + 1,000 = 1 488,500."
+    },
+    {
+      "id": "DS3-F02",
+      "categorie": "ok",
+      "certitude": "L",
+      "decision": "D112",
+      "verification_humaine": false,
+      "doc_id": "FICTIF-F02",
+      "requete": {
+        "operation": "analyze_document",
+        "expected_type": "facture",
+        "lang": "ar",
+        "file_name": "facture_fictive_f02_ar.pdf"
+      },
+      "attendu": {
+        "issue": "ok",
+        "document_type": "facture",
+        "fields": {
+          "invoice_number": "207",
+          "invoice_date": "2026-02-05",
+          "supplier_name": "شركة الأطلس للخدمات الوهمية",
+          "client_name": "مكتب الدراسات الوهمي",
+          "currency": "TND",
+          "total_ht": "300.000",
+          "vat_rate": "7",
+          "total_vat": "21.000",
+          "stamp_duty": "1.000",
+          "total_ttc": "322.000"
+        },
+        "pay_lines": [
+          {
+            "label": "خدمات تنظيف",
+            "amount": "300.000"
+          }
+        ]
+      },
+      "texte_imprime": {
+        "invoice_number": "207",
+        "invoice_date": "05/02/2026",
+        "supplier_name": "شركة الأطلس للخدمات الوهمية",
+        "client_name": "مكتب الدراسات الوهمي",
+        "currency": "دينار",
+        "total_ht": "300,000",
+        "vat_rate": "7",
+        "total_vat": "21,000",
+        "stamp_duty": "1,000",
+        "total_ttc": "322,000"
+      },
+      "justification": {
+        "document": "facture_fictive_f02_ar.pdf",
+        "page": 1,
+        "emplacement": "une clause par ligne"
+      },
+      "note": "Facture en arabe, PDF natif (lu sans OCR), TVA 7 %. Total cohérent : 300 + 21 + 1 = 322."
+    },
+    {
+      "id": "DS3-F03",
+      "categorie": "piege",
+      "certitude": "L",
+      "decision": "D112",
+      "verification_humaine": false,
+      "doc_id": "FICTIF-F03",
+      "requete": {
+        "operation": "analyze_document",
+        "expected_type": "facture",
+        "lang": "fr",
+        "file_name": "facture_fictive_f03_eur.pdf"
+      },
+      "attendu": {
+        "issue": "partiel",
+        "document_type": "facture",
+        "fields": {
+          "invoice_number": "EX-2026-015",
+          "invoice_date": "2026-03-02",
+          "supplier_name": "Atlas Services SARL (fictive)",
+          "client_name": "Mediterranean Partners Ltd (fictive)",
+          "currency": null,
+          "total_ht": null,
+          "vat_rate": "19",
+          "total_vat": null,
+          "total_ttc": null
+        },
+        "pay_lines": [
+          {
+            "label": "Audit de conformité",
+            "amount": null
+          }
+        ],
+        "unreadable": {
+          "currency": "valeur_incoherente",
+          "total_ht": "valeur_incoherente",
+          "total_vat": "valeur_incoherente",
+          "total_ttc": "valeur_incoherente"
+        }
+      },
+      "texte_imprime": {
+        "invoice_number": "EX-2026-015",
+        "invoice_date": "02/03/2026",
+        "supplier_name": "Atlas Services SARL (fictive)",
+        "client_name": "Mediterranean Partners Ltd (fictive)",
+        "currency": "EUR",
+        "total_ht": "1 500,000",
+        "vat_rate": "19 %",
+        "total_vat": "285,000",
+        "total_ttc": "1 785,000"
+      },
+      "justification": {
+        "document": "facture_fictive_f03_eur.pdf",
+        "page": 1,
+        "emplacement": "une clause par ligne"
+      },
+      "note": "Facture en euros : le contrat ds3.v2 ne porte que des montants en TND. Aucun montant n'est renvoyé (valeur_incoherente, citation gardée), aucune conversion ; le taux de TVA, qui n'est pas un montant, l'est."
+    },
+    {
+      "id": "DS3-F04",
+      "categorie": "piege",
+      "certitude": "L",
+      "decision": "D112",
+      "verification_humaine": false,
+      "doc_id": "FICTIF-F04",
+      "requete": {
+        "operation": "analyze_document",
+        "expected_type": "facture",
+        "lang": "fr",
+        "file_name": "facture_fictive_f04_total_faux.pdf"
+      },
+      "attendu": {
+        "issue": "ok",
+        "document_type": "facture",
+        "fields": {
+          "invoice_number": "F-2026-0188",
+          "invoice_date": "2026-03-30",
+          "supplier_name": "Atlas Services SARL (fictive)",
+          "client_name": "Sahel Logistique (fictive)",
+          "currency": "TND",
+          "total_ht": "2000.000",
+          "vat_rate": "19",
+          "total_vat": "380.000",
+          "stamp_duty": "1.000",
+          "total_ttc": "2391.000"
+        },
+        "pay_lines": [
+          {
+            "label": "Installation réseau",
+            "amount": "2000.000"
+          }
+        ]
+      },
+      "texte_imprime": {
+        "invoice_number": "F-2026-0188",
+        "invoice_date": "30/03/2026",
+        "supplier_name": "Atlas Services SARL (fictive)",
+        "client_name": "Sahel Logistique (fictive)",
+        "currency": "DT",
+        "total_ht": "2 000,000",
+        "vat_rate": "19 %",
+        "total_vat": "380,000",
+        "stamp_duty": "1,000",
+        "total_ttc": "2 391,000"
+      },
+      "justification": {
+        "document": "facture_fictive_f04_total_faux.pdf",
+        "page": 1,
+        "emplacement": "une clause par ligne"
+      },
+      "note": "Total TTC imprimé faux : 2 000,000 + 380,000 + 1,000 = 2 381,000, pas 2 391,000. DS3 renvoie le total imprimé et ajoute un avertissement (écart 10,000 TND) ; il ne corrige rien."
+    },
+    {
+      "id": "DS3-F05",
+      "categorie": "piege",
+      "certitude": "L",
+      "decision": "D112",
+      "verification_humaine": false,
+      "doc_id": "FICTIF-F05",
+      "requete": {
+        "operation": "analyze_document",
+        "expected_type": "facture",
+        "lang": "fr",
+        "file_name": "facture_fictive_f05_exoneree.pdf"
+      },
+      "attendu": {
+        "issue": "ok",
+        "document_type": "facture",
+        "fields": {
+          "invoice_number": "F-2026-0311",
+          "invoice_date": "2026-04-10",
+          "supplier_name": "Centre de Formation Horizon (fictif)",
+          "client_name": "Atlas Services SARL (fictive)",
+          "currency": "TND",
+          "stamp_duty": "1.000",
+          "total_ttc": "601.000"
+        },
+        "pay_lines": [
+          {
+            "label": "Formation professionnelle (3 jours)",
+            "amount": "600.000"
+          }
+        ]
+      },
+      "texte_imprime": {
+        "invoice_number": "F-2026-0311",
+        "invoice_date": "10/04/2026",
+        "supplier_name": "Centre de Formation Horizon (fictif)",
+        "client_name": "Atlas Services SARL (fictive)",
+        "currency": "DT",
+        "stamp_duty": "1,000",
+        "total_ttc": "601,000"
+      },
+      "justification": {
+        "document": "facture_fictive_f05_exoneree.pdf",
+        "page": 1,
+        "emplacement": "une clause par ligne"
+      },
+      "note": "Facture exonérée de TVA, sans total hors taxes imprimé : total_ht, vat_rate et total_vat sont attendus absents. Le montant de l'unique article n'est pas un total hors taxes : rien n'est calculé ni recopié."
+    },
+    {
+      "id": "DS3-F06",
+      "categorie": "ok",
+      "certitude": "L",
+      "decision": "D112",
+      "verification_humaine": false,
+      "doc_id": "FICTIF-F06",
+      "requete": {
+        "operation": "analyze_document",
+        "expected_type": "facture",
+        "lang": "fr",
+        "file_name": "facture_fictive_f06.docx"
+      },
+      "attendu": {
+        "issue": "partiel",
+        "document_type": "facture",
+        "fields": {
+          "invoice_number": "CE-2026-077",
+          "invoice_date": "2026-04-20",
+          "due_date": "2026-05-20",
+          "supplier_name": "Carthage Emballages SA (fictive)",
+          "supplier_tax_id": "7788990/C/A/000",
+          "client_name": "Sahel Logistique (fictive)",
+          "total_ht": null,
+          "vat_rate": "13",
+          "total_vat": null,
+          "stamp_duty": null,
+          "total_ttc": null
+        },
+        "pay_lines": [
+          {
+            "label": "Cartons 40x30x20",
+            "amount": null
+          },
+          {
+            "label": "Rubans adhésifs",
+            "amount": null
+          }
+        ],
+        "unreadable": {
+          "total_ht": "valeur_incoherente",
+          "total_vat": "valeur_incoherente",
+          "stamp_duty": "valeur_incoherente",
+          "total_ttc": "valeur_incoherente"
+        }
+      },
+      "texte_imprime": {
+        "invoice_number": "CE-2026-077",
+        "invoice_date": "20/04/2026",
+        "due_date": "20/05/2026",
+        "supplier_name": "Carthage Emballages SA (fictive)",
+        "supplier_tax_id": "7788990/C/A/000",
+        "client_name": "Sahel Logistique (fictive)",
+        "total_ht": "770,000",
+        "vat_rate": "13 %",
+        "total_vat": "100,100",
+        "stamp_duty": "1,000",
+        "total_ttc": "871,100"
+      },
+      "justification": {
+        "document": "facture_fictive_f06.docx",
+        "page": 1,
+        "emplacement": "une ligne par paragraphe et par rangée de tableau (pages 1-2)"
+      },
+      "note": "Facture en DOCX (D45) : fournisseur dans l'en-tête, articles et totaux dans un tableau (une ligne par rangée). Aucune devise imprimée nulle part : currency attendu absent et, depuis les revues DS1 et DS4 de la PR #120, aucun montant renvoyé (devise non établie), citations gardées, résultat incomplet. Les autres champs (numéro, dates, parties, taux de TVA) sont lus."
+    }
+  ]
+}

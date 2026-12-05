@@ -1,0 +1,15 @@
+# DS2 — reranker cross-encoder LOCAL (optionnel, DS2_RERANK=ordre|porte). Versions figées (==).
+# Hors du requirements.txt principal : dépendances lourdes, inutiles quand DS2_RERANK=off (défaut).
+# Installation (depuis la racine, dans le .venv) :
+#   .venv\Scripts\python -m pip install -r src/legal_retrieval/requirements-rerank.txt
+# Export ONNX INT8 local (100 % hors ligne depuis le cache Hugging Face local) :
+#   .venv\Scripts\python -m src.legal_retrieval.tools.export_reranker_onnx
+# Le réseau ne sert qu'à l'installation : à la requête, le modèle est lu dans le cache local
+# (révision SHA-1 complète épinglée dans search/rerank.py), aucun texte ne sort.
+
+# roue CPU uniquement : le suffixe +cpu n'existe que sur l'index PyTorch
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.11.0+cpu
+transformers==5.10.2
+onnx==1.23.2
+onnxruntime==1.32.0
